@@ -171,3 +171,49 @@ test('Full literary workflow: health, public shelf, auth, studio CRUD, admin mod
     await srv.close();
   }
 });
+
+test('Vercel serverless handler (api/index.js) serves /, /api/health, and /api/bootstrap with tmp storage', async () => {
+  const http = require('node:http');
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gsn-vercel-'));
+  const prevEnv = {
+    VERCEL: process.env.VERCEL,
+    DB_PATH: process.env.DB_PATH,
+    UPLOAD_DIR: process.env.UPLOAD_DIR,
+    NODE_ENV: process.env.NODE_ENV
+  };
+  process.env.VERCEL = '1';
+  process.env.NODE_ENV = 'test';
+  process.env.DB_PATH = path.join(tmpDir, 'vercel.db');
+  process.env.UPLOAD_DIR = path.join(tmpDir, 'uploads');
+  delete globalThis.__gacSachHandler;
+  delete globalThis.__gacSachDb;
+
+  const vercelHandler = require('../api/index');
+  const server = http.createServer(vercelHandler);
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+  try {
+    const home = await fetch(`${baseUrl}/`);
+    assert.equal(home.status, 200);
+    const html = await home.text();
+    assert.match(html, /Gác Sách Nhỏ/);
+
+    const health = await req(baseUrl, '/api/health');
+    assert.equal(health.status, 200);
+    assert.equal(health.json.ok, true);
+
+    const boot = await req(baseUrl, '/api/bootstrap');
+    assert.equal(boot.status, 200);
+    assert.equal(boot.json.books.length, 6);
+  } finally {
+    await new Promise(done => server.close(done));
+    try { if (globalThis.__gacSachDb) globalThis.__gacSachDb.close(); } catch {}
+    delete globalThis.__gacSachHandler;
+    delete globalThis.__gacSachDb;
+    for (const [k, v] of Object.entries(prevEnv)) {
+      if (v === undefined) delete process.env[k];
+      else process.env[k] = v;
+    }
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

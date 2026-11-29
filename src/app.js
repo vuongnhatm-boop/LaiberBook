@@ -70,7 +70,7 @@ function createRateLimiter({ windowMs, max }) {
   };
 }
 
-function createApp({ db, config }) {
+function createRequestHandler({ db, config }) {
   const coversDir = path.join(config.UPLOAD_DIR, 'covers');
   fs.mkdirSync(coversDir, { recursive: true });
 
@@ -81,7 +81,7 @@ function createApp({ db, config }) {
     if (config.TRUST_PROXY && req.headers['x-forwarded-for']) {
       return String(req.headers['x-forwarded-for']).split(',')[0].trim();
     }
-    return req.socket.remoteAddress || 'unknown';
+    return (req.socket && req.socket.remoteAddress) || 'unknown';
   }
 
   function isHttpsReq(req) {
@@ -108,6 +108,21 @@ function createApp({ db, config }) {
   }
 
   function readJsonBody(req, maxBytes = 1024 * 1024) {
+    if (req.body !== undefined) {
+      if (typeof req.body === 'string') {
+        try { return Promise.resolve(JSON.parse(req.body || '{}')); } catch {
+          return Promise.reject(Object.assign(new Error('JSON không hợp lệ.'), { status: 400 }));
+        }
+      }
+      if (Buffer.isBuffer(req.body)) {
+        try { return Promise.resolve(JSON.parse(req.body.toString('utf8') || '{}')); } catch {
+          return Promise.reject(Object.assign(new Error('JSON không hợp lệ.'), { status: 400 }));
+        }
+      }
+      if (req.body && typeof req.body === 'object') {
+        return Promise.resolve(req.body);
+      }
+    }
     return new Promise((resolve, reject) => {
       let total = 0;
       const chunks = [];
@@ -235,6 +250,10 @@ function createApp({ db, config }) {
     if (buf.length > 1.5 * 1024 * 1024) {
       throw Object.assign(new Error('Ảnh bìa vượt quá dung lượng cho phép (1.5MB).'), { status: 400 });
     }
+    if (config.IS_VERCEL) {
+      removeLocalCover(oldCoverUrl);
+      return `data:image/${ext === 'jpg' ? 'jpeg' : ext};base64,${match[2]}`;
+    }
     const fileName = `cover-${Date.now()}-${crypto.randomBytes(6).toString('hex')}.${ext}`;
     fs.writeFileSync(path.join(coversDir, fileName), buf);
     if (oldCoverUrl && oldCoverUrl !== `/uploads/covers/${fileName}`) {
@@ -252,22 +271,21 @@ function createApp({ db, config }) {
     }
   }
 
-  function serveStatic(res, filePath, contentType, cacheControl = 'public, max-age=300') {
+  async function serveStatic(res, filePath, contentType, cacheControl = 'public, max-age=300') {
     setSecurityHeaders(res);
-    fs.readFile(filePath, (err, buf) => {
-      if (err) {
-        sendJson(res, 404, { error: 'Không tìm thấy tài nguyên.' });
-        return;
-      }
+    try {
+      const buf = await fs.promises.readFile(filePath);
       res.writeHead(200, {
         'Content-Type': contentType,
         'Cache-Control': cacheControl
       });
       res.end(buf);
-    });
+    } catch {
+      sendJson(res, 404, { error: 'Không tìm thấy tài nguyên.' });
+    }
   }
 
-  const server = http.createServer(async (req, res) => {
+  return async function handleRequest(req, res) {
     const start = Date.now();
     try {
       const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
@@ -276,7 +294,7 @@ function createApp({ db, config }) {
 
       /* ---------- Static routes ---------- */
       if (method === 'GET' && (pathname === '/' || pathname === '/index.html')) {
-        serveStatic(res, path.join(config.PUBLIC_DIR, 'index.html'), 'text/html; charset=utf-8', 'no-cache');
+        await serveStatic(res, path.join(config.PUBLIC_DIR, 'index.html'), 'text/html; charset=utf-8', 'no-cache');
         return;
       }
 
@@ -293,7 +311,7 @@ function createApp({ db, config }) {
           sendJson(res, 404, { error: 'Không tìm thấy ảnh.' });
           return;
         }
-        serveStatic(res, full, mime, 'public, max-age=604800, immutable');
+        await serveStatic(res, full, mime, 'public, max-age=604800, immutable');
         return;
       }
 
@@ -635,9 +653,11 @@ function createApp({ db, config }) {
         }
       }
     }
-  });
-
-  return server;
+  };
 }
 
-module.exports = { createApp };
+function createApp({ db, config }) {
+  return http.createServer(createRequestHandler({ db, config }));
+}
+
+module.exports = { createApp, createRequestHandler };

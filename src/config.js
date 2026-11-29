@@ -1,6 +1,7 @@
 'use strict';
 
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const crypto = require('node:crypto');
 
@@ -27,10 +28,11 @@ const ROOT_DIR = path.resolve(__dirname, '..');
   }
 })();
 
-const NODE_ENV = process.env.NODE_ENV || 'development';
+const IS_VERCEL = Boolean(process.env.VERCEL);
+const NODE_ENV = process.env.NODE_ENV || (IS_VERCEL ? 'production' : 'development');
 const PORT = Math.max(1, Number.parseInt(process.env.PORT || '3000', 10) || 3000);
 const HOST = process.env.HOST || '0.0.0.0';
-const TRUST_PROXY = process.env.TRUST_PROXY === 'true';
+const TRUST_PROXY = process.env.TRUST_PROXY !== undefined ? process.env.TRUST_PROXY === 'true' : IS_VERCEL;
 const COOKIE_SECURE = process.env.COOKIE_SECURE === 'true';
 const SEED_ON_EMPTY = process.env.SEED_ON_EMPTY !== 'false';
 
@@ -42,13 +44,17 @@ if (!SESSION_SECRET || SESSION_SECRET === 'doi-chuoi-bi-mat-nay-khi-deploy-produ
   SESSION_SECRET = crypto.randomBytes(32).toString('hex');
 }
 
-const DB_PATH = path.resolve(ROOT_DIR, process.env.DB_PATH || './data/gacsachnho.db');
-const UPLOAD_DIR = path.resolve(ROOT_DIR, process.env.UPLOAD_DIR || './data/uploads');
+const DEFAULT_DB_PATH = IS_VERCEL ? path.join(os.tmpdir(), 'gacsachnho.db') : './data/gacsachnho.db';
+const DEFAULT_UPLOAD_DIR = IS_VERCEL ? path.join(os.tmpdir(), 'gacsachnho-uploads') : './data/uploads';
+
+const DB_PATH = path.resolve(ROOT_DIR, process.env.DB_PATH || DEFAULT_DB_PATH);
+const UPLOAD_DIR = path.resolve(ROOT_DIR, process.env.UPLOAD_DIR || DEFAULT_UPLOAD_DIR);
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 
 module.exports = {
   ROOT_DIR,
   PUBLIC_DIR,
+  IS_VERCEL,
   NODE_ENV,
   PORT,
   HOST,

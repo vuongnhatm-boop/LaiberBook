@@ -7,14 +7,17 @@
 ```text
 gac-sach-nho/
 ├── package.json
+├── vercel.json           # Cấu hình route /api/*, /uploads/* và static trên Vercel
 ├── .env.example          # Mẫu biến môi trường
 ├── Dockerfile            # Image sản xuất Node 24 Alpine
 ├── docker-compose.yml    # Chạy nhanh với persistent volume
 ├── render.yaml           # Blueprint deploy 1 chạm lên Render
+├── api/
+│   └── index.js          # Entry point Serverless cho Vercel
 ├── public/
 │   └── index.html        # Giao diện đọc sách 3D, Góc viết & Ban biên tập
 ├── src/
-│   ├── config.js         # Cấu hình env & đường dẫn lưu trữ
+│   ├── config.js         # Cấu hình env & đường dẫn lưu trữ (tự dùng /tmp trên Vercel)
 │   ├── auth.js           # Băm mật khẩu scrypt + cookie phiên HMAC-SHA256
 │   ├── db.js             # Khởi tạo SQLite WAL, schema & seed dữ liệu mẫu
 │   ├── seed.js           # 6 tác phẩm mẫu, 7 tài khoản & lưu bút mẫu
@@ -26,7 +29,7 @@ gac-sach-nho/
 
 ## Yêu cầu
 
-- **Node.js >= 22.5.0** (đã kiểm thử trên Node 24.18.0). Không cần `npm install`.
+- **Node.js 24.x** (hoặc `>= 22.13.0` có sẵn `node:sqlite`). Không cần `npm install`.
 
 ## Chạy ở máy cá nhân (Local)
 
@@ -68,29 +71,20 @@ npm test
 
 ## Hướng dẫn Deploy
 
-### 1. Docker / Docker Compose (VPS)
+### 1. Vercel
+1. Trong **Project Settings → Build and Deployment**:
+   - Nếu repo GitHub chứa thư mục `gac-sach-nho/` bên trong (ví dụ `LaiberBook/gac-sach-nho`), đặt **Root Directory** là `gac-sach-nho` (hoặc đẩy thẳng các file bên trong `gac-sach-nho/` ra ngoài gốc repo).
+   - **Framework Preset**: `Other`, **Build Command**: để trống, **Output Directory**: để trống (`public/` sẽ tự được Vercel serve cùng `vercel.json`).
+2. Trong **Settings → Environment Variables**, thêm `SESSION_SECRET` (chuỗi ngẫu nhiên 64 ký tự) và chọn Node.js version `24.x` (đã khai báo trong `package.json`).
+3. **Lưu ý về lưu trữ trên Vercel:** Do filesystem của Vercel là chỉ-đọc ngoại trừ `/tmp`, dữ liệu SQLite và ảnh upload trên Vercel được đặt trong `/tmp` (phù hợp dùng thử/demo nhanh; nếu cần lưu lâu dài không mất khi serverless cold start hãy deploy lên **Render** hoặc **Docker/VPS** bên dưới).
 
+### 2. Render.com (Khuyên dùng cho lưu trữ bền vững miễn phí/nhanh)
+Đẩy repo lên GitHub và chọn **New → Blueprint** trên Render — file `render.yaml` đã cấu hình sẵn disk bền vững `/var/data` cho SQLite và ảnh bìa.
+
+### 3. Docker / Docker Compose (VPS)
 ```bash
 cp .env.example .env
 # Mở .env và đặt SESSION_SECRET thật dài & ngẫu nhiên
 docker compose up -d --build
 ```
-
 Dữ liệu SQLite và ảnh bìa được lưu bền vững trong volume `gsn_data` (`/app/data`).
-
-### 2. Chạy trực tiếp trên VPS (PM2 / systemd + Nginx HTTPS)
-
-1. Copy mã nguồn lên server, tạo `.env`:
-   ```env
-   NODE_ENV=production
-   PORT=3000
-   SESSION_SECRET=<chuỗi-hex-64-ký-tự>
-   TRUST_PROXY=true
-   COOKIE_SECURE=true
-   ```
-2. Chạy tiến trình với `node src/server.js` (hoặc `pm2 start src/server.js --name gac-sach-nho`).
-3. Cấu hình Nginx reverse proxy về `http://127.0.0.1:3000` kèm SSL (Let's Encrypt) và `client_max_body_size 3m;`.
-
-### 3. Render.com
-
-Đẩy repo lên GitHub và chọn **New → Blueprint** trên Render — file `render.yaml` đã cấu hình sẵn disk bền vững `/var/data` cho SQLite và ảnh bìa.

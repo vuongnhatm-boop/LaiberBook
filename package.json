@@ -4,13 +4,13 @@
   "description": "Gác Sách Nhỏ — Nền tảng viết, xuất bản và đọc tác phẩm văn học học đường.",
   "main": "src/server.js",
   "engines": {
-    "node": ">=22.5.0"
+    "node": "24.x"
   },
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "test": "node --test tests/api.test.js",
-    "check": "node -e \"require('./src/config');require('./src/auth');require('./src/db');require('./src/app');console.log('Syntax OK')\""
+    "check": "node -e \"require('./src/config');require('./src/auth');require('./src/db');require('./src/app');require('./api/index');console.log('Syntax OK')\""
   },
   "keywords": [
     "literature",

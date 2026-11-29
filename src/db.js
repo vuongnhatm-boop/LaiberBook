@@ -11,8 +11,10 @@ function initDatabase(dbPath, { seedOnEmpty = true } = {}) {
   fs.mkdirSync(path.dirname(dbPath), { recursive: true });
   const db = new DatabaseSync(dbPath);
 
+  try {
+    db.exec('PRAGMA journal_mode = WAL;');
+  } catch {}
   db.exec(`
-    PRAGMA journal_mode = WAL;
     PRAGMA foreign_keys = ON;
     PRAGMA busy_timeout = 5000;
 
