@@ -1,0 +1,173 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { initDatabase } = require('../src/db');
+const { createApp } = require('../src/app');
+
+function startTestServer() {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gsn-test-'));
+  const dbPath = path.join(tmpDir, 'test.db');
+  const uploadDir = path.join(tmpDir, 'uploads');
+  const config = {
+    PUBLIC_DIR: path.resolve(__dirname, '..', 'public'),
+    NODE_ENV: 'test',
+    PORT: 0,
+    HOST: '127.0.0.1',
+    TRUST_PROXY: false,
+    COOKIE_SECURE: false,
+    SEED_ON_EMPTY: true,
+    SESSION_SECRET: 'test-secret-0123456789abcdef0123456789abcdef',
+    DB_PATH: dbPath,
+    UPLOAD_DIR: uploadDir
+  };
+  const db = initDatabase(dbPath, { seedOnEmpty: true });
+  const server = createApp({ db, config });
+  return new Promise(resolve => {
+    server.listen(0, '127.0.0.1', () => {
+      const addr = server.address();
+      resolve({
+        baseUrl: `http://127.0.0.1:${addr.port}`,
+        close: () => new Promise(done => {
+          server.close(() => {
+            try { db.close(); } catch {}
+            fs.rmSync(tmpDir, { recursive: true, force: true });
+            done();
+          });
+        })
+      });
+    });
+  });
+}
+
+async function req(baseUrl, pathname, { method = 'GET', body, cookie } = {}) {
+  const headers = {};
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  if (cookie) headers['Cookie'] = cookie;
+  const res = await fetch(`${baseUrl}${pathname}`, {
+    method,
+    headers,
+    body: body !== undefined ? JSON.stringify(body) : undefined
+  });
+  const setCookie = res.headers.get('set-cookie');
+  const nextCookie = setCookie ? setCookie.split(';')[0] : cookie;
+  const json = await res.json().catch(() => null);
+  return { status: res.status, json, cookie: nextCookie };
+}
+
+test('Full literary workflow: health, public shelf, auth, studio CRUD, admin moderation, hearts & notes', async () => {
+  const srv = await startTestServer();
+  try {
+    /* 1. Healthcheck & public bootstrap */
+    const health = await req(srv.baseUrl, '/api/health');
+    assert.equal(health.status, 200);
+    assert.equal(health.json.ok, true);
+
+    const boot = await req(srv.baseUrl, '/api/bootstrap');
+    assert.equal(boot.status, 200);
+    assert.equal(boot.json.user, null);
+    assert.equal(boot.json.books.length, 6);
+    assert.equal(boot.json.users.every(u => !u.email), true); // Không lộ email công khai
+
+    /* 2. Guest heart & guestbook note */
+    const heartRes = await req(srv.baseUrl, '/api/books/pho-mua-thang-sau/heart', {
+      method: 'POST',
+      body: { delta: 1 }
+    });
+    assert.equal(heartRes.status, 200);
+    assert.equal(heartRes.json.hearts, 217);
+
+    const noteRes = await req(srv.baseUrl, '/api/books/pho-mua-thang-sau/notes', {
+      method: 'POST',
+      body: { name: 'Minh Khôi — 11A1', text: 'Bài viết rất hay!' }
+    });
+    assert.equal(noteRes.status, 201);
+    assert.equal(noteRes.json.note.name, 'Minh Khôi — 11A1');
+
+    /* 3. Register new author & update profile */
+    const reg = await req(srv.baseUrl, '/api/auth/register', {
+      method: 'POST',
+      body: { name: 'Hoàng Lan', email: 'hoanglan@hocsinh.vn', password: 'password123' }
+    });
+    assert.equal(reg.status, 201);
+    assert.equal(reg.json.user.role, 'author');
+    const authorCookie = reg.cookie;
+
+    const prof = await req(srv.baseUrl, '/api/profile', {
+      method: 'PUT',
+      cookie: authorCookie,
+      body: { pen: 'Lan Chi', bio: 'Yêu thơ và nắng thu.' }
+    });
+    assert.equal(prof.status, 200);
+    assert.equal(prof.json.user.pen, 'Lan Chi');
+
+    /* 4. Author creates a book with cover image upload */
+    const tinyPng = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+    const created = await req(srv.baseUrl, '/api/books', {
+      method: 'POST',
+      cookie: authorCookie,
+      body: {
+        title: 'Gió Thu Sân Trường',
+        genre: 'Thơ',
+        synopsis: 'Những vần thơ đầu mùa thu.',
+        blocks: [{ type: 'poem', text: 'Lá vàng rơi nhẹ sân trường' }],
+        coverTemplate: 'kem-nang',
+        coverImage: tinyPng,
+        effect: 'birds',
+        status: 'published'
+      }
+    });
+    assert.equal(created.status, 201);
+    assert.ok(created.json.book.coverImage.startsWith('/uploads/covers/'));
+    const bookId = created.json.book.id;
+
+    const coverFetch = await fetch(`${srv.baseUrl}${created.json.book.coverImage}`);
+    assert.equal(coverFetch.status, 200);
+
+    /* 5. Non-staff cannot access admin endpoints */
+    const forbid = await req(srv.baseUrl, '/api/admin/settings', {
+      method: 'PUT',
+      cookie: authorCookie,
+      body: { requireApproval: true }
+    });
+    assert.equal(forbid.status, 403);
+
+    /* 6. Admin logs in, enables approval mode, retracts book with note, then approves */
+    const adminLogin = await req(srv.baseUrl, '/api/auth/login', {
+      method: 'POST',
+      body: { email: 'bientap@gacsachnho.vn', password: 'gacsach' }
+    });
+    assert.equal(adminLogin.status, 200);
+    assert.equal(adminLogin.json.user.role, 'admin');
+    const adminCookie = adminLogin.cookie;
+
+    const retract = await req(srv.baseUrl, `/api/admin/books/${bookId}`, {
+      method: 'PATCH',
+      cookie: adminCookie,
+      body: { status: 'retracted', reviewNote: 'Thêm khổ thơ thứ hai nhé.' }
+    });
+    assert.equal(retract.status, 200);
+    assert.equal(retract.json.book.status, 'retracted');
+    assert.equal(retract.json.book.reviewNote, 'Thêm khổ thơ thứ hai nhé.');
+
+    const approve = await req(srv.baseUrl, `/api/admin/books/${bookId}`, {
+      method: 'PATCH',
+      cookie: adminCookie,
+      body: { status: 'published', reviewNote: '' }
+    });
+    assert.equal(approve.status, 200);
+    assert.equal(approve.json.book.status, 'published');
+
+    /* 7. Author deletes own book */
+    const del = await req(srv.baseUrl, `/api/books/${bookId}`, {
+      method: 'DELETE',
+      cookie: authorCookie
+    });
+    assert.equal(del.status, 200);
+  } finally {
+    await srv.close();
+  }
+});

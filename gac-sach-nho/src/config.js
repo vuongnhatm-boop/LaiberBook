@@ -1,0 +1,61 @@
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+
+const ROOT_DIR = path.resolve(__dirname, '..');
+
+/* Load .env if present (zero external dependencies) */
+(function loadDotEnv() {
+  const envPath = path.join(ROOT_DIR, '.env');
+  if (!fs.existsSync(envPath)) return;
+  const lines = fs.readFileSync(envPath, 'utf8').split(/\r?\n/);
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) continue;
+    const eq = line.indexOf('=');
+    if (eq <= 0) continue;
+    const key = line.slice(0, eq).trim();
+    let val = line.slice(eq + 1).trim();
+    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+      val = val.slice(1, -1);
+    }
+    if (process.env[key] === undefined) {
+      process.env[key] = val;
+    }
+  }
+})();
+
+const NODE_ENV = process.env.NODE_ENV || 'development';
+const PORT = Math.max(1, Number.parseInt(process.env.PORT || '3000', 10) || 3000);
+const HOST = process.env.HOST || '0.0.0.0';
+const TRUST_PROXY = process.env.TRUST_PROXY === 'true';
+const COOKIE_SECURE = process.env.COOKIE_SECURE === 'true';
+const SEED_ON_EMPTY = process.env.SEED_ON_EMPTY !== 'false';
+
+let SESSION_SECRET = process.env.SESSION_SECRET || '';
+if (!SESSION_SECRET || SESSION_SECRET === 'doi-chuoi-bi-mat-nay-khi-deploy-production') {
+  if (NODE_ENV === 'production') {
+    console.warn('[WARN] SESSION_SECRET chưa được cấu hình riêng! Đang dùng secret tạm thời cho tiến trình hiện tại.');
+  }
+  SESSION_SECRET = crypto.randomBytes(32).toString('hex');
+}
+
+const DB_PATH = path.resolve(ROOT_DIR, process.env.DB_PATH || './data/gacsachnho.db');
+const UPLOAD_DIR = path.resolve(ROOT_DIR, process.env.UPLOAD_DIR || './data/uploads');
+const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
+
+module.exports = {
+  ROOT_DIR,
+  PUBLIC_DIR,
+  NODE_ENV,
+  PORT,
+  HOST,
+  TRUST_PROXY,
+  COOKIE_SECURE,
+  SEED_ON_EMPTY,
+  SESSION_SECRET,
+  DB_PATH,
+  UPLOAD_DIR
+};

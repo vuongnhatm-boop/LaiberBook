@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: gac-sach-nho
+    runtime: node
+    plan: starter
+    buildCommand: npm run check
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "true"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /var/data/gacsachnho.db
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+    disk:
+      name: gac-sach-nho-data
+      mountPath: /var/data
+      sizeGB: 1
