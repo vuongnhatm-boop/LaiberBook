@@ -36,6 +36,7 @@
       @keyframes fadeIn{from{opacity:0} to{opacity:1}}
       body{
         margin:0; font-family:var(--sans); color:var(--ink); background:var(--ivory);
+        overflow-x:hidden;
         background-image:
           radial-gradient(720px 420px at 12% -6%, rgba(255,243,196,.85), rgba(255,243,196,0) 62%),
           radial-gradient(640px 460px at 96% 4%, rgba(230,247,236,.9), rgba(230,247,236,0) 60%),
@@ -283,6 +284,8 @@
       .reader.theme-sepia{background:radial-gradient(900px 500px at 20% -10%, rgba(240,214,160,.68), transparent 60%), #EFE0C1}
       .reader.theme-night{background:radial-gradient(900px 520px at 50% -10%, rgba(245,183,49,.12), transparent 55%), #1A1E24}
       .reader-bar{display:flex; align-items:center; gap:8px; padding:10px 14px; flex-wrap:wrap}
+      .reader-tools{display:contents}
+      .foot-nav{display:none}
       .reader-bar .r-title{font-family:var(--serif); font-weight:700; font-size:16.5px; margin-right:auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:30vw}
       .reader.theme-night .reader-bar .r-title{color:#F5EEDD}
       .rbtn{border:1px solid var(--border); background:rgba(255,255,255,.92); border-radius:999px; padding:7px 13px; font-size:13px; font-weight:600; display:inline-flex; gap:7px; align-items:center; box-shadow:var(--shadow-sm); color:var(--ink); white-space:nowrap; transition:background .15s ease, transform .15s ease, box-shadow .15s ease}
@@ -301,7 +304,7 @@
       .reader.theme-night .font-group .rbtn:hover{background:rgba(255,255,255,.08)}
       .reader.theme-night .font-chip{color:rgba(239,231,210,.7)}
       .stage{flex:1; display:flex; align-items:center; justify-content:center; position:relative; padding:10px 64px 6px; min-height:0}
-      .reader.single .stage{padding:6px 12px 4px}
+      .reader.single .stage{padding:4px 8px}
       .book-shell{position:relative; padding:7px; border-radius:15px;
         background:linear-gradient(145deg,#D8C8A6,#C0AE86 50%,#D3C19C);
         box-shadow:0 28px 56px rgba(27,46,34,.26), 0 8px 20px rgba(27,46,34,.14), inset 0 1px 1px rgba(255,255,255,.45)}
@@ -380,10 +383,10 @@
       .page .pg-num.l{left:32px} .page .pg-num.r{right:32px}
       .page .pg-book{position:absolute; top:14px; max-width:calc(100% - 64px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:8.5px; letter-spacing:.18em; text-transform:uppercase; opacity:.42; font-family:var(--sans); font-weight:600}
       .page .pg-book.l{left:32px} .page .pg-book.r{right:32px}
-      .reader.single .page .pg-in{padding:34px 24px 40px}
-      .reader.single .page .pg-num.l{left:24px} .reader.single .page .pg-num.r{right:24px}
-      .reader.single .page .pg-book{max-width:calc(100% - 48px)}
-      .reader.single .page .pg-book.l{left:24px} .reader.single .page .pg-book.r{right:24px}
+      .reader.single .page .pg-in{padding:30px 20px 36px}
+      .reader.single .page .pg-num.l{left:20px} .reader.single .page .pg-num.r{right:20px}
+      .reader.single .page .pg-book{max-width:calc(100% - 40px)}
+      .reader.single .page .pg-book.l{left:20px} .reader.single .page .pg-book.r{right:20px}
       .page .shade-r{position:absolute; top:0; bottom:0; right:0; width:38px; background:linear-gradient(90deg, transparent, rgba(60,40,10,.08)); pointer-events:none}
       .page .shade-l{position:absolute; top:0; bottom:0; left:0; width:38px; background:linear-gradient(270deg, transparent, rgba(60,40,10,.08)); pointer-events:none}
       .reader.theme-night .page .shade-r{background:linear-gradient(90deg, transparent, rgba(0,0,0,.32))}
@@ -519,29 +522,75 @@
         .featured-card{grid-template-columns:140px 1fr}
       }
       @media (max-width:640px){
-        .brand-name{font-size:16px}
+        .wrap{padding:0 14px}
+        .topbar-in{flex-wrap:wrap; height:auto; min-height:54px; padding:8px 0; gap:8px 10px}
+        .brand{margin-right:auto}
+        .brand-name{font-size:16.5px}
         .brand-mark{width:30px; height:30px}
-        .topbar-in{gap:8px; height:56px}
-        .nav{margin-left:auto}
-        .nav button{padding:8px 8px; font-size:12.5px; white-space:nowrap}
-        #btnLogin{padding:8px 13px; font-size:13px; white-space:nowrap}
-        .userchip .avatar{width:30px; height:30px}
-        .fc-info{padding-top:34px}
-        .hero{padding:34px 0 10px}
-        .featured-card{grid-template-columns:1fr; justify-items:center; text-align:left}
-        .featured-card .fc-info{width:100%}
-        .detail-grid{grid-template-columns:1fr; justify-items:center}
+        .nav{margin-left:0}
+        .nav button{padding:7px 11px; font-size:13px; white-space:nowrap; flex:0 0 auto}
+        .topbar.logged-in .nav{order:3; flex:1 0 100%; padding-top:6px; border-top:1px solid var(--border-soft); gap:6px; overflow-x:auto; scrollbar-width:none}
+        .topbar.logged-in .nav::-webkit-scrollbar{display:none}
+        #btnLogin{padding:7px 13px; font-size:13px; white-space:nowrap}
+        .userchip{gap:7px}
+        .userchip .avatar{width:30px; height:30px; font-size:12px}
+        .userchip .user-pen{max-width:110px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+        .hero{padding:22px 0 8px}
+        .hero-grid{gap:24px}
+        .hero h1{font-size:clamp(27px,7.6vw,36px); margin:12px 0 10px}
+        .hero p.lede{font-size:15px; line-height:1.65; margin-bottom:16px}
+        .hero-stats{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 16px; margin-top:18px}
+        .hstat b{font-size:21px}
+        .featured-card{grid-template-columns:1fr; justify-items:center; text-align:left; padding:48px 16px 18px; gap:14px; border-radius:18px}
+        .featured-card .fc-tag{top:12px; left:16px; right:auto}
+        .featured-card .cover-scene{width:148px; max-width:48vw; margin:0 auto}
+        .featured-card .fc-info{width:100%; padding-top:0}
+        .featured-card .fc-info h3{font-size:20px}
+        .section-head{margin:26px 0 14px}
+        .section-head h2{font-size:24px}
+        .toolbar{gap:8px}
+        .search-box{flex:1 1 100%}
+        select.sel{flex:1 1 calc(50% - 4px); min-width:0; font-size:13px; padding:8px 12px}
+        .chips{flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; margin:0 -14px; padding:2px 14px 6px}
+        .chips::-webkit-scrollbar{display:none}
+        .chip{flex:0 0 auto; white-space:nowrap; font-size:13px; padding:7px 13px}
+        .shelf{grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 12px}
+        .shelf .cover .frame{inset:10px 10px 10px 16px; padding:12px 8px 10px}
+        .shelf .cover .c-title{font-size:clamp(13px,3.6vw,17px)}
+        .shelf .cover .c-author{font-size:10px}
+        .book-meta{padding:12px 2px 0}
+        .book-meta h3{font-size:15px}
+        .book-meta .by{font-size:12px}
+        .scrim{padding:10px}
+        .modal{padding:20px 16px; border-radius:18px; max-height:92dvh}
+        .modal h2{font-size:21px}
+        .detail-grid{grid-template-columns:1fr; justify-items:center; gap:16px}
+        .detail-grid .cover-scene{width:156px; max-width:48vw; margin:0 auto}
         .detail-grid .d-info{width:100%}
+        .panel{padding:16px 14px; border-radius:16px}
         .ed-row2,.ed-cover-studio{grid-template-columns:1fr}
         .ed-cover-studio .ed-cover-live{max-width:160px; margin:0 auto}
         .steps{grid-template-columns:1fr}
-        .shelf{grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:22px 14px}
-        .reader-bar{gap:6px; padding:8px 10px}
-        .reader-bar .r-title{max-width:28vw; font-size:15px}
-        .rbtn{padding:6px 10px; font-size:12.5px}
-        .rbtn .r-lbl,.font-chip{display:none}
-        .nav-zone{width:40px}
-        .nav-zone span{width:36px; height:36px}
+        .reader{height:100dvh; padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom)}
+        .reader-bar{gap:6px; padding:8px 10px 6px}
+        .reader-bar .r-title{flex:1 1 0; min-width:0; max-width:none; font-size:14.5px; margin-right:4px}
+        .reader-tools{order:3; width:100%; display:flex; align-items:center; justify-content:space-between; gap:5px; overflow-x:auto; scrollbar-width:none; padding-top:2px}
+        .reader-tools::-webkit-scrollbar{display:none}
+        .rbtn{padding:6px 10px; font-size:12.5px; min-height:2rem}
+        .rbtn .r-lbl{display:none}
+        .font-group .rbtn{padding:5px 8px; min-height:1.95rem}
+        .font-chip{min-width:26px; font-size:11.5px}
+        .nav-zone{display:none}
+        .foot-nav{display:inline-flex; width:38px; height:38px; padding:0; justify-content:center; flex:none}
+        .foot-nav:disabled{opacity:.32; pointer-events:none}
+        .reader-foot{padding:6px 12px 10px; gap:8px}
+        .page-count{min-width:68px; font-size:12px}
+        .pop{left:10px !important; right:10px !important; width:auto; max-width:380px; margin:0 auto}
+      }
+      @media (max-width:420px){
+        .userchip .user-role{display:none}
+        .userchip .user-pen{max-width:92px}
+        .book-card:hover .cover{transform:none}
       }
       @media (prefers-reduced-motion: reduce){
         .leaf,.single-flip{transition-duration:.01s !important}
@@ -774,12 +823,12 @@ function render(){
   const navAdmin = isStaff() ? '' : 'hidden';
   const authArea = u
     ? '<div class="userchip"><span class="avatar">'+esc(initials(u.name))+'</span>'
-      + '<div style="line-height:1.2"><div style="font-weight:700;font-size:13.5px">'+esc(u.pen)+'</div>'
-      + '<div style="font-size:11.5px;color:var(--ink-faint)">'+({admin:'Quản trị viên',editor:'Biên tập viên',author:'Tác giả'})[u.role]+'</div></div>'
+      + '<div class="user-meta" style="line-height:1.2"><div class="user-pen" style="font-weight:700;font-size:13.5px">'+esc(u.pen)+'</div>'
+      + '<div class="user-role" style="font-size:11.5px;color:var(--ink-faint)">'+({admin:'Quản trị viên',editor:'Biên tập viên',author:'Tác giả'})[u.role]+'</div></div>'
       + '<button class="icon-btn" id="btnLogout" title="Đăng xuất" aria-label="Đăng xuất">'+IC.out+'</button></div>'
     : '<button class="btn primary" id="btnLogin">Đăng nhập</button>';
   app.innerHTML =
-    '<header class="topbar"><div class="wrap topbar-in">'
+    '<header class="topbar'+(u?' logged-in':'')+'"><div class="wrap topbar-in">'
     + '<a class="brand" href="#" id="brandHome"><span class="brand-mark">'+IC.leaf+'</span><span class="brand-name">Gác Sách <em>Nhỏ</em></span></a>'
     + '<nav class="nav">'
     +   '<button data-view="home" class="'+(UI.view==='home'?'on':'')+'">Kệ sách</button>'
@@ -1500,10 +1549,10 @@ function computeMetrics(){
   const RATIO = 0.68; /* chuẩn sách văn học khổ ~14×20.5cm (tỉ lệ 1 trang ≈ 2:3) */
   const single = window.innerWidth < 780;
   const bar = $('.reader-bar'), foot = $('.reader-foot');
-  const chromeH = (bar ? bar.offsetHeight : 64) + (foot ? foot.offsetHeight : 48) + 36;
-  const maxH = Math.round(Math.min(Math.max(window.innerHeight - chromeH, 380), 780));
+  const chromeH = (bar ? bar.offsetHeight : 64) + (foot ? foot.offsetHeight : 48) + 28;
+  const maxH = Math.round(Math.min(Math.max(window.innerHeight - chromeH, 360), 780));
   const maxW = single
-    ? Math.floor(Math.min(window.innerWidth - 36, 480))
+    ? Math.floor(Math.min(window.innerWidth - 20, 480))
     : Math.floor(Math.min((window.innerWidth - 156) / 2, 520));
   let ph = maxH;
   let pw = Math.round(ph * RATIO);
@@ -1513,8 +1562,8 @@ function computeMetrics(){
   }
   pw = Math.max(250, pw);
   return { single, pw, ph,
-           contentW: single ? pw - 48 : pw - 64,
-           contentH: single ? ph - 78 : ph - 84 };
+           contentW: single ? pw - 40 : pw - 64,
+           contentH: single ? ph - 70 : ph - 84 };
 }
 function paginate(book){
   const m = R.metrics, measIn = $('#measIn');
@@ -1745,8 +1794,13 @@ function updateChrome(){
   const pc = $('#pgCount'); if (pc) pc.textContent = 'Trang ' + (cur+1) + ' / ' + total;
   const bar = $('#pgBar'); if (bar) bar.style.width = (total<=1 ? 100 : Math.round(cur/(total-1)*100)) + '%';
   const prev = $('#navPrev'), next = $('#navNext');
-  if (prev) prev.disabled = R.single ? R.idx<=0 : R.leaf<=0;
-  if (next) next.disabled = R.single ? R.idx>=total-1 : R.leaf>=Math.ceil(total/2);
+  const fPrev = $('#footPrev'), fNext = $('#footNext');
+  const atStart = R.single ? R.idx<=0 : R.leaf<=0;
+  const atEnd = R.single ? R.idx>=total-1 : R.leaf>=Math.ceil(total/2);
+  if (prev) prev.disabled = atStart;
+  if (next) next.disabled = atEnd;
+  if (fPrev) fPrev.disabled = atStart;
+  if (fNext) fNext.disabled = atEnd;
   if (!R.preview){ DB.progress[R.book.slug] = cur; savePrefs(); }
 }
 function flip(dir){
@@ -1873,6 +1927,7 @@ function openReader(slug, tempBook, startPage){
     + '<div class="reader-bar">'
     + '<button class="rbtn" id="rClose">'+IC.x+' <span class="r-lbl">Đóng</span></button>'
     + '<span class="r-title">'+esc(book.title)+'</span>'
+    + '<div class="reader-tools">'
     + '<button class="rbtn" id="rToc">'+IC.list+' <span class="r-lbl">Mục lục</span></button>'
     + '<button class="rbtn" id="rTheme">'+IC.sun+' <span class="r-lbl">Môi trường đọc</span></button>'
     + '<div class="font-group">'
@@ -1882,6 +1937,7 @@ function openReader(slug, tempBook, startPage){
     + '</div>'
     + '<button class="rbtn '+(R.sound?'on':'')+'" id="rSound" title="'+(R.sound?'Đang bật tiếng lật giấy':'Đang tắt tiếng lật giấy')+'" aria-label="Bật/tắt tiếng lật giấy">'+(R.sound?IC.vol:IC.volOff)+'</button>'
     + '<button class="rbtn" id="rFx" title="Phát lại hiệu ứng">'+IC.spark+' <span class="r-lbl">Hiệu ứng</span></button>'
+    + '</div>'
     + (R.preview ? '' : '<button class="rbtn" id="rShare" title="Chia sẻ liên kết sách" aria-label="Chia sẻ liên kết sách">'+IC.share+'</button>')
     + (R.preview ? '' : '<button class="rbtn" id="rHeart">'+IC.heart(DB.liked[book.slug])+' <span>'+book.hearts+'</span></button>')
     + '</div>'
@@ -1893,7 +1949,12 @@ function openReader(slug, tempBook, startPage){
     + '<div class="pop" id="tocPop" style="top:8px;left:12px" hidden></div>'
     + '<div class="pop" id="themePop" style="top:8px;right:12px" hidden></div>'
     + '</div>'
-    + '<div class="reader-foot"><span class="page-count" id="pgCount"></span><div class="progress-wrap" id="pgWrap" title="Nhấn để chuyển nhanh đến trang"><div class="progress"><i id="pgBar"></i></div></div></div>'
+    + '<div class="reader-foot">'
+    + '<button class="rbtn foot-nav" id="footPrev" aria-label="Trang trước">'+IC.chevL+'</button>'
+    + '<span class="page-count" id="pgCount"></span>'
+    + '<div class="progress-wrap" id="pgWrap" title="Nhấn để chuyển nhanh đến trang"><div class="progress"><i id="pgBar"></i></div></div>'
+    + '<button class="rbtn foot-nav" id="footNext" aria-label="Trang sau">'+IC.chevR+'</button>'
+    + '</div>'
     + '</div>';
   document.body.style.overflow = 'hidden';
 
@@ -1907,6 +1968,8 @@ function openReader(slug, tempBook, startPage){
   $('#rClose').addEventListener('click', closeReader);
   $('#navPrev').addEventListener('click', ()=>flip(-1));
   $('#navNext').addEventListener('click', ()=>flip(1));
+  $('#footPrev').addEventListener('click', ()=>flip(-1));
+  $('#footNext').addEventListener('click', ()=>flip(1));
   $('#rFontUp').addEventListener('click', ()=> changeFont(1));
   $('#rFontDown').addEventListener('click', ()=> changeFont(-1));
   $('#rSound').addEventListener('click', e => {
@@ -1958,7 +2021,7 @@ function openReader(slug, tempBook, startPage){
   });
 
   /* click left/right page to flip, swipe & dismiss popovers */
-  let tx = null;
+  let tx = null, ty = null;
   const stage = $('#stage');
   const bookEl = $('#book3d');
   bookEl.addEventListener('click', e => {
@@ -1976,11 +2039,17 @@ function openReader(slug, tempBook, startPage){
       if (th) th.hidden = true;
     }
   });
-  stage.addEventListener('touchstart', e => { tx = e.changedTouches[0].clientX; }, {passive:true});
+  stage.addEventListener('touchstart', e => {
+    if (e.target.closest('form, input, textarea, button, select, a, .pop')) { tx = null; ty = null; return; }
+    tx = e.changedTouches[0].clientX;
+    ty = e.changedTouches[0].clientY;
+  }, {passive:true});
   stage.addEventListener('touchend', e => {
-    if (tx === null) return;
-    const dx = e.changedTouches[0].clientX - tx; tx = null;
-    if (Math.abs(dx) > 52) flip(dx < 0 ? 1 : -1);
+    if (tx === null || ty === null) return;
+    const dx = e.changedTouches[0].clientX - tx;
+    const dy = e.changedTouches[0].clientY - ty;
+    tx = null; ty = null;
+    if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.35) flip(dx < 0 ? 1 : -1);
   }, {passive:true});
   document.addEventListener('keydown', readerKeys);
   window.addEventListener('resize', readerResize);
