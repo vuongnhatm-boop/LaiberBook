@@ -69,20 +69,20 @@ test('Full literary workflow: health, public shelf, auth, studio CRUD, admin mod
     const boot = await req(srv.baseUrl, '/api/bootstrap');
     assert.equal(boot.status, 200);
     assert.equal(boot.json.user, null);
-    assert.equal(boot.json.books.length, 7);
+    assert.equal(boot.json.books.length, 1);
     assert.ok(boot.json.books.some(b => b.slug === 'tap-tho-kiep-nguoi'));
     assert.ok(boot.json.users.some(u => u.name === 'Vương Nhật Minh'));
     assert.equal(boot.json.users.every(u => !u.email), true); // Không lộ email công khai
 
     /* 2. Guest heart & guestbook note */
-    const heartRes = await req(srv.baseUrl, '/api/books/pho-mua-thang-sau/heart', {
+    const heartRes = await req(srv.baseUrl, '/api/books/tap-tho-kiep-nguoi/heart', {
       method: 'POST',
       body: { delta: 1 }
     });
     assert.equal(heartRes.status, 200);
-    assert.equal(heartRes.json.hearts, 217);
+    assert.equal(heartRes.json.hearts, 169);
 
-    const noteRes = await req(srv.baseUrl, '/api/books/pho-mua-thang-sau/notes', {
+    const noteRes = await req(srv.baseUrl, '/api/books/tap-tho-kiep-nguoi/notes', {
       method: 'POST',
       body: { name: 'Minh Khôi — 11A1', text: 'Bài viết rất hay!' }
     });
@@ -206,7 +206,7 @@ test('Vercel serverless handler (api/index.js) serves /, /api/health, and /api/b
 
     const boot = await req(baseUrl, '/api/bootstrap');
     assert.equal(boot.status, 200);
-    assert.equal(boot.json.books.length, 7);
+    assert.equal(boot.json.books.length, 1);
   } finally {
     await new Promise(done => server.close(done));
     try { if (globalThis.__gacSachDb) globalThis.__gacSachDb.close(); } catch {}

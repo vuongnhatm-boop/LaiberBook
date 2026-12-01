@@ -20,7 +20,7 @@ gac-sach-nho/
 │   ├── config.js         # Cấu hình env & đường dẫn lưu trữ (tự dùng /tmp trên Vercel)
 │   ├── auth.js           # Băm mật khẩu scrypt + cookie phiên HMAC-SHA256
 │   ├── db.js             # Khởi tạo SQLite WAL, schema & seed dữ liệu mẫu
-│   ├── seed.js           # 6 tác phẩm mẫu, 7 tài khoản & lưu bút mẫu
+│   ├── seed.js           # Tác phẩm Tập Thơ Kiếp Người & tài khoản mẫu
 │   ├── app.js            # REST API, static server, rate limit & security headers
 │   └── server.js         # Khởi chạy HTTP server & graceful shutdown
 └── tests/
@@ -55,7 +55,7 @@ npm test
 ## Tài khoản mẫu (nạp sẵn khi DB trống)
 
 - **Ban biên tập (Admin)**: `bientap@gacsachnho.vn` / `gacsach`
-- **Tác giả mẫu**: `quocbao@hocsinh.vn` / `gacsach`
+- **Tác giả**: `nhatminh@hocsinh.vn` / `gacsach`
 
 > Đổi mật khẩu hoặc xóa/tạo tài khoản mới khi đưa vào sử dụng thật cho nhà trường.
 

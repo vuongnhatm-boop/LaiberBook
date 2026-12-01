@@ -1042,7 +1042,7 @@ function openAuthModal(){
     + '<div class="field"><label for="aPass">Mật khẩu</label><input class="inp" id="aPass" type="password" autocomplete="current-password" placeholder="Ít nhất 6 ký tự" required></div>'
     + '<button class="btn primary" style="width:100%;justify-content:center" id="authSubmit">Đăng nhập</button></form>'
     + '<div class="demo-logins"><div style="font-size:12.5px;font-weight:700;color:var(--ink-faint);letter-spacing:.05em">VÀO NHANH BẰNG TÀI KHOẢN MẪU</div>'
-    + '<button id="demoAuthor" type="button"><span class="avatar">QB</span><span><b>Trần Quốc Bảo — Tác giả</b><span>quocbao@hocsinh.vn · Chủ nhân của “Chiếc Xe Đạp Cũ Của Cha”.</span></span></button>'
+    + '<button id="demoAuthor" type="button"><span class="avatar">NM</span><span><b>Vương Nhật Minh — Tác giả</b><span>nhatminh@hocsinh.vn · Tác giả của “Tập Thơ Kiếp Người”.</span></span></button>'
     + '<button id="demoAdmin" type="button"><span class="avatar" style="background:linear-gradient(140deg,#C98F12,#F5B731)">TH</span><span><b>Thu Hằng — Ban biên tập</b><span>bientap@gacsachnho.vn · Duyệt bài, ghim sách tuần, phân quyền.</span></span></button></div>'
   );
   let mode = 'login';
@@ -1084,7 +1084,7 @@ function openAuthModal(){
       if ($('#authSubmit')) $('#authSubmit').disabled = false;
     }
   });
-  const da = $('#demoAuthor'); if (da) da.addEventListener('click', async ()=>{ try{ await doLogin('quocbao@hocsinh.vn','gacsach','studio'); }catch(ex){ err(ex.message); } });
+  const da = $('#demoAuthor'); if (da) da.addEventListener('click', async ()=>{ try{ await doLogin('nhatminh@hocsinh.vn','gacsach','studio'); }catch(ex){ err(ex.message); } });
   const dm = $('#demoAdmin'); if (dm) dm.addEventListener('click', async ()=>{ try{ await doLogin('bientap@gacsachnho.vn','gacsach','admin'); }catch(ex){ err(ex.message); } });
 }
 
