@@ -78,7 +78,7 @@ function initDatabase(dbPath, { seedOnEmpty = true } = {}) {
 function ensureDefaultSettings(db) {
   const ins = db.prepare('INSERT OR IGNORE INTO app_settings (key, value_json) VALUES (?, ?)');
   ins.run('requireApproval', JSON.stringify(false));
-  ins.run('featuredSlug', JSON.stringify('chiec-xe-dap-cu-cua-cha'));
+  ins.run('featuredSlug', JSON.stringify('tap-tho-kiep-nguoi'));
 }
 
 function seedDatabase(db) {
@@ -120,7 +120,7 @@ function seedDatabase(db) {
       }
     }
     db.prepare('INSERT OR REPLACE INTO app_settings (key, value_json) VALUES (?, ?)').run('requireApproval', JSON.stringify(false));
-    db.prepare('INSERT OR REPLACE INTO app_settings (key, value_json) VALUES (?, ?)').run('featuredSlug', JSON.stringify('chiec-xe-dap-cu-cua-cha'));
+    db.prepare('INSERT OR REPLACE INTO app_settings (key, value_json) VALUES (?, ?)').run('featuredSlug', JSON.stringify('tap-tho-kiep-nguoi'));
     db.exec('COMMIT');
   } catch (err) {
     db.exec('ROLLBACK');

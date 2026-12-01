@@ -156,7 +156,7 @@ function createRequestHandler({ db, config }) {
 
   function getSettings() {
     const rows = db.prepare('SELECT key, value_json FROM app_settings').all();
-    const out = { requireApproval: false, featuredSlug: 'chiec-xe-dap-cu-cua-cha' };
+    const out = { requireApproval: false, featuredSlug: 'tap-tho-kiep-nguoi' };
     for (const r of rows) {
       try {
         out[r.key] = JSON.parse(r.value_json);
