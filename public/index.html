@@ -379,13 +379,13 @@
       .leaf.turning-next .face.front,.leaf.turning-prev .face.front{box-shadow:-12px 6px 28px rgba(27,46,34,.12), inset -3px 0 0 rgba(212,199,170,.28)}
       .leaf.turning-next .face.back,.leaf.turning-prev .face.back{box-shadow:12px 6px 28px rgba(27,46,34,.12), inset 3px 0 0 rgba(212,199,170,.28)}
       .page .pg-in{position:absolute; inset:0; padding:38px 32px 42px; overflow:hidden; font-family:var(--book-font); font-kerning:normal; text-rendering:optimizeLegibility}
-      .page .pg-in.is-poem{display:flex; flex-direction:column; justify-content:center; padding-top:34px; padding-bottom:46px}
+      .page .pg-in.is-poem{display:flex; flex-direction:column; justify-content:center; padding:32px 20px 44px}
       .page .pg-num{position:absolute; bottom:14px; font-size:10px; color:inherit; opacity:.55; font-family:var(--book-font); font-weight:500; letter-spacing:.05em}
       .page .pg-num.l{left:32px} .page .pg-num.r{right:32px}
       .page .pg-book{position:absolute; top:14px; max-width:calc(100% - 64px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:8.5px; letter-spacing:.18em; text-transform:uppercase; opacity:.42; font-family:var(--sans); font-weight:600}
       .page .pg-book.l{left:32px} .page .pg-book.r{right:32px}
       .reader.single .page .pg-in{padding:30px 20px 36px}
-      .reader.single .page .pg-in.is-poem{padding-top:28px; padding-bottom:40px}
+      .reader.single .page .pg-in.is-poem{padding:24px 14px 36px}
       .reader.single .page .pg-num.l{left:20px} .reader.single .page .pg-num.r{right:20px}
       .reader.single .page .pg-book{max-width:calc(100% - 40px)}
       .reader.single .page .pg-book.l{left:20px} .reader.single .page .pg-book.r{right:20px}
@@ -393,7 +393,7 @@
       .page .shade-l{position:absolute; top:0; bottom:0; left:0; width:38px; background:linear-gradient(270deg, transparent, rgba(60,40,10,.08)); pointer-events:none}
       .reader.theme-night .page .shade-r{background:linear-gradient(90deg, transparent, rgba(0,0,0,.32))}
       .reader.theme-night .page .shade-l{background:linear-gradient(270deg, transparent, rgba(0,0,0,.32))}
-      .pg-h{font-family:var(--serif); font-size:1.22em; line-height:1.34; margin:.2em 0 .82em; text-align:center; font-weight:700; letter-spacing:.01em; overflow-wrap:anywhere}
+      .pg-h{font-family:var(--serif); font-size:1.22em; line-height:1.34; margin:.2em 0 .82em; text-align:center; font-weight:700; letter-spacing:.01em; overflow-wrap:anywhere; text-wrap:balance}
       .pg-h:first-child{margin-top:.1em}
       .pg-h::after{content:""; display:block; width:34px; height:1px; background:currentColor; opacity:.28; margin:.48em auto 0}
       .pg-h.compact-h{font-size:1.14em; margin:0 0 .52em}
@@ -407,6 +407,7 @@
       .pg-poem{width:fit-content; max-width:100%; margin:.1em auto .92em; text-align:left}
       .pg-in.is-poem .pg-poem{margin-bottom:0}
       .pg-poem p{font-size:1em; line-height:1.76; margin:0; font-style:normal; letter-spacing:.005em; overflow-wrap:break-word}
+      .pg-poem.nowrap-probe p{white-space:nowrap}
       .pg-poem.luc-bat p.lb-6{padding-left:1.45em}
       .pg-poem .gap{height:.78em}
       .pg-poem.compact p{font-size:.93em; line-height:1.54}
@@ -452,7 +453,7 @@
       .btoc-row:hover{background:rgba(43,122,75,.10); color:var(--emerald-deep)}
       .reader.theme-night .btoc-row:hover{background:rgba(255,255,255,.08); color:var(--gold)}
       .btoc-row .btoc-t{font-weight:600}
-      .btoc-row .btoc-dots{flex:1; border-bottom:1.2px dotted currentColor; opacity:.28; transform:translateY(-3px); min-width:14px}
+      .btoc-row .btoc-dots{flex:1; border-bottom:1.2px dotted currentColor; opacity:.28; transform:translateY(-3px); min-width:8px}
       .btoc-row .btoc-p{font-family:var(--sans); font-size:10.5px; font-weight:700; opacity:.68; white-space:nowrap}
       .book-toc .btoc-foot{margin-top:8px; text-align:center; font-family:var(--sans); font-size:10px; opacity:.55}
       .gb-wrap{display:flex; flex-direction:column; height:100%}
@@ -1557,9 +1558,10 @@ function isLucBatPoem(lines){
   }
   return totalPairs > 0 && (pairs / totalPairs) >= 0.75;
 }
-function poemFragmentHTML(lines, lucBat, compact){
+function poemFragmentHTML(lines, lucBat, compact, extraClass, scale){
   const isLB = lucBat !== undefined ? lucBat : isLucBatPoem(lines);
-  return '<div class="pg-poem'+(isLB?' luc-bat':'')+(compact?' compact':'')+'">' + lines.map(l => {
+  const styleAttr = scale && scale < 1 ? ' style="font-size:'+scale+'em"' : '';
+  return '<div class="pg-poem'+(isLB?' luc-bat':'')+(compact?' compact':'')+(extraClass?' '+extraClass:'')+'"'+styleAttr+'>' + lines.map(l => {
     const t = l.trim();
     if (!t) return '<div class="gap"></div>';
     const cls = isLB && t.split(/\s+/).length === 6 ? ' class="lb-6"' : '';
@@ -1572,14 +1574,14 @@ function poemHTML(text){
 
 /* ---------- smart pagination (measured, never clipped) ---------- */
 function computeMetrics(){
-  const RATIO = 0.68; /* chuẩn sách văn học khổ ~14×20.5cm (tỉ lệ 1 trang ≈ 2:3) */
+  const RATIO = 0.70; /* chuẩn sách văn học khổ ~14.5×20.5cm */
   const single = window.innerWidth < 780;
   const bar = $('.reader-bar'), foot = $('.reader-foot');
-  const chromeH = (bar ? bar.offsetHeight : 64) + (foot ? foot.offsetHeight : 48) + 28;
+  const chromeH = (bar ? bar.offsetHeight : 56) + (foot ? foot.offsetHeight : 44) + 22;
   const maxH = Math.round(Math.min(Math.max(window.innerHeight - chromeH, 360), 780));
   const maxW = single
     ? Math.floor(Math.min(window.innerWidth - 20, 480))
-    : Math.floor(Math.min((window.innerWidth - 156) / 2, 520));
+    : Math.floor(Math.min((window.innerWidth - 144) / 2, 540));
   let ph = maxH;
   let pw = Math.round(ph * RATIO);
   if (pw > maxW){
@@ -1589,11 +1591,18 @@ function computeMetrics(){
   pw = Math.max(250, pw);
   return { single, pw, ph,
            contentW: single ? pw - 40 : pw - 64,
-           contentH: single ? ph - 70 : ph - 84 };
+           contentH: single ? ph - 70 : ph - 84,
+           poemW: single ? pw - 28 : pw - 40,
+           poemH: single ? ph - 62 : ph - 78 };
 }
 function paginate(book){
   const m = R.metrics, measIn = $('#measIn');
-  measIn.style.width = m.contentW + 'px';
+  let activeW = m.contentW, activeH = m.contentH;
+  const setBox = (w, h) => {
+    activeW = w; activeH = h;
+    measIn.style.width = w + 'px';
+  };
+  setBox(m.contentW, m.contentH);
   measIn.style.fontSize = R.font + 'px';
   const pages = [{t:'title'}, {t:'intro'}, {t:'toc'}];
   const toc = [
@@ -1604,7 +1613,16 @@ function paginate(book){
   let cur = [], curIsPoem = false;
   const fits = html => {
     measIn.innerHTML = cur.join('') + html;
-    return measIn.getBoundingClientRect().height <= m.contentH;
+    return measIn.getBoundingClientRect().height <= activeH;
+  };
+  const fitPoemHTML = (lines, isLB, compact, targetW) => {
+    const prevW = measIn.style.width;
+    measIn.style.width = 'max-content';
+    measIn.innerHTML = poemFragmentHTML(lines, isLB, compact, 'nowrap-probe');
+    const naturalW = measIn.getBoundingClientRect().width;
+    measIn.style.width = prevW;
+    const scale = naturalW > targetW ? Math.max(0.74, Math.floor((targetW / naturalW) * 97) / 100) : 1;
+    return poemFragmentHTML(lines, isLB, compact, '', scale);
   };
   const flush = () => {
     if (cur.length){
@@ -1634,7 +1652,7 @@ function paginate(book){
       if (rest) flush();
     }
   };
-  const addPoemStanzas = (lines, isLB, compact) => {
+  const addPoemStanzas = (lines, isLB, compact, targetW) => {
     const stanzas = [];
     let buf = [];
     lines.forEach(l => {
@@ -1648,14 +1666,14 @@ function paginate(book){
     let pending = [];
     stanzas.forEach(st => {
       const trial = pending.length ? pending.concat([''], st) : st.slice();
-      if (fits(poemFragmentHTML(trial, isLB, compact))){
+      if (fits(fitPoemHTML(trial, isLB, compact, targetW))){
         pending = trial;
         return;
       }
       if (pending.length){
-        cur.push(poemFragmentHTML(pending, isLB, compact));
+        cur.push(fitPoemHTML(pending, isLB, compact, targetW));
         flush();
-        if (fits(poemFragmentHTML(st, isLB, compact))){
+        if (fits(fitPoemHTML(st, isLB, compact, targetW))){
           pending = st.slice();
           return;
         }
@@ -1665,13 +1683,13 @@ function paginate(book){
       let lineBuf = [];
       st.forEach(line => {
         const trialL = lineBuf.concat([line]);
-        if (fits(poemFragmentHTML(trialL, isLB, compact))){ lineBuf = trialL; return; }
-        if (lineBuf.length){ cur.push(poemFragmentHTML(lineBuf, isLB, compact)); flush(); lineBuf = [line]; }
+        if (fits(fitPoemHTML(trialL, isLB, compact, targetW))){ lineBuf = trialL; return; }
+        if (lineBuf.length){ cur.push(fitPoemHTML(lineBuf, isLB, compact, targetW)); flush(); lineBuf = [line]; }
         else { lineBuf = [line]; }
       });
       pending = lineBuf;
     });
-    if (pending.length) cur.push(poemFragmentHTML(pending, isLB, compact));
+    if (pending.length) cur.push(fitPoemHTML(pending, isLB, compact, targetW));
   };
   const blocks = book.blocks || [];
   for (let bi = 0; bi < blocks.length; bi++){
@@ -1683,33 +1701,38 @@ function paginate(book){
       const isolatedPoem = next && next.type === 'poem' && (!afterNext || afterNext.type === 'pagebreak');
       if (isolatedPoem){
         flush();
+        setBox(m.poemW, m.poemH);
         const lines = String(next.text || '').split('\n');
         const isLB = isLucBatPoem(lines);
         const hNorm = blockHTML(bl);
-        const pNorm = poemFragmentHTML(lines, isLB, false);
+        const pNorm = fitPoemHTML(lines, isLB, false, m.poemW);
         toc.push({title: bl.text, page: pages.length});
         if (fits(hNorm + pNorm)){
           cur.push(hNorm, pNorm);
           curIsPoem = true;
           flush();
+          setBox(m.contentW, m.contentH);
           bi++;
           continue;
         }
         const hComp = '<h3 class="pg-h compact-h">'+esc(bl.text)+'</h3>';
-        const pComp = poemFragmentHTML(lines, isLB, true);
+        const pComp = fitPoemHTML(lines, isLB, true, m.poemW);
         if (fits(hComp + pComp)){
           cur.push(hComp, pComp);
           curIsPoem = true;
           flush();
+          setBox(m.contentW, m.contentH);
           bi++;
           continue;
         }
         cur.push(hNorm);
-        addPoemStanzas(lines, isLB, true);
+        addPoemStanzas(lines, isLB, true, m.poemW);
         flush();
+        setBox(m.contentW, m.contentH);
         bi++;
         continue;
       }
+      setBox(m.contentW, m.contentH);
       const html = blockHTML(bl);
       if (cur.length && !fits(html + '<p class="pg-p" style="margin:0">Á<br>Á</p>')) flush();
       toc.push({title: bl.text, page: pages.length});
@@ -1720,7 +1743,7 @@ function paginate(book){
     if (bl.type === 'poem'){
       const lines = String(bl.text||'').split('\n');
       const isLB = isLucBatPoem(lines);
-      addPoemStanzas(lines, isLB, false);
+      addPoemStanzas(lines, isLB, false, activeW);
       continue;
     }
     if (!String(bl.text||'').trim()) continue;
