@@ -1751,6 +1751,7 @@ function paginate(book){
     else addText((t,first)=> blockHTML(Object.assign({}, bl, {text:t}), !first), bl.text);
   }
   flush();
+  if (!toc.some(t => t.page >= 3) && pages.length > 3) toc.push({title: book.title, page: 3});
   toc.push({title:'Lưu bút bạn đọc', page: pages.length});
   pages.push({t:'gb'});
   return {pages, toc};
