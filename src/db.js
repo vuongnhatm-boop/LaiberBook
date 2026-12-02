@@ -40,6 +40,7 @@ function initDatabase(dbPath, { seedOnEmpty = true } = {}) {
       cover_image TEXT NOT NULL DEFAULT '',
       effect TEXT NOT NULL DEFAULT 'sunbeams',
       hearts INTEGER NOT NULL DEFAULT 0,
+      votes INTEGER NOT NULL DEFAULT 0,
       status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'pending', 'published', 'retracted')),
       review_note TEXT NOT NULL DEFAULT '',
       author_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -49,6 +50,17 @@ function initDatabase(dbPath, { seedOnEmpty = true } = {}) {
 
     CREATE INDEX IF NOT EXISTS idx_books_status ON books(status);
     CREATE INDEX IF NOT EXISTS idx_books_author ON books(author_id);
+
+    CREATE TABLE IF NOT EXISTS book_votes (
+      id TEXT PRIMARY KEY,
+      book_id TEXT NOT NULL REFERENCES books(id) ON DELETE CASCADE,
+      voter_key TEXT NOT NULL,
+      voter_name TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL,
+      UNIQUE(book_id, voter_key)
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_votes_book ON book_votes(book_id);
 
     CREATE TABLE IF NOT EXISTS book_notes (
       id TEXT PRIMARY KEY,
@@ -66,6 +78,11 @@ function initDatabase(dbPath, { seedOnEmpty = true } = {}) {
       value_json TEXT NOT NULL
     );
   `);
+
+  const bookCols = db.prepare('PRAGMA table_info(books)').all();
+  if (!bookCols.some(c => c.name === 'votes')) {
+    db.exec('ALTER TABLE books ADD COLUMN votes INTEGER NOT NULL DEFAULT 0;');
+  }
 
   const count = db.prepare('SELECT COUNT(*) AS n FROM users').get().n;
   if (seedOnEmpty && count === 0) {
@@ -88,8 +105,8 @@ function seedDatabase(db) {
     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
   `);
   const insBook = db.prepare(`
-    INSERT INTO books (id, slug, title, genre, synopsis, blocks_json, cover_template, cover_image, effect, hearts, status, review_note, author_id, created_at, updated_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    INSERT INTO books (id, slug, title, genre, synopsis, blocks_json, cover_template, cover_image, effect, hearts, votes, status, review_note, author_id, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
   const insNote = db.prepare(`
     INSERT INTO book_notes (id, book_id, guest_name, body, created_date, created_at)
@@ -107,7 +124,7 @@ function seedDatabase(db) {
       insBook.run(
         b.id, b.slug, b.title, b.genre, b.synopsis || '',
         JSON.stringify(b.blocks || []), b.coverTemplate || 'kem-nang',
-        b.coverImage || '', b.effect || 'sunbeams', Number(b.hearts) || 0,
+        b.coverImage || '', b.effect || 'sunbeams', Number(b.hearts) || 0, Number(b.votes) || 0,
         b.status || 'published', b.reviewNote || '', b.authorId,
         b.createdAt, nowIso
       );
@@ -131,7 +148,7 @@ function seedDatabase(db) {
 function resetDatabaseToSeed(db) {
   db.exec('BEGIN');
   try {
-    db.exec('DELETE FROM book_notes; DELETE FROM books; DELETE FROM users; DELETE FROM app_settings;');
+    db.exec('DELETE FROM book_votes; DELETE FROM book_notes; DELETE FROM books; DELETE FROM users; DELETE FROM app_settings;');
     db.exec('COMMIT');
   } catch (err) {
     db.exec('ROLLBACK');

@@ -90,6 +90,29 @@ test('Full literary workflow: health, public shelf, auth, studio CRUD, admin mod
     assert.equal(noteRes.status, 201);
     assert.equal(noteRes.json.note.name, 'Minh Khôi — 11A1');
 
+    /* 2b. Guest voting & Tiểu thuyết genre */
+    const voteUp = await req(srv.baseUrl, '/api/books/tap-tho-kiep-nguoi/vote', {
+      method: 'POST',
+      body: { action: 'up' }
+    });
+    assert.equal(voteUp.status, 200);
+    assert.equal(voteUp.json.voted, true);
+    assert.equal(voteUp.json.votes, 1);
+    const voterCookie = voteUp.cookie;
+    assert.ok(voterCookie && voterCookie.startsWith('gsn_voter='));
+
+    const bootAfterVote = await req(srv.baseUrl, '/api/bootstrap', { cookie: voterCookie });
+    assert.ok(bootAfterVote.json.votedSlugs.includes('tap-tho-kiep-nguoi'));
+
+    const voteDown = await req(srv.baseUrl, '/api/books/tap-tho-kiep-nguoi/vote', {
+      method: 'POST',
+      cookie: voterCookie,
+      body: { action: 'down' }
+    });
+    assert.equal(voteDown.status, 200);
+    assert.equal(voteDown.json.voted, false);
+    assert.equal(voteDown.json.votes, 0);
+
     /* 3. Register new author & update profile */
     const reg = await req(srv.baseUrl, '/api/auth/register', {
       method: 'POST',
@@ -218,5 +241,41 @@ test('Vercel serverless handler (api/index.js) serves /, /api/health, and /api/b
       else process.env[k] = v;
     }
     fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('Tiểu thuyết genre and cross-instance session rehydration work seamlessly', async () => {
+  const srvA = await startTestServer();
+  const srvB = await startTestServer();
+  try {
+    const reg = await req(srvA.baseUrl, '/api/auth/register', {
+      method: 'POST',
+      body: { name: 'Minh Thư', email: 'minhthu@hocsinh.vn', password: 'password123' }
+    });
+    assert.equal(reg.status, 201);
+    const cookie = reg.cookie;
+
+    /* Send cookie from Instance A directly to Instance B (fresh DB) */
+    const bootB = await req(srvB.baseUrl, '/api/bootstrap', { cookie });
+    assert.equal(bootB.status, 200);
+    assert.equal(bootB.json.user.email, 'minhthu@hocsinh.vn');
+
+    /* Create a Tiểu thuyết work on Instance B using rehydrated session */
+    const created = await req(srvB.baseUrl, '/api/books', {
+      method: 'POST',
+      cookie,
+      body: {
+        title: 'Mùa Hạ Không Tên',
+        genre: 'Tiểu thuyết',
+        synopsis: 'Chương mở đầu tiểu thuyết học đường.',
+        blocks: [{ type: 'heading', text: 'Chương 1' }, { type: 'para', text: 'Sân trường vắng lặng sau cơn mưa.' }],
+        status: 'published'
+      }
+    });
+    assert.equal(created.status, 201);
+    assert.equal(created.json.book.genre, 'Tiểu thuyết');
+  } finally {
+    await srvA.close();
+    await srvB.close();
   }
 });

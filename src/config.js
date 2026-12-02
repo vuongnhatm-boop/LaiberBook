@@ -36,20 +36,48 @@ const TRUST_PROXY = process.env.TRUST_PROXY !== undefined ? process.env.TRUST_PR
 const COOKIE_SECURE = process.env.COOKIE_SECURE === 'true';
 const SEED_ON_EMPTY = process.env.SEED_ON_EMPTY !== 'false';
 
-let SESSION_SECRET = process.env.SESSION_SECRET || '';
-if (!SESSION_SECRET || SESSION_SECRET === 'doi-chuoi-bi-mat-nay-khi-deploy-production') {
-  if (NODE_ENV === 'production') {
-    console.warn('[WARN] SESSION_SECRET chưa được cấu hình riêng! Đang dùng secret tạm thời cho tiến trình hiện tại.');
-  }
-  SESSION_SECRET = crypto.randomBytes(32).toString('hex');
-}
-
 const DEFAULT_DB_PATH = IS_VERCEL ? path.join(os.tmpdir(), 'gacsachnho.db') : './data/gacsachnho.db';
 const DEFAULT_UPLOAD_DIR = IS_VERCEL ? path.join(os.tmpdir(), 'gacsachnho-uploads') : './data/uploads';
 
 const DB_PATH = path.resolve(ROOT_DIR, process.env.DB_PATH || DEFAULT_DB_PATH);
 const UPLOAD_DIR = path.resolve(ROOT_DIR, process.env.UPLOAD_DIR || DEFAULT_UPLOAD_DIR);
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
+
+function resolveSessionSecret() {
+  const envSecret = process.env.SESSION_SECRET || '';
+  if (envSecret && envSecret !== 'doi-chuoi-bi-mat-nay-khi-deploy-production') {
+    return envSecret;
+  }
+  if (IS_VERCEL) {
+    if (NODE_ENV === 'production') {
+      console.warn('[WARN] SESSION_SECRET chưa được đặt trong Vercel Environment Variables; đang dùng khóa ổn định theo deployment.');
+    }
+    const seedMaterial = [
+      process.env.VERCEL_PROJECT_ID || '',
+      process.env.VERCEL_DEPLOYMENT_ID || '',
+      process.env.VERCEL_GIT_REPO_ID || '',
+      process.env.VERCEL_URL || '',
+      ROOT_DIR
+    ].join('|');
+    return crypto.createHmac('sha256', 'gac-sach-nho-vercel-session').update(seedMaterial).digest('hex');
+  }
+  if (NODE_ENV !== 'test') {
+    try {
+      const secretFile = path.join(path.dirname(DB_PATH), '.session-secret');
+      if (fs.existsSync(secretFile)) {
+        const saved = fs.readFileSync(secretFile, 'utf8').trim();
+        if (saved.length >= 32) return saved;
+      }
+      fs.mkdirSync(path.dirname(secretFile), { recursive: true });
+      const generated = crypto.randomBytes(32).toString('hex');
+      fs.writeFileSync(secretFile, generated, { mode: 0o600 });
+      return generated;
+    } catch {}
+  }
+  return crypto.randomBytes(32).toString('hex');
+}
+
+const SESSION_SECRET = resolveSessionSecret();
 
 module.exports = {
   ROOT_DIR,

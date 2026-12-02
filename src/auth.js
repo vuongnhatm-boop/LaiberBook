@@ -3,6 +3,7 @@
 const crypto = require('node:crypto');
 
 const COOKIE_NAME = 'gsn_session';
+const VOTER_COOKIE_NAME = 'gsn_voter';
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 ngày
 
 function hashPassword(password) {
@@ -25,11 +26,23 @@ function verifyPassword(password, stored) {
   }
 }
 
-function signSession(userId, secret) {
-  const payload = Buffer.from(JSON.stringify({
-    uid: userId,
+function signSession(userOrId, secret) {
+  const uid = typeof userOrId === 'string' ? userOrId : userOrId && userOrId.id;
+  const body = {
+    uid,
     exp: Date.now() + SESSION_TTL_MS
-  })).toString('base64url');
+  };
+  if (userOrId && typeof userOrId === 'object') {
+    body.u = {
+      id: userOrId.id,
+      name: String(userOrId.name || '').slice(0, 60),
+      pen: String(userOrId.pen || userOrId.name || '').slice(0, 60),
+      email: String(userOrId.email || '').toLowerCase().slice(0, 120),
+      role: userOrId.role === 'admin' || userOrId.role === 'editor' ? userOrId.role : 'author',
+      bio: String(userOrId.bio || '').slice(0, 320)
+    };
+  }
+  const payload = Buffer.from(JSON.stringify(body)).toString('base64url');
   const sig = crypto.createHmac('sha256', secret).update(payload).digest('base64url');
   return `${payload}.${sig}`;
 }
@@ -45,7 +58,7 @@ function verifySession(token, secret) {
     if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
     const data = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
     if (!data || !data.uid || typeof data.exp !== 'number' || data.exp < Date.now()) return null;
-    return data.uid;
+    return { uid: data.uid, user: data.u || null };
   } catch {
     return null;
   }
@@ -68,9 +81,9 @@ function parseCookies(header) {
   return out;
 }
 
-function buildCookieHeader(value, { maxAge, secure }) {
+function buildNamedCookieHeader(name, value, { maxAge, secure }) {
   const parts = [
-    `${COOKIE_NAME}=${encodeURIComponent(value)}`,
+    `${name}=${encodeURIComponent(value)}`,
     'Path=/',
     'HttpOnly',
     'SameSite=Lax',
@@ -80,13 +93,19 @@ function buildCookieHeader(value, { maxAge, secure }) {
   return parts.join('; ');
 }
 
+function buildCookieHeader(value, opts) {
+  return buildNamedCookieHeader(COOKIE_NAME, value, opts);
+}
+
 module.exports = {
   COOKIE_NAME,
+  VOTER_COOKIE_NAME,
   SESSION_TTL_MS,
   hashPassword,
   verifyPassword,
   signSession,
   verifySession,
   parseCookies,
-  buildCookieHeader
+  buildCookieHeader,
+  buildNamedCookieHeader
 };

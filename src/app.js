@@ -11,12 +11,14 @@ const {
   verifySession,
   parseCookies,
   buildCookieHeader,
+  buildNamedCookieHeader,
   COOKIE_NAME,
+  VOTER_COOKIE_NAME,
   SESSION_TTL_MS
 } = require('./auth');
 const { resetDatabaseToSeed } = require('./db');
 
-const GENRES = new Set(['Thơ', 'Truyện ngắn', 'Tản văn', 'Tùy bút', 'Nghị luận', 'Kịch ngắn']);
+const GENRES = new Set(['Thơ', 'Truyện ngắn', 'Tiểu thuyết', 'Tản văn', 'Tùy bút', 'Nghị luận', 'Kịch ngắn']);
 const EFFECTS = new Set(['birds', 'butterflies', 'petals', 'sunbeams', 'rainbow', 'fireflies', 'none']);
 const COVERS = new Set(['kem-nang', 'hong-dao', 'xanh-ngoc', 'troi-som', 'giay-kraft', 'phuong-do']);
 const BLOCK_TYPES = new Set(['heading', 'para', 'dropcap', 'poem', 'dialogue', 'stage', 'pagebreak']);
@@ -76,6 +78,7 @@ function createRequestHandler({ db, config }) {
 
   const authLimiter = createRateLimiter({ windowMs: 60_000, max: 25 });
   const noteLimiter = createRateLimiter({ windowMs: 60_000, max: 20 });
+  const voteLimiter = createRateLimiter({ windowMs: 60_000, max: 45 });
 
   function getClientIp(req) {
     if (config.TRUST_PROXY && req.headers['x-forwarded-for']) {
@@ -108,7 +111,13 @@ function createRequestHandler({ db, config }) {
   }
 
   function readJsonBody(req, maxBytes = 1024 * 1024) {
-    if (req.body !== undefined) {
+    let preParsed;
+    try {
+      preParsed = req.body;
+    } catch {
+      return Promise.reject(Object.assign(new Error('JSON không hợp lệ.'), { status: 400 }));
+    }
+    if (preParsed !== undefined) {
       if (typeof req.body === 'string') {
         try { return Promise.resolve(JSON.parse(req.body || '{}')); } catch {
           return Promise.reject(Object.assign(new Error('JSON không hợp lệ.'), { status: 400 }));
@@ -149,9 +158,43 @@ function createRequestHandler({ db, config }) {
 
   function getCurrentUser(req) {
     const cookies = parseCookies(req.headers.cookie);
-    const uid = verifySession(cookies[COOKIE_NAME], config.SESSION_SECRET);
-    if (!uid) return null;
-    return db.prepare('SELECT id, name, pen, email, role, bio, created_at FROM users WHERE id = ?').get(uid) || null;
+    const session = verifySession(cookies[COOKIE_NAME], config.SESSION_SECRET);
+    if (!session) return null;
+    let row = db.prepare('SELECT id, name, pen, email, role, bio, created_at FROM users WHERE id = ?').get(session.uid);
+    if (!row && session.user && session.user.email) {
+      row = db.prepare('SELECT id, name, pen, email, role, bio, created_at FROM users WHERE email = ?').get(session.user.email);
+      if (!row) {
+        const nowIso = new Date().toISOString();
+        const u = session.user;
+        db.prepare(`
+          INSERT OR IGNORE INTO users (id, name, pen, email, pass_hash, role, bio, created_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        `).run(u.id, u.name, u.pen || u.name, u.email, hashPassword(crypto.randomBytes(16).toString('hex')), u.role || 'author', u.bio || '', nowIso);
+        row = db.prepare('SELECT id, name, pen, email, role, bio, created_at FROM users WHERE id = ?').get(u.id);
+      }
+    }
+    return row || null;
+  }
+
+  function getVoterIdentity(req, user) {
+    if (user) {
+      return { voterKey: 'user:' + user.id, voterName: user.pen || user.name, setCookie: null };
+    }
+    const cookies = parseCookies(req.headers.cookie);
+    const raw = String(cookies[VOTER_COOKIE_NAME] || '').trim();
+    if (/^[a-zA-Z0-9_-]{8,64}$/.test(raw)) {
+      return { voterKey: 'guest:' + raw, voterName: 'Bạn đọc', setCookie: null };
+    }
+    const vid = crypto.randomUUID();
+    const setCookie = buildNamedCookieHeader(VOTER_COOKIE_NAME, vid, { maxAge: 365 * 24 * 3600, secure: isHttpsReq(req) });
+    return { voterKey: 'guest:' + vid, voterName: 'Bạn đọc', setCookie };
+  }
+
+  function peekVoterKey(req, user) {
+    if (user) return 'user:' + user.id;
+    const cookies = parseCookies(req.headers.cookie);
+    const raw = String(cookies[VOTER_COOKIE_NAME] || '').trim();
+    return /^[a-zA-Z0-9_-]{8,64}$/.test(raw) ? 'guest:' + raw : null;
   }
 
   function getSettings() {
@@ -179,6 +222,7 @@ function createRequestHandler({ db, config }) {
       coverImage: row.cover_image,
       effect: row.effect,
       hearts: row.hearts,
+      votes: Number(row.votes) || 0,
       status: row.status,
       reviewNote: row.review_note,
       authorId: row.author_id,
@@ -187,7 +231,7 @@ function createRequestHandler({ db, config }) {
     };
   }
 
-  function getBootstrapPayload(user) {
+  function getBootstrapPayload(user, voterKey = null) {
     const isStaff = user && (user.role === 'admin' || user.role === 'editor');
     const userRows = isStaff
       ? db.prepare('SELECT id, name, pen, email, role, bio FROM users ORDER BY created_at ASC').all()
@@ -230,6 +274,9 @@ function createRequestHandler({ db, config }) {
       })),
       books,
       notes,
+      votedSlugs: voterKey
+        ? db.prepare("SELECT b.slug FROM book_votes v JOIN books b ON b.id = v.book_id WHERE v.voter_key = ? AND b.status = 'published'").all(voterKey).map(r => r.slug)
+        : [],
       settings: getSettings()
     };
   }
@@ -330,7 +377,7 @@ function createRequestHandler({ db, config }) {
       /* ---------- Bootstrap ---------- */
       if (method === 'GET' && pathname === '/api/bootstrap') {
         const user = getCurrentUser(req);
-        sendJson(res, 200, getBootstrapPayload(user));
+        sendJson(res, 200, getBootstrapPayload(user, peekVoterKey(req, user)));
         return;
       }
 
@@ -348,10 +395,10 @@ function createRequestHandler({ db, config }) {
           sendJson(res, 401, { error: 'Email hoặc mật khẩu chưa đúng.' });
           return;
         }
-        const token = signSession(row.id, config.SESSION_SECRET);
-        const cookie = buildCookieHeader(token, { maxAge: Math.floor(SESSION_TTL_MS / 1000), secure: isHttpsReq(req) });
         const user = { id: row.id, name: row.name, pen: row.pen, email: row.email, role: row.role, bio: row.bio };
-        sendJson(res, 200, getBootstrapPayload(user), { 'Set-Cookie': cookie });
+        const token = signSession(user, config.SESSION_SECRET);
+        const cookie = buildCookieHeader(token, { maxAge: Math.floor(SESSION_TTL_MS / 1000), secure: isHttpsReq(req) });
+        sendJson(res, 200, getBootstrapPayload(user, 'user:' + user.id), { 'Set-Cookie': cookie });
         return;
       }
 
@@ -393,10 +440,10 @@ function createRequestHandler({ db, config }) {
           VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         `).run(id, name, pen || name, email, hashPassword(password), role, bio, nowIso);
 
-        const token = signSession(id, config.SESSION_SECRET);
-        const cookie = buildCookieHeader(token, { maxAge: Math.floor(SESSION_TTL_MS / 1000), secure: isHttpsReq(req) });
         const user = { id, name, pen: pen || name, email, role, bio };
-        sendJson(res, 201, getBootstrapPayload(user), { 'Set-Cookie': cookie });
+        const token = signSession(user, config.SESSION_SECRET);
+        const cookie = buildCookieHeader(token, { maxAge: Math.floor(SESSION_TTL_MS / 1000), secure: isHttpsReq(req) });
+        sendJson(res, 201, getBootstrapPayload(user, 'user:' + user.id), { 'Set-Cookie': cookie });
         return;
       }
 
@@ -531,6 +578,38 @@ function createRequestHandler({ db, config }) {
         return;
       }
 
+      const voteMatch = /^\/api\/books\/([^/]+)\/vote$/.exec(pathname);
+      if (voteMatch && method === 'POST') {
+        if (!voteLimiter(getClientIp(req))) {
+          sendJson(res, 429, { error: 'Bạn thao tác bình chọn hơi nhanh, vui lòng thử lại sau một lát.' });
+          return;
+        }
+        const slug = voteMatch[1];
+        const body = await readJsonBody(req, 16 * 1024);
+        const existing = db.prepare("SELECT id, votes FROM books WHERE slug = ? AND status = 'published'").get(slug);
+        if (!existing) { sendJson(res, 404, { error: 'Không tìm thấy tác phẩm.' }); return; }
+        const user = getCurrentUser(req);
+        const voter = getVoterIdentity(req, user);
+        const hasVote = db.prepare('SELECT id FROM book_votes WHERE book_id = ? AND voter_key = ?').get(existing.id, voter.voterKey);
+        const action = body.action === 'up' || body.action === 'down' ? body.action : 'toggle';
+        let voted = !!hasVote;
+        if ((action === 'toggle' && hasVote) || (action === 'down' && hasVote)) {
+          db.prepare('DELETE FROM book_votes WHERE book_id = ? AND voter_key = ?').run(existing.id, voter.voterKey);
+          voted = false;
+        } else if ((action === 'toggle' && !hasVote) || (action === 'up' && !hasVote)) {
+          db.prepare(`
+            INSERT OR IGNORE INTO book_votes (id, book_id, voter_key, voter_name, created_at)
+            VALUES (?, ?, ?, ?, ?)
+          `).run('vt-' + crypto.randomUUID(), existing.id, voter.voterKey, voter.voterName, new Date().toISOString());
+          voted = true;
+        }
+        const totalVotes = db.prepare('SELECT COUNT(*) AS n FROM book_votes WHERE book_id = ?').get(existing.id).n;
+        db.prepare('UPDATE books SET votes = ? WHERE id = ?').run(totalVotes, existing.id);
+        const headers = voter.setCookie ? { 'Set-Cookie': voter.setCookie } : {};
+        sendJson(res, 200, { votes: totalVotes, voted }, headers);
+        return;
+      }
+
       const noteMatch = /^\/api\/books\/([^/]+)\/notes$/.exec(pathname);
       if (noteMatch && method === 'POST') {
         if (!noteLimiter(getClientIp(req))) {
@@ -634,7 +713,7 @@ function createRequestHandler({ db, config }) {
         }
         resetDatabaseToSeed(db);
         const freshAdmin = db.prepare('SELECT id, name, pen, email, role, bio FROM users WHERE id = ?').get('u-admin');
-        const token = signSession(freshAdmin.id, config.SESSION_SECRET);
+        const token = signSession(freshAdmin, config.SESSION_SECRET);
         const cookie = buildCookieHeader(token, { maxAge: Math.floor(SESSION_TTL_MS / 1000), secure: isHttpsReq(req) });
         sendJson(res, 200, getBootstrapPayload(freshAdmin), { 'Set-Cookie': cookie });
         return;

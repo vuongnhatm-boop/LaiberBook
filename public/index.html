@@ -169,21 +169,51 @@
       select.sel{border:1px solid var(--border); background:var(--paper); border-radius:999px; padding:8px 14px; font-size:13.5px; font-weight:600; box-shadow:var(--shadow-sm)}
       .shelf{display:grid; grid-template-columns:repeat(auto-fill,minmax(196px,1fr)); gap:34px 24px; padding-bottom:14px}
       .shelf-status{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:14px; font-size:13px; color:var(--ink-faint); font-weight:600}
-      .book-card{cursor:pointer; background:transparent; border:0; text-align:left; padding:0; font-family:var(--sans); position:relative}
+      .book-card{background:transparent; border:0; text-align:left; padding:0; font-family:var(--sans); position:relative; display:flex; flex-direction:column}
+      .book-open{cursor:pointer; background:transparent; border:0; text-align:left; padding:0; font-family:var(--sans); width:100%; display:block; color:inherit}
       .book-card .cover-wrap{position:relative}
       .book-card .cover-wrap::after{content:""; position:absolute; left:10%; right:10%; bottom:-9px; height:12px; border-radius:50%;
         background:radial-gradient(ellipse at center, rgba(27,46,34,.18), transparent 72%); transition:transform .35s ease, opacity .35s ease; pointer-events:none}
       .book-card .cover{transition:transform .35s cubic-bezier(.22,.61,.36,1), box-shadow .35s ease}
-      .book-card:hover .cover{transform:translateY(-8px) rotate(-.5deg); box-shadow:14px 24px 38px rgba(27,46,34,.24), 2px 4px 10px rgba(27,46,34,.14)}
-      .book-card:hover .cover-wrap::after{transform:scaleX(.86); opacity:.55}
+      .book-open:hover .cover{transform:translateY(-8px) rotate(-.5deg); box-shadow:14px 24px 38px rgba(27,46,34,.24), 2px 4px 10px rgba(27,46,34,.14)}
+      .book-open:hover .cover-wrap::after{transform:scaleX(.86); opacity:.55}
       .read-pill{position:absolute; left:18px; bottom:12px; z-index:5; background:rgba(27,46,34,.86); color:#FFF6DC; backdrop-filter:blur(6px);
         font-size:11px; font-weight:700; padding:4px 9px; border-radius:999px; box-shadow:0 4px 10px rgba(0,0,0,.22); letter-spacing:.02em}
-      .book-meta{padding:16px 4px 0}
+      .book-meta{padding:14px 2px 0; display:flex; flex-direction:column; flex:1}
       .book-meta h3{font-size:17.5px; margin:0 0 3px; line-height:1.3; transition:color .2s ease}
-      .book-card:hover .book-meta h3{color:var(--emerald)}
+      .book-open:hover .book-meta h3{color:var(--emerald)}
       .book-meta .by{font-size:13px; color:var(--ink-faint); font-weight:600}
-      .book-meta .row{display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-top:7px; font-size:12px; color:var(--ink-faint); font-weight:600}
+      .book-meta .row{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-top:7px; font-size:12px; color:var(--ink-faint); font-weight:600}
+      .card-actions{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:8px}
+      .card-pill{border:1px solid var(--border); background:var(--paper); color:var(--ink-soft); border-radius:999px; padding:4px 10px; font-size:12px; font-weight:700; display:inline-flex; align-items:center; gap:4px; min-height:1.9rem; box-shadow:var(--shadow-sm); transition:transform .12s ease, background .15s ease, border-color .15s ease}
+      .card-pill:hover{transform:translateY(-1px); border-color:#D8CEB4}
+      .card-pill svg.ic{width:14px; height:14px}
+      .card-pill.like-pill{color:var(--coral)}
+      .card-pill.like-pill.on{background:#FDECEA; border-color:#F4B8B1; color:#B93122}
+      .card-pill.vote-pill{color:#9E6B00}
+      .card-pill.vote-pill.on{background:#FFF3C4; border-color:#E7BA47; color:#6D4800}
       .heart-n{display:inline-flex; align-items:center; gap:4px; color:var(--coral)}
+
+      /* ---------- Voting leaderboard ---------- */
+      .vote-board{background:var(--paper); border:1px solid var(--border); border-radius:22px; padding:22px; box-shadow:var(--shadow-sm); margin:24px 0 8px}
+      .vb-head{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:16px}
+      .vb-head h2{margin:0; font-size:24px; display:flex; align-items:center; gap:8px}
+      .vb-head h2 svg.ic{color:var(--gold-deep); width:22px; height:22px}
+      .vb-head .sub{font-size:13.5px; color:var(--ink-faint); margin-top:4px}
+      .vb-total{font-size:12.5px; font-weight:700; color:#7A5400; background:var(--sun); border:1px solid #F0D98B; padding:5px 12px; border-radius:999px; white-space:nowrap}
+      .vb-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+      .vb-item{display:flex; align-items:center; gap:12px; border:1px solid var(--border-soft); background:#FFFDF8; border-radius:16px; padding:12px; transition:border-color .15s ease, box-shadow .15s ease}
+      .vb-item:hover{border-color:#DCD2B8; box-shadow:var(--shadow-sm)}
+      .vb-rank{width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:13px; flex:none; background:#EFECE2; color:var(--ink-soft)}
+      .vb-rank.r1{background:linear-gradient(150deg,#FFD66B,#E5A011); color:#4A3000}
+      .vb-rank.r2{background:linear-gradient(150deg,#E8EDF2,#BCC6D1); color:#27323F}
+      .vb-rank.r3{background:linear-gradient(150deg,#F2C5A5,#C97C4B); color:#421E08}
+      .vb-item .mini{width:40px; flex:none; cursor:pointer}
+      .vb-info{flex:1; min-width:0}
+      .vb-title{font-family:var(--serif); font-weight:700; font-size:15.5px; line-height:1.3; margin:0; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+      .vb-title:hover{color:var(--emerald)}
+      .vb-sub{font-size:12px; color:var(--ink-faint); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+      .vb-acts{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:7px}
       .empty-box{background:var(--paper); border:1.5px dashed #DDD3B8; border-radius:18px; padding:44px 24px; text-align:center; color:var(--ink-soft)}
       .empty-box .hand{font-size:26px; color:var(--emerald); display:block; margin-bottom:6px}
 
@@ -571,6 +601,10 @@
         .book-meta{padding:12px 2px 0}
         .book-meta h3{font-size:15px}
         .book-meta .by{font-size:12px}
+        .card-pill{padding:4px 8px; font-size:11.5px}
+        .vote-board{padding:16px 14px; border-radius:18px}
+        .vb-head h2{font-size:20px}
+        .vb-grid{grid-template-columns:1fr}
         .scrim{padding:10px}
         .modal{padding:20px 16px; border-radius:18px; max-height:92dvh}
         .modal h2{font-size:21px}
@@ -660,6 +694,7 @@ const IC = {
   leaf:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-4 3-8 8-9 3-.6 6 0 8 0 0 2 .4 5 0 8-1 5-5 8-9 8Z"/><path d="M4 21c4-6 8-9 12-11"/></svg>',
   search:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
   heart:(f)=>'<svg class="ic" viewBox="0 0 24 24" fill="'+(f?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4Z"/></svg>',
+  star:(f)=>'<svg class="ic" viewBox="0 0 24 24" fill="'+(f?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>',
   book:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
   pen:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>',
   x:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
@@ -680,7 +715,7 @@ const IC = {
 const ORN = '<svg width="44" height="20" viewBox="0 0 44 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 12c6-1 12-4 20-9 8 5 14 8 20 9"/><path d="M22 3v13"/><path d="M22 10c-3 0-5-2-5.4-4.6C19.4 5.6 21.4 7.4 22 10Z"/><path d="M22 10c3 0 5-2 5.4-4.6C24.6 5.6 22.6 7.4 22 10Z"/><circle cx="22" cy="17.4" r="1.3" fill="currentColor" stroke="none"/></svg>';
 
 /* ---------- vocab ---------- */
-const GENRES = ['Thơ','Truyện ngắn','Tản văn','Tùy bút','Nghị luận','Kịch ngắn'];
+const GENRES = ['Thơ','Truyện ngắn','Tiểu thuyết','Tản văn','Tùy bút','Nghị luận','Kịch ngắn'];
 const EFFECTS = {
   birds:'Đàn chim tung cánh', butterflies:'Đàn bướm mùa xuân', petals:'Hoa phượng & cánh đào rơi',
   sunbeams:'Nắng mai & bụi tiên', rainbow:'Mưa bóng mây', fireflies:'Đom đóm đêm trăng', none:'Yên tĩnh'
@@ -715,6 +750,7 @@ const DB = {
   settings: { requireApproval:false, featuredSlug:'' },
   session: null,
   liked: {},
+  voted: {},
   progress: {},
   readerPrefs: { v:4, font:12.5, theme:'sun', sound:true }
 };
@@ -727,6 +763,9 @@ function applyBootstrap(data){
   if (Array.isArray(data.users)) DB.users = data.users;
   if (Array.isArray(data.books)) DB.books = data.books;
   if (data.notes && typeof data.notes === 'object') DB.notes = data.notes;
+  if (Array.isArray(data.votedSlugs)){
+    data.votedSlugs.forEach(sl => { DB.voted[sl] = true; });
+  }
   if (data.settings && typeof data.settings === 'object'){
     DB.settings = Object.assign({ requireApproval:false, featuredSlug:'' }, data.settings);
   }
@@ -746,7 +785,7 @@ function bookStats(book){
 
 function savePrefs(){
   try{
-    localStorage.setItem(PREF_KEY, JSON.stringify({ liked:DB.liked, progress:DB.progress, readerPrefs:DB.readerPrefs }));
+    localStorage.setItem(PREF_KEY, JSON.stringify({ liked:DB.liked, voted:DB.voted, progress:DB.progress, readerPrefs:DB.readerPrefs }));
   }catch(e){}
 }
 function loadPrefs(){
@@ -756,6 +795,7 @@ function loadPrefs(){
     const p = JSON.parse(raw);
     if (p && typeof p === 'object'){
       if (p.liked && typeof p.liked === 'object') DB.liked = p.liked;
+      if (p.voted && typeof p.voted === 'object') DB.voted = p.voted;
       if (p.progress && typeof p.progress === 'object') DB.progress = p.progress;
       if (p.readerPrefs && typeof p.readerPrefs === 'object'){
         if (p.readerPrefs.v === 4 && typeof p.readerPrefs.font === 'number') DB.readerPrefs.font = Math.max(10, Math.min(17.5, p.readerPrefs.font));
@@ -884,8 +924,8 @@ function renderHome(){
     + '<div class="hero-stats">'
     + '<div class="hstat"><b>'+pub.length+'</b><span>TÁC PHẨM ĐÃ XUẤT BẢN</span></div>'
     + '<div class="hstat"><b>'+DB.users.filter(u=>u.role==='author').length+'</b><span>TÁC GIẢ HỌC SINH</span></div>'
-    + '<div class="hstat"><b>'+GENRES.length+'</b><span>THỂ LOẠI VĂN HỌC</span></div>'
-    + '<div class="hstat"><b>'+pub.reduce((s,b)=>s+b.hearts,0)+'</b><span>LƯỢT THẢ TIM</span></div>'
+    + '<div class="hstat"><b id="heroHeartsTotal">'+pub.reduce((s,b)=>s+b.hearts,0)+'</b><span>LƯỢT THÍCH</span></div>'
+    + '<div class="hstat"><b id="heroVotesTotal">'+pub.reduce((s,b)=>s+(b.votes||0),0)+'</b><span>PHIẾU BÌNH CHỌN</span></div>'
     + '</div></div>'
     + (feat ? (()=>{
         const fs = bookStats(feat), fp = DB.progress[feat.slug] || 0;
@@ -893,17 +933,21 @@ function renderHome(){
           + '<div class="cover-scene"><div class="cover-3d" style="cursor:pointer" id="featCover">'+coverHTML(feat)+'</div></div>'
           + '<div class="fc-info"><span class="genre-pill">'+esc(feat.genre)+'</span><h3>'+esc(feat.title)+'</h3>'
           + '<div class="by">'+esc(authorFull(feat))+' · ~'+fs.mins+' phút đọc</div><p>'+esc(feat.synopsis)+'</p>'
-          + '<div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="featRead">'+(fp>0?'Đọc tiếp (tr. '+(fp+1)+')':'Đọc ngay')+'</button>'
-          + '<button class="btn" id="featDetail">Lời mở đầu &amp; Mục lục</button></div></div></div>';
+          + '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="featRead">'+(fp>0?'Đọc tiếp (tr. '+(fp+1)+')':'Đọc ngay')+'</button>'
+          + '<button class="btn" id="featDetail">Lời mở đầu &amp; Mục lục</button>'
+          + '<button class="btn sm '+(DB.liked[feat.slug]?'coral':'')+'" id="featHeart" type="button">'+IC.heart(DB.liked[feat.slug])+' <span>'+feat.hearts+'</span></button>'
+          + '<button class="btn sm '+(DB.voted[feat.slug]?'gold':'')+'" id="featVote" type="button">'+IC.star(DB.voted[feat.slug])+' <span>'+(feat.votes||0)+'</span></button></div></div></div>';
       })() : '')
     + '</div></section>'
+    + '<section class="wrap"><div class="vote-board" id="voteBoard"></div></section>'
     + '<section class="wrap"><div class="section-head"><div><h2>Kệ sách chung</h2><div class="sub">Tìm theo tên sách hoặc tác giả — gõ không dấu cũng được.</div></div></div>'
     + '<div class="toolbar"><div class="search-box">'+IC.search+'<input id="q" type="search" placeholder="Tìm “phố mưa”, “xe đạp”, tên tác giả…" value="'+esc(UI.query)+'" aria-label="Tìm kiếm tác phẩm"></div>'
     + '<select class="sel" id="authorSel" aria-label="Lọc theo tác giả"><option>Tất cả</option>'
     + authors.map(a=>'<option '+(UI.author===a?'selected':'')+'>'+esc(a)+'</option>').join('') + '</select>'
     + '<select class="sel" id="sortSel" aria-label="Sắp xếp">'
     + '<option value="new" '+(UI.sort==='new'?'selected':'')+'>Mới xuất bản</option>'
-    + '<option value="hearts" '+(UI.sort==='hearts'?'selected':'')+'>Nhiều tim nhất</option>'
+    + '<option value="votes" '+(UI.sort==='votes'?'selected':'')+'>Được bình chọn nhiều</option>'
+    + '<option value="hearts" '+(UI.sort==='hearts'?'selected':'')+'>Nhiều lượt thích</option>'
     + '<option value="az" '+(UI.sort==='az'?'selected':'')+'>Tên sách A–Z</option></select></div>'
     + '<div class="chips" id="genreChips">'
     + ['Tất cả',...GENRES].map(g=>'<button class="chip '+(UI.genre===g?'on':'')+'" data-g="'+esc(g)+'">'+esc(g)+'</button>').join('')
@@ -921,12 +965,69 @@ function renderHome(){
     $('#featRead').addEventListener('click', ()=> openReader(feat.slug));
     $('#featDetail').addEventListener('click', ()=> openReader(feat.slug, null, 1));
     $('#featCover').addEventListener('click', ()=> openReader(feat.slug));
+    $('#featHeart').addEventListener('click', ()=> toggleLike(feat.slug));
+    $('#featVote').addEventListener('click', ()=> toggleVote(feat.slug));
   }
   $('#q').addEventListener('input', e => { UI.query = e.target.value; renderShelf(); });
   $('#authorSel').addEventListener('change', e => { UI.author = e.target.value; renderShelf(); });
   $('#sortSel').addEventListener('change', e => { UI.sort = e.target.value; renderShelf(); });
   $$('#genreChips .chip').forEach(c => c.addEventListener('click', ()=>{ UI.genre = c.dataset.g; $$('#genreChips .chip').forEach(x=>x.classList.toggle('on', x===c)); renderShelf(); }));
+  renderVoteBoard();
   renderShelf();
+}
+
+function refreshSocialUI(){
+  const pub = publishedBooks();
+  const ht = $('#heroHeartsTotal'); if (ht) ht.textContent = pub.reduce((s,b)=>s+b.hearts,0);
+  const vt = $('#heroVotesTotal'); if (vt) vt.textContent = pub.reduce((s,b)=>s+(b.votes||0),0);
+  const feat = pub.find(b=>b.slug===DB.settings.featuredSlug) || pub[0];
+  if (feat){
+    const fh = $('#featHeart');
+    if (fh){
+      fh.className = 'btn sm ' + (DB.liked[feat.slug] ? 'coral' : '');
+      fh.innerHTML = IC.heart(DB.liked[feat.slug]) + ' <span>' + feat.hearts + '</span>';
+    }
+    const fv = $('#featVote');
+    if (fv){
+      fv.className = 'btn sm ' + (DB.voted[feat.slug] ? 'gold' : '');
+      fv.innerHTML = IC.star(DB.voted[feat.slug]) + ' <span>' + (feat.votes || 0) + '</span>';
+    }
+  }
+  if (UI.view === 'home'){
+    renderVoteBoard();
+    renderShelf();
+  }
+}
+
+function renderVoteBoard(){
+  const host = $('#voteBoard'); if (!host) return;
+  const pub = publishedBooks();
+  if (!pub.length){ host.style.display = 'none'; return; }
+  host.style.display = '';
+  const totalVotes = pub.reduce((s,b)=>s+(b.votes||0), 0);
+  const top = pub.slice().sort((a,b)=> (b.votes||0)-(a.votes||0) || b.hearts-a.hearts || b.createdAt.localeCompare(a.createdAt)).slice(0, 4);
+  host.innerHTML =
+    '<div class="vb-head"><div><h2>'+IC.star(true)+' Bình chọn tác phẩm hay</h2>'
+    + '<div class="sub">Nhấn <b>Bình chọn</b> hoặc <b>Thích</b> cho tác phẩm bạn tâm đắc — thứ hạng cập nhật trực tiếp trên kệ sách.</div></div>'
+    + '<span class="vb-total">'+totalVotes+' phiếu bình chọn</span></div>'
+    + '<div class="vb-grid">'
+    + top.map((b, idx) =>
+        '<div class="vb-item">'
+        + '<span class="vb-rank r'+(idx+1)+'">#'+(idx+1)+'</span>'
+        + '<div class="mini" data-open="'+esc(b.slug)+'" title="Đọc '+esc(b.title)+'">'+coverHTML(b)+'</div>'
+        + '<div class="vb-info">'
+        +   '<h3 class="vb-title" data-open="'+esc(b.slug)+'">'+esc(b.title)+'</h3>'
+        +   '<div class="vb-sub">'+esc(authorName(b))+' · '+esc(b.genre)+'</div>'
+        +   '<div class="vb-acts">'
+        +     '<button type="button" class="card-pill like-pill '+(DB.liked[b.slug]?'on':'')+'" data-like="'+esc(b.slug)+'">'+IC.heart(DB.liked[b.slug])+' <span>'+b.hearts+'</span></button>'
+        +     '<button type="button" class="card-pill vote-pill '+(DB.voted[b.slug]?'on':'')+'" data-vote="'+esc(b.slug)+'">'+IC.star(DB.voted[b.slug])+' <span>'+(b.votes||0)+' '+(DB.voted[b.slug]?'Đã bình chọn':'Bình chọn')+'</span></button>'
+        +   '</div>'
+        + '</div></div>'
+      ).join('')
+    + '</div>';
+  $$('#voteBoard [data-open]').forEach(el => el.addEventListener('click', ()=> openReader(el.dataset.open)));
+  $$('#voteBoard [data-like]').forEach(el => el.addEventListener('click', ()=> toggleLike(el.dataset.like)));
+  $$('#voteBoard [data-vote]').forEach(el => el.addEventListener('click', ()=> toggleVote(el.dataset.vote)));
 }
 
 function renderShelf(){
@@ -940,7 +1041,8 @@ function renderShelf(){
     if (q && !(fold(b.title).includes(q) || fold(authorName(b)).includes(q) || fold(authorFull(b)).includes(q) || fold(b.synopsis).includes(q))) return false;
     return true;
   });
-  if (UI.sort==='hearts') list.sort((a,b)=>b.hearts-a.hearts);
+  if (UI.sort==='votes') list.sort((a,b)=>(b.votes||0)-(a.votes||0) || b.hearts-a.hearts);
+  else if (UI.sort==='hearts') list.sort((a,b)=>b.hearts-a.hearts || (b.votes||0)-(a.votes||0));
   else if (UI.sort==='az') list.sort((a,b)=>a.title.localeCompare(b.title,'vi'));
   else list.sort((a,b)=> b.createdAt.localeCompare(a.createdAt));
 
@@ -962,16 +1064,23 @@ function renderShelf(){
   shelf.innerHTML = list.map(b => {
     const stInfo = bookStats(b);
     const prog = DB.progress[b.slug] || 0;
-    return '<button class="book-card" data-slug="'+esc(b.slug)+'" aria-label="Đọc sách '+esc(b.title)+'">'
+    const liked = !!DB.liked[b.slug], voted = !!DB.voted[b.slug];
+    return '<article class="book-card">'
+      + '<button type="button" class="book-open" data-slug="'+esc(b.slug)+'" aria-label="Đọc sách '+esc(b.title)+'">'
       + '<div class="cover-wrap">'+coverHTML(b)
       + (prog > 0 ? '<span class="read-pill">Đọc tiếp · tr. '+(prog+1)+'</span>' : '')
       + '</div>'
       + '<div class="book-meta"><h3>'+esc(b.title)+'</h3><div class="by">'+esc(authorName(b))+' · ~'+stInfo.mins+' phút</div>'
       + '<div class="row"><span class="genre-pill">'+esc(b.genre)+'</span>'
-      + '<span class="heart-n">'+IC.heart(DB.liked[b.slug])+' '+b.hearts+'</span>'
-      + '<span>'+(DB.notes[b.slug]||[]).length+' lưu bút</span></div></div></button>';
+      + '<span>'+(DB.notes[b.slug]||[]).length+' lưu bút</span></div></div></button>'
+      + '<div class="card-actions">'
+      + '<button type="button" class="card-pill like-pill '+(liked?'on':'')+'" data-like="'+esc(b.slug)+'" aria-label="Thích '+esc(b.title)+'">'+IC.heart(liked)+' <span>'+b.hearts+'</span></button>'
+      + '<button type="button" class="card-pill vote-pill '+(voted?'on':'')+'" data-vote="'+esc(b.slug)+'" aria-label="Bình chọn '+esc(b.title)+'">'+IC.star(voted)+' <span>'+(b.votes||0)+' '+(voted?'Đã chọn':'Bình chọn')+'</span></button>'
+      + '</div></article>';
   }).join('');
-  $$('#shelf .book-card').forEach(c => c.addEventListener('click', ()=> openReader(c.dataset.slug)));
+  $$('#shelf .book-open').forEach(c => c.addEventListener('click', ()=> openReader(c.dataset.slug)));
+  $$('#shelf [data-like]').forEach(c => c.addEventListener('click', ()=> toggleLike(c.dataset.like)));
+  $$('#shelf [data-vote]').forEach(c => c.addEventListener('click', ()=> toggleVote(c.dataset.vote)));
 }
 
 /* ---------------- DETAIL MODAL ---------------- */
@@ -1000,18 +1109,23 @@ function openDetail(slug){
     + '<div>Thời lượng: <b>~'+stInfo.mins+' phút đọc</b> ('+stInfo.words+' từ)</div>'
     + '<div>Hiệu ứng mở sách: <b>'+esc(EFFECTS[b.effect]||'Yên tĩnh')+'</b></div>'
     + '<div>Ngày xuất bản: <b>'+esc(b.createdAt.split('-').reverse().join('/'))+'</b></div>'
-    + '<div>Lượt thả tim: <b>'+b.hearts+'</b> · Lưu bút: <b>'+notes.length+'</b></div></div>'
+    + '<div>Lượt thích: <b>'+b.hearts+'</b> · Bình chọn: <b>'+(b.votes||0)+'</b> · Lưu bút: <b>'+notes.length+'</b></div></div>'
     + '<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px">'
     + '<button class="btn primary" id="dRead">'+IC.book+' '+(prog>0?'Đọc tiếp (tr. '+(prog+1)+')':'Đọc sách')+'</button>'
     + '<button class="btn" id="dHeart">'+IC.heart(DB.liked[slug])+' <span id="dHeartN">'+b.hearts+'</span></button>'
+    + '<button class="btn '+(DB.voted[slug]?'gold':'')+'" id="dVote">'+IC.star(DB.voted[slug])+' <span>'+(b.votes||0)+' '+(DB.voted[slug]?'Đã bình chọn':'Bình chọn')+'</span></button>'
     + '<button class="btn" id="dShare" title="Sao chép liên kết sách">'+IC.share+' Chia sẻ</button>'
     + '</div></div></div>'
   );
   $('#dRead').addEventListener('click', ()=>{ closeModal(); openReader(slug); });
-  $('#dHeart').addEventListener('click', ()=>{
-    toggleLike(slug);
+  $('#dHeart').addEventListener('click', async ()=>{
+    await toggleLike(slug);
     $('#dHeart').innerHTML = IC.heart(DB.liked[slug])+' <span id="dHeartN">'+b.hearts+'</span>';
-    renderShelf();
+  });
+  $('#dVote').addEventListener('click', async ()=>{
+    await toggleVote(slug);
+    $('#dVote').className = 'btn ' + (DB.voted[slug] ? 'gold' : '');
+    $('#dVote').innerHTML = IC.star(DB.voted[slug])+' <span>'+(b.votes||0)+' '+(DB.voted[slug]?'Đã bình chọn':'Bình chọn')+'</span>';
   });
   $('#dShare').addEventListener('click', ()=> shareBook(slug));
 }
@@ -1022,10 +1136,35 @@ async function toggleLike(slug){
   DB.liked[slug] = !wasLiked;
   b.hearts = Math.max(0, b.hearts + delta);
   savePrefs();
+  refreshSocialUI();
   try{
     const res = await api('POST', '/api/books/'+encodeURIComponent(slug)+'/heart', { delta });
-    if (typeof res.hearts === 'number') b.hearts = res.hearts;
+    if (typeof res.hearts === 'number'){ b.hearts = res.hearts; refreshSocialUI(); }
+    if (DB.liked[slug]) toast('Đã thích “'+b.title+'”!');
   }catch(e){}
+}
+async function toggleVote(slug){
+  const b = bookBySlug(slug); if(!b) return;
+  const wasVoted = !!DB.voted[slug];
+  const action = wasVoted ? 'down' : 'up';
+  DB.voted[slug] = !wasVoted;
+  b.votes = Math.max(0, (b.votes || 0) + (wasVoted ? -1 : 1));
+  savePrefs();
+  refreshSocialUI();
+  try{
+    const res = await api('POST', '/api/books/'+encodeURIComponent(slug)+'/vote', { action });
+    if (typeof res.votes === 'number') b.votes = res.votes;
+    if (typeof res.voted === 'boolean') DB.voted[slug] = res.voted;
+    savePrefs();
+    refreshSocialUI();
+    toast(DB.voted[slug] ? 'Đã bình chọn “'+b.title+'” là tác phẩm hay!' : 'Đã bỏ bình chọn “'+b.title+'”.');
+  }catch(ex){
+    DB.voted[slug] = wasVoted;
+    b.votes = Math.max(0, (b.votes || 0) + (wasVoted ? 1 : -1));
+    savePrefs();
+    refreshSocialUI();
+    toast(ex.message || 'Không gửi được bình chọn.');
+  }
 }
 
 /* ---------------- AUTH ---------------- */
@@ -1043,7 +1182,9 @@ function openAuthModal(){
     + '<button class="btn primary" style="width:100%;justify-content:center" id="authSubmit">Đăng nhập</button></form>'
     + '<div class="demo-logins"><div style="font-size:12.5px;font-weight:700;color:var(--ink-faint);letter-spacing:.05em">VÀO NHANH BẰNG TÀI KHOẢN MẪU</div>'
     + '<button id="demoAuthor" type="button"><span class="avatar">NM</span><span><b>Vương Nhật Minh — Tác giả</b><span>nhatminh@hocsinh.vn · Tác giả của “Tập Thơ Kiếp Người”.</span></span></button>'
-    + '<button id="demoAdmin" type="button"><span class="avatar" style="background:linear-gradient(140deg,#C98F12,#F5B731)">TH</span><span><b>Thu Hằng — Ban biên tập</b><span>bientap@gacsachnho.vn · Duyệt bài, ghim sách tuần, phân quyền.</span></span></button></div>'
+    + '<button id="demoGct" type="button"><span class="avatar" style="background:linear-gradient(140deg,#C2452F,#F06A5B)">CT</span><span><b>Giang Châu Tuyết — Tác giả</b><span>giangchautuyet@hocsinh.vn · Tác giả “Tập Thơ Giang Châu Tuyết”.</span></span></button>'
+    + '<button id="demoAdmin" type="button"><span class="avatar" style="background:linear-gradient(140deg,#C98F12,#F5B731)">TH</span><span><b>Thu Hằng — Ban biên tập</b><span>bientap@gacsachnho.vn · Duyệt bài, ghim sách tuần, phân quyền.</span></span></button>'
+    + '<p class="hint" style="margin:2px 0 0">Các bạn CTV 11A1 có thể đăng nhập bằng email <code>tenkhongdau@11a1.hocsinh.vn</code> (mật khẩu <code>gacsach</code>) hoặc chuyển sang tab <b>Đăng ký</b>.</p></div>'
   );
   let mode = 'login';
   const setMode = m => { mode = m;
@@ -1085,6 +1226,7 @@ function openAuthModal(){
     }
   });
   const da = $('#demoAuthor'); if (da) da.addEventListener('click', async ()=>{ try{ await doLogin('nhatminh@hocsinh.vn','gacsach','studio'); }catch(ex){ err(ex.message); } });
+  const dg = $('#demoGct'); if (dg) dg.addEventListener('click', async ()=>{ try{ await doLogin('giangchautuyet@hocsinh.vn','gacsach','studio'); }catch(ex){ err(ex.message); } });
   const dm = $('#demoAdmin'); if (dm) dm.addEventListener('click', async ()=>{ try{ await doLogin('bientap@gacsachnho.vn','gacsach','admin'); }catch(ex){ err(ex.message); } });
 }
 
@@ -2065,7 +2207,8 @@ function openReader(slug, tempBook, startPage){
     + '<button class="rbtn" id="rFx" title="Phát lại hiệu ứng">'+IC.spark+' <span class="r-lbl">Hiệu ứng</span></button>'
     + '</div>'
     + (R.preview ? '' : '<button class="rbtn" id="rShare" title="Chia sẻ liên kết sách" aria-label="Chia sẻ liên kết sách">'+IC.share+'</button>')
-    + (R.preview ? '' : '<button class="rbtn" id="rHeart">'+IC.heart(DB.liked[book.slug])+' <span>'+book.hearts+'</span></button>')
+    + (R.preview ? '' : '<button class="rbtn" id="rHeart" title="Thích tác phẩm">'+IC.heart(DB.liked[book.slug])+' <span>'+book.hearts+'</span></button>')
+    + (R.preview ? '' : '<button class="rbtn '+(DB.voted[book.slug]?'on':'')+'" id="rVote" title="Bình chọn tác phẩm hay">'+IC.star(DB.voted[book.slug])+' <span>'+(book.votes||0)+'</span></button>')
     + '</div>'
     + '<div class="stage" id="stage">'
     + '<div class="book-shell"><div class="book3d" id="book3d"></div></div>'
@@ -2109,7 +2252,9 @@ function openReader(slug, tempBook, startPage){
   $('#rFx').addEventListener('click', ()=> startReaderFX());
   const rsh = $('#rShare'); if (rsh) rsh.addEventListener('click', ()=> shareBook(book.slug));
   const rh = $('#rHeart');
-  if (rh) rh.addEventListener('click', ()=>{ toggleLike(book.slug); rh.innerHTML = IC.heart(DB.liked[book.slug])+' <span>'+book.hearts+'</span>'; if (UI.view==='home') renderShelf(); });
+  if (rh) rh.addEventListener('click', async ()=>{ await toggleLike(book.slug); rh.innerHTML = IC.heart(DB.liked[book.slug])+' <span>'+book.hearts+'</span>'; });
+  const rv = $('#rVote');
+  if (rv) rv.addEventListener('click', async ()=>{ await toggleVote(book.slug); rv.classList.toggle('on', !!DB.voted[book.slug]); rv.innerHTML = IC.star(DB.voted[book.slug])+' <span>'+(book.votes||0)+'</span>'; });
   $('#rToc').addEventListener('click', ()=>{
     const pop = $('#tocPop'), other = $('#themePop'); other.hidden = true;
     pop.hidden = !pop.hidden;
