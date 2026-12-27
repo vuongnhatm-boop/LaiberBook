@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <filter id="wkhingond-ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="702" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="wkhingond-paper">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.06"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="400" height="600" fill="#FBF5E8"/>
+  <g filter="url(#wkhingond-ink)">
+    <path d="M27.7,24.0 Q202.5,29.5 377.2,24.7 L374.6,56.0 Q202.5,57.6 31.9,56.0 Z" fill="#F0DFC0" opacity="0.62"/>
+<path d="M29.4,50.4 Q199.4,45.7 369.3,50.9 L363.2,88.8 Q199.4,89.8 35.0,88.8 Z" fill="#F0DFC0" opacity="0.58"/>
+<path d="M22.3,76.9 Q198.1,82.6 373.9,77.0 L368.0,109.9 Q198.1,110.3 26.1,109.9 Z" fill="#F0DFC0" opacity="0.74"/>
+<path d="M17.4,103.3 Q194.8,98.8 372.3,104.2 L368.6,140.8 Q194.8,142.9 22.6,140.8 Z" fill="#F0DFC0" opacity="0.71"/>
+<path d="M22.5,129.8 Q195.0,127.2 367.4,128.3 L362.6,168.4 Q195.0,164.7 28.4,168.4 Z" fill="#F0DFC0" opacity="0.58"/>
+<path d="M29.8,156.2 Q204.3,155.8 378.8,157.7 L371.7,186.6 Q204.3,190.3 35.4,186.6 Z" fill="#F0DFC0" opacity="0.67"/>
+<path d="M32.7,182.7 Q204.1,187.3 375.4,182.3 L374.5,209.4 Q204.1,208.4 36.4,209.4 Z" fill="#F0DFC0" opacity="0.73"/>
+<path d="M27.2,209.1 Q200.4,213.3 373.5,206.8 L365.4,240.9 Q200.4,235.0 27.3,240.9 Z" fill="#F0DFC0" opacity="0.64"/>
+<path d="M27.6,235.6 Q205.8,237.6 383.9,236.1 L379.0,269.6 Q205.8,270.9 36.1,269.6 Z" fill="#F0DFC0" opacity="0.70"/>
+    <path d="M43.6,172.0 Q201.2,171.5 358.8,174.2 L352.8,182.3 Q201.2,187.8 53.4,182.3 Z" fill="#FBF4E4" opacity="0.40"/>
+<path d="M35.7,180.4 Q201.3,179.4 366.8,178.9 L364.2,189.6 Q201.3,185.7 42.1,189.6 Z" fill="#FBF4E4" opacity="0.38"/>
+<path d="M32.4,188.9 Q200.7,192.3 369.0,187.8 L367.5,199.7 Q200.7,196.9 36.5,199.7 Z" fill="#FBF4E4" opacity="0.44"/>
+<path d="M38.8,197.3 Q200.7,195.3 362.5,199.6 L353.1,206.5 Q200.7,212.2 43.3,206.5 Z" fill="#FBF4E4" opacity="0.28"/>
+<path d="M47.6,205.8 Q205.1,207.2 362.5,204.9 L356.1,215.0 Q205.1,212.9 56.1,215.0 Z" fill="#FBF4E4" opacity="0.33"/>
+<path d="M32.8,214.2 Q198.1,217.3 363.5,214.5 L361.3,223.2 Q198.1,224.0 38.0,223.2 Z" fill="#FBF4E4" opacity="0.39"/>
+<path d="M36.3,222.7 Q194.6,217.4 352.8,220.6 L345.8,234.4 Q194.6,229.2 41.9,234.4 Z" fill="#FBF4E4" opacity="0.43"/>
+<path d="M33.8,231.1 Q193.5,232.9 353.2,232.8 L348.9,239.2 Q193.5,243.3 38.4,239.2 Z" fill="#FBF4E4" opacity="0.43"/>
+<path d="M44.6,239.6 Q203.0,242.7 361.4,241.4 L355.1,249.7 Q203.0,254.2 45.1,249.7 Z" fill="#FBF4E4" opacity="0.40"/>
+    <path d="M19.3,266.0 Q200.4,264.2 381.5,266.2 L372.5,309.5 Q200.4,310.0 28.0,309.5 Z" fill="#4A5D6E" opacity="0.94"/>
+<path d="M31.1,300.4 Q200.4,301.3 369.7,299.4 L361.6,339.0 Q200.4,336.4 34.6,339.0 Z" fill="#4A5D6E" opacity="0.66"/>
+<path d="M22.0,334.9 Q196.7,334.4 371.3,334.8 L366.3,385.6 Q196.7,385.5 23.9,385.6 Z" fill="#4A5D6E" opacity="0.69"/>
+<path d="M28.7,369.3 Q199.2,368.5 369.6,367.1 L361.6,412.5 Q199.2,406.9 37.2,412.5 Z" fill="#4A5D6E" opacity="0.95"/>
+<path d="M31.5,403.8 Q206.4,409.5 381.2,405.3 L375.7,442.7 Q206.4,446.6 40.2,442.7 Z" fill="#4A5D6E" opacity="0.85"/>
+<path d="M28.2,438.2 Q198.5,434.6 368.8,436.4 L364.1,483.2 Q198.5,478.6 29.8,483.2 Z" fill="#4A5D6E" opacity="0.95"/>
+<path d="M31.0,472.7 Q208.3,474.1 385.6,473.4 L381.1,514.4 Q208.3,516.1 39.4,514.4 Z" fill="#4A5D6E" opacity="0.69"/>
+<path d="M31.1,507.1 Q206.2,511.7 381.3,506.2 L376.4,542.2 Q206.2,540.0 38.3,542.2 Z" fill="#4A5D6E" opacity="0.80"/>
+<path d="M17.6,541.6 Q195.5,539.7 373.4,543.0 L365.0,578.6 Q195.5,582.3 27.1,578.6 Z" fill="#4A5D6E" opacity="0.87"/>
+    
+    
+    <path d="M200,316 L200,518" stroke="#23201C" stroke-width="4"/>
+    <path d="M138,518 L262,518" stroke="#23201C" stroke-width="3.6" stroke-linecap="round"/>
+    <polygon points="154,328 246,328 264,378 136,378" fill="#FDE6A0" stroke="#23201C" stroke-width="2.8"/>
+    <polygon points="136,378 264,378 338,518 62,518" fill="#FDE6A0" opacity="0.28"/>
+    <circle cx="200" cy="354" r="14" fill="#FFFDF5" opacity="0.8"/>
+  
+  </g>
+  <rect width="400" height="600" filter="url(#wkhingond-paper)" opacity="0.65" pointer-events="none"/>
+</svg>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <filter id="wbatcomla-ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="558" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="wbatcomla-paper">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.06"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="400" height="600" fill="#FBF5E8"/>
+  <g filter="url(#wbatcomla-ink)">
+    <path d="M16.6,24.0 Q194.4,23.8 372.2,23.8 L369.6,56.5 Q194.4,56.1 25.5,56.5 Z" fill="#F3DFBD" opacity="0.76"/>
+<path d="M21.3,50.4 Q200.5,47.8 379.6,52.6 L379.3,85.4 Q200.5,90.8 24.0,85.4 Z" fill="#F3DFBD" opacity="0.74"/>
+<path d="M30.9,76.9 Q199.1,77.5 367.4,77.2 L365.6,107.2 Q199.1,108.1 35.7,107.2 Z" fill="#F3DFBD" opacity="0.69"/>
+<path d="M19.6,103.3 Q197.8,106.5 376.0,102.1 L372.8,132.8 Q197.8,129.8 25.8,132.8 Z" fill="#F3DFBD" opacity="0.62"/>
+<path d="M26.2,129.8 Q202.3,130.3 378.4,129.1 L371.4,168.9 Q202.3,167.2 33.2,168.9 Z" fill="#F3DFBD" opacity="0.77"/>
+<path d="M30.1,156.2 Q199.0,154.8 368.0,155.6 L358.9,185.6 Q199.0,184.0 35.3,185.6 Z" fill="#F3DFBD" opacity="0.85"/>
+<path d="M24.7,182.7 Q195.9,181.8 367.1,185.0 L358.9,217.0 Q195.9,223.0 26.4,217.0 Z" fill="#F3DFBD" opacity="0.65"/>
+<path d="M29.2,209.1 Q205.7,205.6 382.2,207.8 L381.3,239.6 Q205.7,236.5 37.1,239.6 Z" fill="#F3DFBD" opacity="0.53"/>
+<path d="M16.6,235.6 Q194.9,239.6 373.2,233.9 L367.6,269.3 Q194.9,265.0 18.9,269.3 Z" fill="#F3DFBD" opacity="0.55"/>
+    <path d="M32.9,172.0 Q201.2,167.9 369.6,172.7 L365.0,184.4 Q201.2,186.3 34.4,184.4 Z" fill="#FCF3E1" opacity="0.35"/>
+<path d="M45.8,180.4 Q205.0,185.9 364.2,179.6 L363.0,191.9 Q205.0,189.7 50.5,191.9 Z" fill="#FCF3E1" opacity="0.29"/>
+<path d="M34.4,188.9 Q197.9,185.5 361.4,188.2 L354.9,200.8 Q197.9,199.1 36.9,200.8 Z" fill="#FCF3E1" opacity="0.40"/>
+<path d="M32.9,197.3 Q200.8,198.6 368.7,197.6 L368.2,207.7 Q200.8,208.5 41.1,207.7 Z" fill="#FCF3E1" opacity="0.31"/>
+<path d="M40.4,205.8 Q200.0,210.3 359.7,207.1 L351.6,218.0 Q200.0,221.3 40.5,218.0 Z" fill="#FCF3E1" opacity="0.30"/>
+<path d="M46.6,214.2 Q206.6,214.2 366.7,216.6 L360.4,226.9 Q206.6,232.8 49.1,226.9 Z" fill="#FCF3E1" opacity="0.37"/>
+<path d="M45.4,222.7 Q204.9,222.1 364.4,223.8 L354.4,231.2 Q204.9,234.1 45.8,231.2 Z" fill="#FCF3E1" opacity="0.31"/>
+<path d="M41.4,231.1 Q199.8,231.1 358.2,229.3 L348.7,243.0 Q199.8,238.4 43.0,243.0 Z" fill="#FCF3E1" opacity="0.34"/>
+<path d="M32.0,239.6 Q201.1,237.1 370.3,237.3 L364.1,251.0 Q201.1,245.3 39.6,251.0 Z" fill="#FCF3E1" opacity="0.29"/>
+    <path d="M31.3,266.0 Q203.3,264.6 375.4,268.3 L372.5,303.2 Q203.3,308.8 39.2,303.2 Z" fill="#8A9E89" opacity="0.76"/>
+<path d="M13.8,300.4 Q194.0,299.7 374.1,300.7 L372.0,344.5 Q194.0,345.1 19.2,344.5 Z" fill="#8A9E89" opacity="0.91"/>
+<path d="M24.9,334.9 Q201.4,340.3 377.9,333.7 L377.6,378.1 Q201.4,375.0 34.1,378.1 Z" fill="#8A9E89" opacity="0.88"/>
+<path d="M29.7,369.3 Q200.2,370.3 370.7,368.4 L363.2,416.7 Q200.2,414.4 34.8,416.7 Z" fill="#8A9E89" opacity="0.81"/>
+<path d="M23.8,403.8 Q202.5,404.3 381.3,404.4 L379.5,441.6 Q202.5,443.3 27.7,441.6 Z" fill="#8A9E89" opacity="0.76"/>
+<path d="M20.7,438.2 Q198.0,437.3 375.3,438.5 L368.6,481.0 Q198.0,481.6 25.0,481.0 Z" fill="#8A9E89" opacity="0.83"/>
+<path d="M30.3,472.7 Q207.6,470.1 384.9,471.2 L379.8,511.7 Q207.6,508.1 39.0,511.7 Z" fill="#8A9E89" opacity="0.78"/>
+<path d="M14.2,507.1 Q199.5,512.1 384.8,505.0 L378.8,553.5 Q199.5,548.2 21.9,553.5 Z" fill="#8A9E89" opacity="0.78"/>
+<path d="M30.6,541.6 Q200.9,540.2 371.2,543.5 L361.4,580.3 Q200.9,585.3 33.6,580.3 Z" fill="#8A9E89" opacity="0.93"/>
+    
+    
+    <rect x="52" y="454" width="296" height="18" fill="#9E714C" stroke="#23201C" stroke-width="2.6"/>
+    
+  <ellipse cx="200" cy="394" rx="48" ry="18" fill="#FFFBF0" stroke="#23201C" stroke-width="2.6"/>
+  <path d="M158,394 Q200,366 242,394" fill="#FFFBF0" stroke="#23201C" stroke-width="2.4"/>
+  <path d="M148,398 Q154,446 200,448 Q246,446 252,398 Z" fill="#5E88A3" stroke="#23201C" stroke-width="2.8"/>
+  <path d="M180,448 L182,458 L218,458 L220,448" fill="#5E88A3" stroke="#23201C" stroke-width="2.6"/>
+  <path d="M214,380 L276,336" stroke="#23201C" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M226,384 L284,346" stroke="#23201C" stroke-width="3.2" stroke-linecap="round"/>
+    
+  <path d="M186,360 Q178,342 190,326 Q198,314 188,302" fill="none" stroke="#23201C" stroke-width="2.1" stroke-linecap="round" opacity="0.72"/>
+  <path d="M204,362 Q196,346 208,332 Q214,322 204,312" fill="none" stroke="#23201C" stroke-width="1.9" stroke-linecap="round" opacity="0.62"/>
+  
+  </g>
+  <rect width="400" height="600" filter="url(#wbatcomla-paper)" opacity="0.65" pointer-events="none"/>
+</svg>

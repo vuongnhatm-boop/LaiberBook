@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <filter id="wmuaxanho-ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="904" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="wmuaxanho-paper">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.06"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="400" height="600" fill="#FBF5E8"/>
+  <g filter="url(#wmuaxanho-ink)">
+    <path d="M26.9,24.0 Q203.2,26.8 379.5,22.3 L376.9,56.0 Q203.2,51.9 33.9,56.0 Z" fill="#D2E8D6" opacity="0.71"/>
+<path d="M29.7,50.4 Q204.0,53.1 378.4,49.8 L369.4,87.9 Q204.0,86.3 34.7,87.9 Z" fill="#D2E8D6" opacity="0.78"/>
+<path d="M19.5,76.9 Q200.9,77.1 382.3,76.4 L372.3,105.8 Q200.9,104.6 20.0,105.8 Z" fill="#D2E8D6" opacity="0.85"/>
+<path d="M23.0,103.3 Q201.8,107.7 380.6,104.7 L372.3,137.0 Q201.8,140.5 23.3,137.0 Z" fill="#D2E8D6" opacity="0.85"/>
+<path d="M16.6,129.8 Q198.9,127.0 381.2,131.0 L371.6,163.6 Q198.9,166.7 22.3,163.6 Z" fill="#D2E8D6" opacity="0.75"/>
+<path d="M24.3,156.2 Q200.4,150.5 376.6,154.0 L376.2,195.1 Q200.4,189.6 26.9,195.1 Z" fill="#D2E8D6" opacity="0.58"/>
+<path d="M24.5,182.7 Q204.3,182.5 384.2,180.9 L384.1,210.6 Q204.3,206.1 31.4,210.6 Z" fill="#D2E8D6" opacity="0.58"/>
+<path d="M19.0,209.1 Q201.6,215.1 384.3,211.3 L381.8,236.5 Q201.6,241.9 21.0,236.5 Z" fill="#D2E8D6" opacity="0.83"/>
+<path d="M16.8,235.6 Q197.4,235.8 377.9,236.3 L368.2,265.9 Q197.4,267.8 22.0,265.9 Z" fill="#D2E8D6" opacity="0.70"/>
+    <path d="M36.3,172.0 Q195.3,167.8 354.3,171.7 L350.2,183.8 Q195.3,183.0 43.9,183.8 Z" fill="#F2F9F3" opacity="0.31"/>
+<path d="M41.6,180.4 Q204.7,180.0 367.7,181.4 L365.4,192.7 Q204.7,195.2 43.0,192.7 Z" fill="#F2F9F3" opacity="0.42"/>
+<path d="M31.5,188.9 Q192.4,190.1 353.2,189.3 L352.6,200.7 Q192.4,201.8 41.2,200.7 Z" fill="#F2F9F3" opacity="0.39"/>
+<path d="M33.4,197.3 Q198.8,199.1 364.2,195.9 L362.9,208.1 Q198.8,204.6 37.7,208.1 Z" fill="#F2F9F3" opacity="0.35"/>
+<path d="M31.9,205.8 Q197.2,205.4 362.5,203.6 L361.4,217.5 Q197.2,212.2 38.5,217.5 Z" fill="#F2F9F3" opacity="0.31"/>
+<path d="M33.8,214.2 Q197.8,210.0 361.7,213.9 L353.4,225.6 Q197.8,224.9 39.0,225.6 Z" fill="#F2F9F3" opacity="0.29"/>
+<path d="M46.0,222.7 Q202.1,223.0 358.2,220.6 L354.6,235.1 Q202.1,229.8 46.2,235.1 Z" fill="#F2F9F3" opacity="0.28"/>
+<path d="M34.4,231.1 Q193.8,225.2 353.3,232.9 L345.8,240.8 Q193.8,245.3 39.1,240.8 Z" fill="#F2F9F3" opacity="0.30"/>
+<path d="M35.1,239.6 Q195.7,238.5 356.4,239.5 L348.9,252.0 Q195.7,251.9 37.8,252.0 Z" fill="#F2F9F3" opacity="0.36"/>
+    <path d="M25.6,266.0 Q197.6,266.1 369.6,266.3 L369.5,305.8 Q197.6,306.7 34.9,305.8 Z" fill="#699B7A" opacity="0.92"/>
+<path d="M29.9,300.4 Q201.3,298.2 372.7,301.9 L371.3,341.3 Q201.3,344.9 33.7,341.3 Z" fill="#699B7A" opacity="0.95"/>
+<path d="M27.9,334.9 Q204.3,330.7 380.6,334.0 L374.5,368.9 Q204.3,366.6 37.6,368.9 Z" fill="#699B7A" opacity="0.88"/>
+<path d="M16.0,369.3 Q194.7,366.5 373.4,367.8 L373.3,402.4 Q194.7,398.5 17.1,402.4 Z" fill="#699B7A" opacity="0.79"/>
+<path d="M27.8,403.8 Q201.2,403.5 374.5,403.9 L367.0,443.3 Q201.2,443.7 35.3,443.3 Z" fill="#699B7A" opacity="0.83"/>
+<path d="M21.6,438.2 Q198.4,435.0 375.3,440.1 L367.6,487.5 Q198.4,492.3 27.8,487.5 Z" fill="#699B7A" opacity="0.76"/>
+<path d="M22.2,472.7 Q198.1,474.9 374.1,475.0 L369.0,515.2 Q198.1,521.0 25.3,515.2 Z" fill="#699B7A" opacity="0.67"/>
+<path d="M21.8,507.1 Q202.9,504.1 384.0,505.4 L376.3,543.2 Q202.9,538.9 30.5,543.2 Z" fill="#699B7A" opacity="0.83"/>
+<path d="M23.8,541.6 Q200.5,541.8 377.2,541.8 L376.0,584.3 Q200.5,585.0 31.0,584.3 Z" fill="#699B7A" opacity="0.95"/>
+    
+    
+    <path d="M200,520 L200,394" stroke="#23201C" stroke-width="4" stroke-linecap="round"/>
+    <path d="M200,412 Q132,392 128,332 Q188,338 200,412 Z" fill="#5D996E" stroke="#23201C" stroke-width="2.6"/>
+    <path d="M200,396 Q268,376 272,316 Q212,322 200,396 Z" fill="#7FB589" stroke="#23201C" stroke-width="2.6"/>
+    <ellipse cx="200" cy="522" rx="76" ry="14" fill="#9A7D62" stroke="#23201C" stroke-width="2.4"/>
+    <ellipse cx="193.6" cy="395.8" rx="3.8" ry="3.7" transform="rotate(28 193.6 395.8)" fill="#E8F2DA" opacity="0.72"/><ellipse cx="137.4" cy="409.3" rx="5.5" ry="5.5" transform="rotate(59 137.4 409.3)" fill="#E8F2DA" opacity="0.77"/><ellipse cx="164.7" cy="417.6" rx="5.7" ry="4.8" transform="rotate(47 164.7 417.6)" fill="#E8F2DA" opacity="0.61"/><ellipse cx="97.8" cy="377.8" rx="4.2" ry="4.6" transform="rotate(179 97.8 377.8)" fill="#E8F2DA" opacity="0.57"/><ellipse cx="223.4" cy="358.7" rx="3.6" ry="3.7" transform="rotate(142 223.4 358.7)" fill="#E8F2DA" opacity="0.84"/><ellipse cx="286.9" cy="294.7" rx="4.8" ry="3.0" transform="rotate(31 286.9 294.7)" fill="#E8F2DA" opacity="0.63"/><ellipse cx="269.2" cy="404.4" rx="5.9" ry="5.2" transform="rotate(170 269.2 404.4)" fill="#E8F2DA" opacity="0.69"/><ellipse cx="180.9" cy="294.5" rx="3.1" ry="2.1" transform="rotate(7 180.9 294.5)" fill="#E8F2DA" opacity="0.63"/><ellipse cx="119.0" cy="373.5" rx="3.0" ry="2.6" transform="rotate(22 119.0 373.5)" fill="#E8F2DA" opacity="0.60"/><ellipse cx="68.7" cy="405.7" rx="3.5" ry="2.4" transform="rotate(0 68.7 405.7)" fill="#E8F2DA" opacity="0.85"/><ellipse cx="318.7" cy="446.8" rx="3.8" ry="2.6" transform="rotate(64 318.7 446.8)" fill="#E8F2DA" opacity="0.57"/><ellipse cx="162.0" cy="378.5" rx="5.0" ry="4.3" transform="rotate(174 162.0 378.5)" fill="#E8F2DA" opacity="0.71"/><ellipse cx="166.7" cy="402.3" rx="5.8" ry="4.9" transform="rotate(103 166.7 402.3)" fill="#E8F2DA" opacity="0.79"/><ellipse cx="69.9" cy="448.9" rx="4.3" ry="4.5" transform="rotate(136 69.9 448.9)" fill="#E8F2DA" opacity="0.65"/><ellipse cx="278.7" cy="448.4" rx="3.4" ry="2.7" transform="rotate(12 278.7 448.4)" fill="#E8F2DA" opacity="0.79"/><ellipse cx="150.9" cy="315.5" rx="3.9" ry="3.8" transform="rotate(111 150.9 315.5)" fill="#E8F2DA" opacity="0.84"/>
+  
+  </g>
+  <rect width="400" height="600" filter="url(#wmuaxanho-paper)" opacity="0.65" pointer-events="none"/>
+</svg>

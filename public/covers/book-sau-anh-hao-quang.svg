@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <filter id="wsauanhha-ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="17" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="wsauanhha-paper">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.06"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="400" height="600" fill="#FBF5E8"/>
+  <g filter="url(#wsauanhha-ink)">
+    <path d="M23.4,24.0 Q200.5,21.5 377.6,23.8 L377.6,59.7 Q200.5,59.1 26.1,59.7 Z" fill="#F2E4C4" opacity="0.81"/>
+<path d="M25.7,50.4 Q200.2,46.8 374.6,52.8 L367.9,82.1 Q200.2,87.9 31.9,82.1 Z" fill="#F2E4C4" opacity="0.69"/>
+<path d="M27.7,76.9 Q204.4,79.4 381.1,77.4 L376.6,114.0 Q204.4,115.4 28.2,114.0 Z" fill="#F2E4C4" opacity="0.75"/>
+<path d="M32.5,103.3 Q203.4,98.6 374.3,102.1 L373.9,130.3 Q203.4,127.2 34.6,130.3 Z" fill="#F2E4C4" opacity="0.58"/>
+<path d="M17.2,129.8 Q198.6,125.3 380.0,130.6 L378.8,163.7 Q198.6,165.8 22.6,163.7 Z" fill="#F2E4C4" opacity="0.75"/>
+<path d="M23.4,156.2 Q196.0,155.9 368.7,157.3 L365.0,189.5 Q196.0,192.3 29.6,189.5 Z" fill="#F2E4C4" opacity="0.58"/>
+<path d="M23.0,182.7 Q199.6,188.1 376.1,180.8 L367.8,207.8 Q199.6,203.2 27.1,207.8 Z" fill="#F2E4C4" opacity="0.56"/>
+<path d="M24.5,209.1 Q198.9,208.6 373.3,209.1 L372.8,246.4 Q198.9,246.3 25.7,246.4 Z" fill="#F2E4C4" opacity="0.81"/>
+<path d="M31.9,235.6 Q206.7,235.3 381.6,236.4 L379.9,272.8 Q206.7,275.1 32.5,272.8 Z" fill="#F2E4C4" opacity="0.80"/>
+    <path d="M46.0,172.0 Q202.6,168.9 359.2,170.3 L351.8,181.3 Q202.6,177.0 48.8,181.3 Z" fill="#FBF5E4" opacity="0.43"/>
+<path d="M30.3,180.4 Q198.6,184.9 366.9,178.3 L366.5,192.3 Q198.6,186.9 34.8,192.3 Z" fill="#FBF5E4" opacity="0.40"/>
+<path d="M45.9,188.9 Q205.3,182.9 364.6,189.7 L355.2,201.2 Q205.3,203.1 49.0,201.2 Z" fill="#FBF5E4" opacity="0.39"/>
+<path d="M45.2,197.3 Q207.1,203.1 369.1,195.2 L367.6,207.0 Q207.1,201.8 53.4,207.0 Z" fill="#FBF5E4" opacity="0.41"/>
+<path d="M37.8,205.8 Q200.1,203.3 362.3,203.7 L353.6,215.0 Q200.1,209.9 44.9,215.0 Z" fill="#FBF5E4" opacity="0.43"/>
+<path d="M31.2,214.2 Q200.1,215.9 369.1,212.2 L366.9,225.4 Q200.1,220.3 37.2,225.4 Z" fill="#FBF5E4" opacity="0.33"/>
+<path d="M36.3,222.7 Q194.4,224.6 352.6,221.7 L342.9,232.7 Q194.4,230.4 42.0,232.7 Z" fill="#FBF5E4" opacity="0.36"/>
+<path d="M32.8,231.1 Q194.6,235.1 356.4,229.1 L348.2,242.1 Q194.6,237.0 38.4,242.1 Z" fill="#FBF5E4" opacity="0.38"/>
+<path d="M38.3,239.6 Q203.5,242.2 368.7,239.7 L363.6,250.3 Q203.5,250.7 43.2,250.3 Z" fill="#FBF5E4" opacity="0.33"/>
+    <path d="M30.4,266.0 Q199.4,268.1 368.5,265.8 L359.7,312.0 Q199.4,311.4 38.8,312.0 Z" fill="#4A4E5C" opacity="0.95"/>
+<path d="M30.2,300.4 Q207.8,298.9 385.3,300.9 L376.2,345.1 Q207.8,346.3 34.3,345.1 Z" fill="#4A4E5C" opacity="0.76"/>
+<path d="M24.7,334.9 Q200.0,333.4 375.3,332.7 L372.4,374.4 Q200.0,368.8 32.7,374.4 Z" fill="#4A4E5C" opacity="0.69"/>
+<path d="M17.6,369.3 Q196.3,373.9 375.0,368.8 L365.1,409.1 Q196.3,407.7 24.7,409.1 Z" fill="#4A4E5C" opacity="0.75"/>
+<path d="M27.2,403.8 Q202.4,399.8 377.6,401.9 L377.3,439.3 Q202.4,434.5 29.9,439.3 Z" fill="#4A4E5C" opacity="0.79"/>
+<path d="M24.5,438.2 Q203.8,434.5 383.2,439.5 L375.1,485.1 Q203.8,488.4 31.2,485.1 Z" fill="#4A4E5C" opacity="0.68"/>
+<path d="M16.5,472.7 Q198.7,470.5 380.9,471.9 L379.1,512.9 Q198.7,511.0 24.1,512.9 Z" fill="#4A4E5C" opacity="0.72"/>
+<path d="M23.1,507.1 Q202.0,509.1 381.0,507.8 L373.1,547.2 Q202.0,548.9 26.9,547.2 Z" fill="#4A4E5C" opacity="0.95"/>
+<path d="M20.8,541.6 Q195.0,546.3 369.2,540.7 L367.9,575.7 Q195.0,573.6 24.5,575.7 Z" fill="#4A4E5C" opacity="0.80"/>
+    
+    
+    <polygon points="164,264 236,264 316,536 84,536" fill="#FDE7A2" opacity="0.52"/>
+    <circle cx="200" cy="396" r="24" fill="#FAF5EB" stroke="#23201C" stroke-width="2.6"/>
+    <path d="M168,536 Q200,432 232,536 Z" fill="#2E323B" stroke="#23201C" stroke-width="2.6"/>
+    <path d="M112,536 L288,536" stroke="#23201C" stroke-width="2.8"/>
+  
+  </g>
+  <rect width="400" height="600" filter="url(#wsauanhha-paper)" opacity="0.65" pointer-events="none"/>
+</svg>

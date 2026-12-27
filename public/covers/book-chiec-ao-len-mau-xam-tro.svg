@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <filter id="wchiecaol-ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="793" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="wchiecaol-paper">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.06"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="400" height="600" fill="#FBF5E8"/>
+  <g filter="url(#wchiecaol-ink)">
+    <path d="M17.5,24.0 Q193.1,23.0 368.7,25.6 L360.0,56.0 Q193.1,60.0 21.9,56.0 Z" fill="#E6E2D8" opacity="0.78"/>
+<path d="M26.0,50.4 Q196.6,44.9 367.1,50.1 L358.6,86.8 Q196.6,85.9 30.8,86.8 Z" fill="#E6E2D8" opacity="0.75"/>
+<path d="M30.5,76.9 Q206.4,79.2 382.2,75.7 L374.8,104.3 Q206.4,101.4 36.0,104.3 Z" fill="#E6E2D8" opacity="0.71"/>
+<path d="M30.8,103.3 Q200.5,104.6 370.2,103.5 L361.6,129.5 Q200.5,130.0 40.1,129.5 Z" fill="#E6E2D8" opacity="0.63"/>
+<path d="M27.4,129.8 Q205.2,129.8 383.0,131.2 L378.4,164.2 Q205.2,167.9 30.5,164.2 Z" fill="#E6E2D8" opacity="0.71"/>
+<path d="M27.6,156.2 Q197.6,155.7 367.7,157.5 L365.4,195.3 Q197.6,198.6 32.5,195.3 Z" fill="#E6E2D8" opacity="0.69"/>
+<path d="M33.5,182.7 Q204.9,181.6 376.2,182.2 L373.6,209.6 Q204.9,208.6 39.3,209.6 Z" fill="#E6E2D8" opacity="0.57"/>
+<path d="M20.5,209.1 Q197.9,206.7 375.3,209.2 L375.1,237.4 Q197.9,237.7 27.8,237.4 Z" fill="#E6E2D8" opacity="0.83"/>
+<path d="M22.3,235.6 Q198.6,241.3 374.8,236.0 L371.7,260.8 Q198.6,262.0 29.3,260.8 Z" fill="#E6E2D8" opacity="0.77"/>
+    <path d="M33.5,172.0 Q200.0,169.3 366.4,173.9 L365.3,183.0 Q200.0,187.8 42.8,183.0 Z" fill="#F5F2EB" opacity="0.38"/>
+<path d="M36.9,180.4 Q194.9,183.0 352.9,181.8 L347.3,190.6 Q194.9,194.0 42.6,190.6 Z" fill="#F5F2EB" opacity="0.38"/>
+<path d="M34.1,188.9 Q194.1,185.6 354.1,191.2 L345.4,199.6 Q194.1,205.4 34.9,199.6 Z" fill="#F5F2EB" opacity="0.42"/>
+<path d="M30.1,197.3 Q194.0,197.1 357.8,195.7 L349.1,206.1 Q194.0,202.1 39.7,206.1 Z" fill="#F5F2EB" opacity="0.35"/>
+<path d="M45.6,205.8 Q203.7,208.5 361.7,205.2 L355.1,214.8 Q203.7,213.4 49.7,214.8 Z" fill="#F5F2EB" opacity="0.28"/>
+<path d="M47.6,214.2 Q201.0,214.2 354.4,212.2 L354.2,224.7 Q201.0,219.7 56.5,224.7 Z" fill="#F5F2EB" opacity="0.42"/>
+<path d="M46.6,222.7 Q205.2,218.8 363.9,224.3 L361.2,233.9 Q205.2,237.9 51.0,233.9 Z" fill="#F5F2EB" opacity="0.36"/>
+<path d="M45.0,231.1 Q201.1,226.6 357.2,232.6 L349.4,241.6 Q201.1,245.2 48.7,241.6 Z" fill="#F5F2EB" opacity="0.44"/>
+<path d="M45.6,239.6 Q206.8,239.2 368.0,237.6 L363.1,249.3 Q206.8,244.3 47.0,249.3 Z" fill="#F5F2EB" opacity="0.34"/>
+    <path d="M18.9,266.0 Q195.4,269.3 371.8,266.0 L366.2,304.3 Q195.4,304.4 26.4,304.3 Z" fill="#7D878E" opacity="0.93"/>
+<path d="M21.7,300.4 Q199.1,296.8 376.4,301.6 L373.1,342.7 Q199.1,345.6 31.5,342.7 Z" fill="#7D878E" opacity="0.72"/>
+<path d="M25.7,334.9 Q201.5,329.3 377.3,335.0 L373.0,385.9 Q201.5,386.1 27.3,385.9 Z" fill="#7D878E" opacity="0.92"/>
+<path d="M23.9,369.3 Q200.3,368.3 376.8,370.4 L372.3,412.9 Q200.3,415.6 27.4,412.9 Z" fill="#7D878E" opacity="0.94"/>
+<path d="M20.7,403.8 Q195.1,406.6 369.5,403.7 L363.5,448.1 Q195.1,447.8 24.6,448.1 Z" fill="#7D878E" opacity="0.63"/>
+<path d="M23.0,438.2 Q198.9,443.2 374.9,438.6 L368.7,488.9 Q198.9,489.9 26.8,488.9 Z" fill="#7D878E" opacity="0.64"/>
+<path d="M30.8,472.7 Q202.7,476.2 374.5,471.3 L369.9,508.2 Q202.7,504.9 38.8,508.2 Z" fill="#7D878E" opacity="0.76"/>
+<path d="M25.3,507.1 Q199.3,510.9 373.3,508.3 L364.7,556.9 Q199.3,560.0 27.1,556.9 Z" fill="#7D878E" opacity="0.85"/>
+<path d="M16.3,541.6 Q196.5,544.6 376.7,541.7 L369.9,577.1 Q196.5,577.4 17.5,577.1 Z" fill="#7D878E" opacity="0.63"/>
+    
+    
+    <path d="M148,322 L112,350 L74,432 L112,448 L138,386 L138,510 L262,510 L262,386 L288,448 L326,432 L288,350 L252,322 Q200,350 148,322 Z" fill="#9AA0A6" stroke="#23201C" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M148,322 Q200,356 252,322" fill="none" stroke="#23201C" stroke-width="2.4"/>
+    <path d="M140,492 L260,492 M152,374 L248,374 M152,412 L248,412 M152,450 L248,450" stroke="#23201C" stroke-width="1.6" stroke-dasharray="6,6" opacity="0.6"/>
+    <circle cx="298" cy="494" r="24" fill="#B5BCC2" stroke="#23201C" stroke-width="2.4"/>
+    <path d="M278,490 Q300,478 318,498 M284,508 Q304,492 316,482" fill="none" stroke="#23201C" stroke-width="1.8"/>
+    <path d="M272,508 Q250,536 226,512" fill="none" stroke="#23201C" stroke-width="2"/>
+  
+  </g>
+  <rect width="400" height="600" filter="url(#wchiecaol-paper)" opacity="0.65" pointer-events="none"/>
+</svg>

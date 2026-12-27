@@ -901,6 +901,18 @@ const COVER_ART = {
   'giay-kraft': '/covers/giay-kraft.jpg?v=3',
   'phuong-do': '/covers/phuong-do.jpg?v=3'
 };
+const BOOK_COVERS = new Set([
+  'tap-tho-kiep-nguoi','tho-giang-chau-tuyet','bo-lo-tho','bo-lo','bat-com-lang-le',
+  'bua-com-chieu','bua-com-doi-cho','bua-com-toi','chiec-ao-len-mau-xam-tro','chiec-coi-cu',
+  'canh-cua-phia-ben-trong','can-phong-khong-the-mang-theo','con-mua-ha','dong-song-khong-chay-nguoc',
+  'dong-song-trang-thu','duoi-vom-troi-nam-17','diu-dang-bong-me','goc-thu','guong-vo',
+  'gui-ky-uc','ha-va-em','khoang-trong-ben-mam-com','khi-ngon-den-van-sang','khuc-ru-cua-bien',
+  'may-va-hoang-hon-tren-pho','mai-truong-va-nang-ha','mua-la-roi','mua-xanh-o-lai','mua-xuan',
+  'mua','mam-nui-vuon-may','mot-vong-luan-quan','ngoi-truong-cua-nhung-uoc-mo-xanh',
+  'nguoi-giu-lua-tham-lang','nam-phut-nua','pho-cu-cham-thu','sau-anh-hao-quang',
+  'sao-dieu-tren-doi-che-que-huong','thuong-nho-mot-mien-que','van-doi',
+  'gui-chiec-o-mau-nang-lai-ngay-mai','duong-chi-nho','duong-dai-van-buoc'
+]);
 const GENRE_SUB = {
   'Thơ': 'Tập thơ',
   'Truyện ngắn': 'Tập truyện ngắn',
@@ -915,7 +927,8 @@ function coverHTML(book, extraCls){
   const t = COVERS[tplKey];
   const style = '--cv-bg:'+t.bg+';--cv-ink:'+t.ink+';--cv-accent:'+t.accent+';--cv-foil:'+t.foil+';--cv-ribbon:'+t.ribbon+';background:'+t.bg;
   const customUrl = safeImgUrl(book.coverImage);
-  const artUrl = customUrl || COVER_ART[tplKey] || '';
+  const uniqueUrl = (book && book.slug && BOOK_COVERS.has(book.slug)) ? '/covers/book-'+book.slug+'.svg?v=1' : '';
+  const artUrl = customUrl || uniqueUrl || COVER_ART[tplKey] || '';
   const img = artUrl ? '<img class="c-img" src="'+esc(artUrl)+'" loading="lazy" alt="Bìa sách '+esc(book.title)+'">' : '';
   const spineLbl = book.genre === 'Thơ' ? 'Tuyển thơ học đường' : 'Văn học học đường';
   const subLbl = GENRE_SUB[book.genre] || book.genre;
