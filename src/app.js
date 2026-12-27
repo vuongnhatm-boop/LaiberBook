@@ -345,6 +345,24 @@ function createRequestHandler({ db, config }) {
         return;
       }
 
+      if (method === 'GET' && pathname.startsWith('/covers/')) {
+        const publicCoversDir = path.join(config.PUBLIC_DIR, 'covers');
+        const name = path.basename(pathname);
+        if (!/^[a-zA-Z0-9._-]+$/.test(name)) {
+          sendJson(res, 400, { error: 'Tên tệp không hợp lệ.' });
+          return;
+        }
+        const full = path.join(publicCoversDir, name);
+        const ext = path.extname(name).toLowerCase();
+        const mime = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml' }[ext];
+        if (!mime || !full.startsWith(publicCoversDir)) {
+          sendJson(res, 404, { error: 'Không tìm thấy ảnh.' });
+          return;
+        }
+        await serveStatic(res, full, mime, 'public, max-age=86400');
+        return;
+      }
+
       if (method === 'GET' && pathname.startsWith('/uploads/covers/')) {
         const name = path.basename(pathname);
         if (!/^[a-zA-Z0-9._-]+$/.test(name)) {

@@ -5,24 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
-    <title>Gác Sách Nhỏ</title>
+    <title>Gác Sách Nhỏ — Không gian văn học học đường</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Mali:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
     </style>
     <style>
       :root{
-        --ivory:#FFFDF8; --paper:#FFFFFF; --border:#ECE7DC; --border-soft:#F3EEE2;
-        --emerald:#2B7A4B; --emerald-deep:#1E5C37; --gold:#F5B731; --gold-deep:#C98F12;
-        --coral:#F06A5B; --ink:#1B2E22; --ink-soft:#43544A; --ink-faint:#7A8A7E;
-        --sun:#FFF3C4; --mint:#E6F7EC; --sky:#E8F4FF;
-        --shadow-sm:0 1px 2px rgba(27,46,34,.05),0 4px 14px rgba(27,46,34,.05);
-        --shadow-md:0 2px 6px rgba(27,46,34,.06),0 14px 34px rgba(27,46,34,.10);
-        --shadow-lg:0 6px 14px rgba(27,46,34,.08),0 30px 60px rgba(27,46,34,.14);
+        --ivory:#FCF9F2; --paper:#FFFDF9; --border:#E5DDCE; --border-soft:#EFE9DC;
+        --emerald:#236B43; --emerald-deep:#184E30; --gold:#E6A92E; --gold-deep:#B57D10;
+        --coral:#C8553D; --ink:#222820; --ink-soft:#4B564A; --ink-faint:#767D71;
+        --sun:#FFF2C6; --mint:#E5F3EA; --sky:#E8F1FA;
+        --shadow-sm:0 1px 2px rgba(34,40,32,.04),0 4px 14px rgba(34,40,32,.06);
+        --shadow-md:0 3px 8px rgba(34,40,32,.06),0 16px 36px rgba(34,40,32,.10);
+        --shadow-lg:0 8px 18px rgba(34,40,32,.08),0 32px 64px rgba(34,40,32,.16);
         --serif:'Playfair Display',Georgia,serif;
-        --book-font:'Lora',Georgia,serif;
+        --cover-hand:'Mali','Playfair Display',cursive;
+        --book-font:'Literata','Lora',Georgia,serif;
         --sans:'Be Vietnam Pro',system-ui,sans-serif;
         --hand:'Dancing Script',cursive;
       }
@@ -38,11 +39,19 @@
         margin:0; font-family:var(--sans); color:var(--ink); background:var(--ivory);
         overflow-x:hidden;
         background-image:
-          radial-gradient(720px 420px at 12% -6%, rgba(255,243,196,.85), rgba(255,243,196,0) 62%),
-          radial-gradient(640px 460px at 96% 4%, rgba(230,247,236,.9), rgba(230,247,236,0) 60%),
-          radial-gradient(760px 520px at 55% 108%, rgba(232,244,255,.75), rgba(232,244,255,0) 62%);
+          radial-gradient(840px 460px at 10% -8%, rgba(255,241,196,.72), rgba(255,241,196,0) 64%),
+          radial-gradient(720px 500px at 96% 2%, rgba(225,243,231,.78), rgba(225,243,231,0) 62%),
+          radial-gradient(780px 520px at 52% 108%, rgba(246,232,226,.55), rgba(246,232,226,0) 62%);
         background-attachment:fixed;
         -webkit-font-smoothing:antialiased;
+      }
+      body::after{
+        content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.028;
+        background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+      #app{position:relative; z-index:1}
+      button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+        outline:2px solid var(--emerald); outline-offset:2px;
       }
       h1,h2,h3,.serif{font-family:var(--serif)}
       .hand{font-family:var(--hand)}
@@ -111,45 +120,75 @@
       .fc-info p{font-size:14.5px; line-height:1.7; color:var(--ink-soft); margin:0 0 16px; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden}
       .genre-pill{display:inline-block; font-size:12px; font-weight:700; color:var(--emerald-deep); background:var(--mint); border:1px solid #CFEBD8; padding:4px 10px; border-radius:999px}
 
-      /* ---------- Book covers (editorial typographic) ---------- */
+      /* ---------- Book covers (hand-drawn watercolor literary edition) ---------- */
       .cover{
-        position:relative; aspect-ratio:2/3; border-radius:6px 12px 12px 6px; overflow:hidden;
-        box-shadow:10px 14px 28px rgba(27,46,34,.20), 2px 3px 8px rgba(27,46,34,.14);
+        position:relative; aspect-ratio:2/3; border-radius:5px 12px 12px 5px; overflow:hidden;
+        box-shadow:10px 15px 28px rgba(27,46,34,.22), 2px 3px 8px rgba(27,46,34,.14);
         display:flex; flex-direction:column; isolation:isolate;
         background:var(--cv-bg,#FBF3DF);
       }
-      .cover::before{ /* spine */
-        content:""; position:absolute; top:0; bottom:0; left:0; width:11px; z-index:3;
-        background:linear-gradient(90deg, rgba(0,0,0,.22), rgba(0,0,0,.05) 45%, rgba(255,255,255,.28) 70%, rgba(0,0,0,.10));
+      .cover::before{ /* subtle book spine crease */
+        content:""; position:absolute; top:0; bottom:0; left:0; width:10px; z-index:5; pointer-events:none;
+        background:linear-gradient(90deg, rgba(0,0,0,.22), rgba(0,0,0,.06) 48%, rgba(255,255,255,.26) 76%, transparent);
       }
       .cover::after{ /* layered cream page edges, right side */
-        content:""; position:absolute; top:3px; bottom:3px; right:0; width:5px; z-index:3;
+        content:""; position:absolute; top:3px; bottom:3px; right:0; width:5px; z-index:5; pointer-events:none;
         background:repeating-linear-gradient(90deg,#FDF6E3 0 1px,#E9DFC6 1px 2px);
         border-radius:0 10px 10px 0;
       }
-      .cover .grain{position:absolute; inset:0; z-index:1; opacity:.5; mix-blend-mode:multiply;
-        background-image:radial-gradient(rgba(120,90,20,.10) 1px, transparent 1px), radial-gradient(rgba(120,90,20,.06) 1px, transparent 1px);
-        background-size:5px 5px, 9px 9px; background-position:0 0, 3px 4px;}
-      .cover .frame{
-        position:absolute; inset:13px 13px 13px 20px; z-index:2; border:1.5px solid var(--cv-foil,#C9A227);
-        outline:1px solid color-mix(in srgb, var(--cv-foil,#C9A227) 55%, transparent); outline-offset:3px;
-        display:flex; flex-direction:column; align-items:center; text-align:center; padding:16px 12px 13px;
+      .cover .grain{position:absolute; inset:0; z-index:3; opacity:.14; mix-blend-mode:multiply; pointer-events:none;
+        background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");}
+      .cover img.c-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; transition:transform .55s cubic-bezier(.22,.61,.36,1)}
+      .book-open:hover .cover img.c-img,.book-card:hover .cover img.c-img{transform:scale(1.03)}
+      .cover .c-wash{
+        position:absolute; inset:0; z-index:2; pointer-events:none;
+        background:linear-gradient(180deg, rgba(255,252,240,.34) 0%, rgba(255,252,240,.14) 38%, rgba(255,252,240,0) 64%);
       }
-      .cover .orn{color:var(--cv-foil,#C9A227); margin-bottom:7px}
-      .cover .c-genre{font-size:9.5px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--cv-accent,#2B7A4B)}
-      .cover .c-title{font-family:var(--serif); font-weight:700; color:var(--cv-ink,#1B2E22); line-height:1.22; margin:9px 0 8px; font-size:clamp(15px,1.35em,21px)}
-      .cover .c-rule{width:38px; height:1.5px; background:var(--cv-foil,#C9A227); margin:2px 0 9px; position:relative}
-      .cover .c-rule::after{content:""; position:absolute; left:50%; top:-2.5px; width:6px; height:6px; transform:translateX(-50%) rotate(45deg); background:var(--cv-foil,#C9A227)}
-      .cover .c-author{font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--cv-ink,#1B2E22); opacity:.85; margin-top:auto}
-      .cover .c-pub{font-family:var(--hand); font-size:14px; color:var(--cv-accent,#2B7A4B); margin-top:3px}
-      .cover .ribbon{position:absolute; top:0; right:20px; width:15px; height:56px; z-index:4;
-        background:linear-gradient(180deg,var(--cv-ribbon,#F06A5B), color-mix(in srgb, var(--cv-ribbon,#F06A5B) 78%, #7a1f14));
-        clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%); box-shadow:1px 1px 3px rgba(0,0,0,.2)}
-      .cover img.c-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1}
-      .cover.has-img .frame{background:linear-gradient(180deg, rgba(255,253,248,.06), rgba(27,46,34,.38) 78%); border-color:rgba(255,246,214,.85); outline-color:rgba(255,246,214,.4)}
-      .cover.has-img .c-title,.cover.has-img .c-author{color:#FFF8E6; text-shadow:0 1px 8px rgba(27,46,34,.5)}
-      .cover.has-img .c-genre{color:#FFE9A8}
-      .cover.has-img .c-pub{color:#FFE9A8}
+      .cover.has-custom-img .c-wash{
+        background:linear-gradient(180deg, rgba(20,30,24,.46) 0%, rgba(20,30,24,.18) 46%, rgba(20,30,24,.44) 100%);
+      }
+      .cover .c-spine-tag{
+        position:absolute; top:0; left:11px; z-index:4;
+        background:var(--cv-ribbon,#C8553D); color:#FFFBF0;
+        writing-mode:vertical-rl; transform:rotate(180deg);
+        font-family:var(--sans); font-size:7.5px; font-weight:700; letter-spacing:.08em;
+        padding:9px 3.5px 7px; border-radius:0 0 0 4px;
+        box-shadow:1px 1px 4px rgba(0,0,0,.18);
+        max-height:54%; overflow:hidden; white-space:nowrap;
+      }
+      .cover .frame{
+        position:absolute; inset:0; z-index:4; border:0; outline:0;
+        display:flex; flex-direction:column; align-items:center; text-align:center;
+        padding:18px 14px 12px 26px;
+      }
+      .cover .c-author{
+        font-family:var(--sans); font-size:8.5px; font-weight:700; letter-spacing:.13em;
+        text-transform:uppercase; color:var(--cv-ink,#18291E); opacity:.86;
+        margin:0 0 6px; text-shadow:0 1px 0 rgba(255,255,255,.55);
+      }
+      .cover .c-title{
+        font-family:var(--cover-hand); font-weight:700; color:var(--cv-ink,#18291E);
+        line-height:1.22; margin:0; font-size:clamp(14px,1.25em,20px);
+        text-shadow:0 1px 0 rgba(255,253,245,.72), 0 2px 10px rgba(255,253,245,.45);
+        display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+      }
+      .cover .c-genre{
+        font-family:var(--book-font); font-style:italic; font-size:9.5px; font-weight:600;
+        color:var(--cv-ink,#18291E); opacity:.82; margin-top:6px; letter-spacing:.01em;
+        text-shadow:0 1px 0 rgba(255,253,245,.65);
+      }
+      .cover .c-pub{
+        margin-top:auto; align-self:flex-start;
+        display:inline-flex; align-items:center; gap:4px;
+        font-family:var(--sans); font-size:7px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+        color:#1C2B22; background:rgba(255,252,242,.74); backdrop-filter:blur(2px);
+        padding:2.5px 6px; border-radius:4px; box-shadow:0 1px 3px rgba(0,0,0,.12);
+      }
+      .cover .c-pub svg{width:10px; height:10px; flex:none}
+      .cover.has-custom-img .c-author,.cover.has-custom-img .c-title,.cover.has-custom-img .c-genre{
+        color:#FFF9EB; text-shadow:0 2px 10px rgba(16,24,18,.68);
+      }
+      .cover .ribbon,.cover .orn,.cover .c-rule{display:none}
       .cover-scene{perspective:1100px}
       .cover-3d{transform:rotateY(-13deg) rotateX(2deg); transform-style:preserve-3d; transition:transform .5s ease}
       .cover-scene:hover .cover-3d{transform:rotateY(-5deg) rotateX(0deg)}
@@ -169,20 +208,26 @@
       select.sel{border:1px solid var(--border); background:var(--paper); border-radius:999px; padding:8px 14px; font-size:13.5px; font-weight:600; box-shadow:var(--shadow-sm)}
       .shelf{display:grid; grid-template-columns:repeat(auto-fill,minmax(196px,1fr)); gap:34px 24px; padding-bottom:14px}
       .shelf-status{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:14px; font-size:13px; color:var(--ink-faint); font-weight:600}
+      .book-card{cursor:pointer; background:transparent; border:0; text-align:left; padding:0; font-family:var(--sans); position:relative}
       .book-card{background:transparent; border:0; text-align:left; padding:0; font-family:var(--sans); position:relative; display:flex; flex-direction:column}
       .book-open{cursor:pointer; background:transparent; border:0; text-align:left; padding:0; font-family:var(--sans); width:100%; display:block; color:inherit}
       .book-card .cover-wrap{position:relative}
       .book-card .cover-wrap::after{content:""; position:absolute; left:10%; right:10%; bottom:-9px; height:12px; border-radius:50%;
         background:radial-gradient(ellipse at center, rgba(27,46,34,.18), transparent 72%); transition:transform .35s ease, opacity .35s ease; pointer-events:none}
       .book-card .cover{transition:transform .35s cubic-bezier(.22,.61,.36,1), box-shadow .35s ease}
+      .book-card:hover .cover{transform:translateY(-8px) rotate(-.5deg); box-shadow:14px 24px 38px rgba(27,46,34,.24), 2px 4px 10px rgba(27,46,34,.14)}
+      .book-card:hover .cover-wrap::after{transform:scaleX(.86); opacity:.55}
       .book-open:hover .cover{transform:translateY(-8px) rotate(-.5deg); box-shadow:14px 24px 38px rgba(27,46,34,.24), 2px 4px 10px rgba(27,46,34,.14)}
       .book-open:hover .cover-wrap::after{transform:scaleX(.86); opacity:.55}
       .read-pill{position:absolute; left:18px; bottom:12px; z-index:5; background:rgba(27,46,34,.86); color:#FFF6DC; backdrop-filter:blur(6px);
         font-size:11px; font-weight:700; padding:4px 9px; border-radius:999px; box-shadow:0 4px 10px rgba(0,0,0,.22); letter-spacing:.02em}
+      .book-meta{padding:16px 4px 0}
       .book-meta{padding:14px 2px 0; display:flex; flex-direction:column; flex:1}
       .book-meta h3{font-size:17.5px; margin:0 0 3px; line-height:1.3; transition:color .2s ease}
+      .book-card:hover .book-meta h3{color:var(--emerald)}
       .book-open:hover .book-meta h3{color:var(--emerald)}
       .book-meta .by{font-size:13px; color:var(--ink-faint); font-weight:600}
+      .book-meta .row{display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-top:7px; font-size:12px; color:var(--ink-faint); font-weight:600}
       .book-meta .row{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-top:7px; font-size:12px; color:var(--ink-faint); font-weight:600}
       .card-actions{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:8px}
       .card-pill{border:1px solid var(--border); background:var(--paper); color:var(--ink-soft); border-radius:999px; padding:4px 10px; font-size:12px; font-weight:700; display:inline-flex; align-items:center; gap:4px; min-height:1.9rem; box-shadow:var(--shadow-sm); transition:transform .12s ease, background .15s ease, border-color .15s ease}
@@ -408,7 +453,7 @@
       .leaf.turning-next .face.back::after,.leaf.turning-prev .face.back::after{animation:curlEdgeBack 1.28s ease-in-out both}
       .leaf.turning-next .face.front,.leaf.turning-prev .face.front{box-shadow:-12px 6px 28px rgba(27,46,34,.12), inset -3px 0 0 rgba(212,199,170,.28)}
       .leaf.turning-next .face.back,.leaf.turning-prev .face.back{box-shadow:12px 6px 28px rgba(27,46,34,.12), inset 3px 0 0 rgba(212,199,170,.28)}
-      .page .pg-in{position:absolute; inset:0; padding:38px 32px 42px; overflow:hidden; font-family:var(--book-font); font-kerning:normal; text-rendering:optimizeLegibility}
+      .page .pg-in{position:absolute; inset:0; padding:38px 32px 42px; overflow:hidden; font-family:var(--book-font); font-optical-sizing:auto; font-kerning:normal; text-rendering:optimizeLegibility; text-wrap:pretty}
       .page .pg-in.is-poem{display:flex; flex-direction:column; justify-content:center; padding:32px 20px 44px}
       .page .pg-num{position:absolute; bottom:14px; font-size:10px; color:inherit; opacity:.55; font-family:var(--book-font); font-weight:500; letter-spacing:.05em}
       .page .pg-num.l{left:32px} .page .pg-num.r{right:32px}
@@ -428,7 +473,7 @@
       .pg-h::after{content:""; display:block; width:34px; height:1px; background:currentColor; opacity:.28; margin:.48em auto 0}
       .pg-h.compact-h{font-size:1.14em; margin:0 0 .52em}
       .pg-h.compact-h::after{margin:.34em auto 0}
-      .pg-p{font-size:1em; line-height:1.68; margin:0 0 .34em; text-indent:1.55em; text-align:justify; overflow-wrap:break-word}
+      .pg-p{font-size:1em; line-height:1.72; margin:0 0 .38em; text-indent:1.55em; text-align:justify; overflow-wrap:break-word; hyphens:none}
       .pg-p.dropcap,.pg-p.cont,.pg-h + .pg-p{text-indent:0}
       .reader.single .pg-p{text-align:left}
       .pg-p.dropcap::first-letter{font-family:var(--serif); font-size:2.9em; float:left; line-height:.84; padding:2px 7px 0 0; font-weight:700; color:var(--emerald)}
@@ -526,6 +571,17 @@
       .pop .pop-hint{font-size:13px; color:var(--ink-soft); margin:10px 0 0; line-height:1.5}
       .reader.theme-night .pop .pop-hint{color:rgba(239,231,210,.72)}
       #fxCanvas{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:55}
+      .fx-chips{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-top:6px}
+      .fx-chip{border:1px solid var(--border); background:#FFFDF8; color:var(--ink-soft); border-radius:10px; padding:7px 9px; font-size:12px; font-weight:600; text-align:left; min-height:2rem; transition:background .15s ease, border-color .15s ease, color .15s ease}
+      .fx-chip:hover{border-color:#CFC3A7; color:var(--ink)}
+      .fx-chip.on{background:var(--mint); border-color:#8AC4A0; color:var(--emerald-deep)}
+      .reader.theme-night .fx-chip{background:#313744; border-color:rgba(255,255,255,.14); color:#EFE7D2}
+      .reader.theme-night .fx-chip.on{background:rgba(43,122,75,.42); border-color:rgba(138,196,160,.6); color:#D8F5E2}
+      .fx-pop-actions{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap}
+      .fx-pop-actions button{flex:1 1 auto; border:1px solid var(--border); background:var(--paper); color:var(--ink); border-radius:999px; padding:6px 12px; font-size:12.5px; font-weight:600; min-height:2rem}
+      .fx-pop-actions button.primary{background:var(--emerald); border-color:var(--emerald); color:#fff}
+      .reader.theme-night .fx-pop-actions button{background:#313744; border-color:rgba(255,255,255,.14); color:#EFE7D2}
+      .reader.theme-night .fx-pop-actions button.primary{background:var(--emerald); border-color:var(--emerald); color:#fff}
       #measurer{position:fixed; left:-9999px; top:0; visibility:hidden; pointer-events:none; font-family:var(--book-font)}
       #measIn{display:flow-root; box-sizing:border-box}
       .single-flip{position:absolute; inset:0; z-index:30; pointer-events:none; will-change:transform,opacity; border-radius:10px; overflow:hidden;
@@ -540,20 +596,18 @@
       .admin-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start; padding-bottom:28px}
 
       /* small cover variants (lists & picker) */
-      .mini .cover .frame{inset:4px 4px 4px 8px; padding:4px 2px}
-      .mini .cover .c-title{font-size:5.5px; margin:2px 0}
-      .mini .cover .c-genre{font-size:4px; letter-spacing:.1em}
-      .mini .cover .c-author,.mini .cover .c-pub,.mini .cover .orn,.mini .cover .c-rule{display:none}
-      .mini .cover .ribbon{width:5px; height:18px; right:6px}
-      .mini .cover::before{width:5px}
+      .mini .cover .frame{padding:5px 4px 4px 8px}
+      .mini .cover .c-title{font-size:6px; -webkit-line-clamp:2}
+      .mini .cover .c-spine-tag{left:4px; font-size:0; padding:0; width:3px; height:40%}
+      .mini .cover .c-author,.mini .cover .c-genre,.mini .cover .c-pub{display:none}
+      .mini .cover::before{width:4px}
       .mini .cover::after{display:none}
-      .cover-pick .cover .frame{inset:8px 8px 8px 13px; padding:8px 5px}
-      .cover-pick .cover .c-title{font-size:10.5px; margin:5px 0 4px}
-      .cover-pick .cover .c-genre{font-size:6.5px}
-      .cover-pick .cover .c-author{font-size:6.5px}
-      .cover-pick .cover .c-pub{font-size:9px}
-      .cover-pick .cover .orn svg{width:26px; height:12px}
-      .cover-pick .cover .ribbon{width:9px; height:32px; right:12px}
+      .cover-pick .cover .frame{padding:10px 7px 7px 18px}
+      .cover-pick .cover .c-title{font-size:10px; line-height:1.18}
+      .cover-pick .cover .c-author{font-size:5.5px; margin-bottom:3px}
+      .cover-pick .cover .c-genre{font-size:6.5px; margin-top:3px}
+      .cover-pick .cover .c-pub{display:none}
+      .cover-pick .cover .c-spine-tag{left:7px; font-size:5px; padding:5px 2px}
 
       @media (max-width:900px){
         .hero-grid{grid-template-columns:1fr}
@@ -838,20 +892,42 @@ async function shareBook(slug){
   window.prompt('Sao chép liên kết tác phẩm:', url);
 }
 
-/* ---------- cover renderer ---------- */
+/* ---------- cover renderer (hand-drawn gouache literary edition) ---------- */
+const COVER_ART = {
+  'kem-nang': '/covers/kem-nang.jpg?v=3',
+  'hong-dao': '/covers/hong-dao.jpg?v=3',
+  'xanh-ngoc': '/covers/xanh-ngoc.jpg?v=3',
+  'troi-som': '/covers/troi-som.jpg?v=3',
+  'giay-kraft': '/covers/giay-kraft.jpg?v=3',
+  'phuong-do': '/covers/phuong-do.jpg?v=3'
+};
+const GENRE_SUB = {
+  'Thơ': 'Tập thơ',
+  'Truyện ngắn': 'Tập truyện ngắn',
+  'Tiểu thuyết': 'Tiểu thuyết',
+  'Tản văn': 'Tản văn',
+  'Tùy bút': 'Tùy bút',
+  'Nghị luận': 'Nghị luận văn học',
+  'Kịch ngắn': 'Kịch ngắn'
+};
 function coverHTML(book, extraCls){
-  const t = COVERS[book.coverTemplate] || COVERS['kem-nang'];
+  const tplKey = COVERS[book.coverTemplate] ? book.coverTemplate : 'kem-nang';
+  const t = COVERS[tplKey];
   const style = '--cv-bg:'+t.bg+';--cv-ink:'+t.ink+';--cv-accent:'+t.accent+';--cv-foil:'+t.foil+';--cv-ribbon:'+t.ribbon+';background:'+t.bg;
-  const imgUrl = safeImgUrl(book.coverImage);
-  const img = imgUrl ? '<img class="c-img" src="'+esc(imgUrl)+'" alt="Bìa sách '+esc(book.title)+'">' : '';
-  return '<div class="cover '+(imgUrl?'has-img ':'')+(extraCls||'')+'" style="'+style+'" role="img" aria-label="Bìa sách '+esc(book.title)+'">'
-    + '<span class="grain"></span>' + img + '<span class="ribbon"></span>'
-    + '<div class="frame"><span class="orn">'+ORN+'</span>'
-    + '<span class="c-genre">'+esc(book.genre)+'</span>'
-    + '<span class="c-title">'+esc(book.title)+'</span>'
-    + '<span class="c-rule"></span>'
+  const customUrl = safeImgUrl(book.coverImage);
+  const artUrl = customUrl || COVER_ART[tplKey] || '';
+  const img = artUrl ? '<img class="c-img" src="'+esc(artUrl)+'" loading="lazy" alt="Bìa sách '+esc(book.title)+'">' : '';
+  const spineLbl = book.genre === 'Thơ' ? 'Tuyển thơ học đường' : 'Văn học học đường';
+  const subLbl = GENRE_SUB[book.genre] || book.genre;
+  return '<div class="cover '+(customUrl?'has-custom-img ':'')+(artUrl?'has-art ':'')+(extraCls||'')+'" style="'+style+'" role="img" aria-label="Bìa sách '+esc(book.title)+'">'
+    + img + '<span class="c-wash"></span><span class="grain"></span>'
+    + '<span class="c-spine-tag">'+esc(spineLbl)+'</span>'
+    + '<div class="frame">'
     + '<span class="c-author">'+esc(authorName(book))+'</span>'
-    + '<span class="c-pub">Gác Sách Nhỏ</span></div></div>';
+    + '<span class="c-title">'+esc(book.title)+'</span>'
+    + '<span class="c-genre">'+esc(subLbl)+'</span>'
+    + '<span class="c-pub">'+IC.book+' Gác Sách Nhỏ</span>'
+    + '</div></div>';
 }
 
 </script>
@@ -924,6 +1000,7 @@ function renderHome(){
     + '<div class="hero-stats">'
     + '<div class="hstat"><b>'+pub.length+'</b><span>TÁC PHẨM ĐÃ XUẤT BẢN</span></div>'
     + '<div class="hstat"><b>'+DB.users.filter(u=>u.role==='author').length+'</b><span>TÁC GIẢ HỌC SINH</span></div>'
+    + '<div class="hstat"><b>'+GENRES.length+'</b><span>THỂ LOẠI VĂN HỌC</span></div>'
     + '<div class="hstat"><b id="heroHeartsTotal">'+pub.reduce((s,b)=>s+b.hearts,0)+'</b><span>LƯỢT THÍCH</span></div>'
     + '<div class="hstat"><b id="heroVotesTotal">'+pub.reduce((s,b)=>s+(b.votes||0),0)+'</b><span>PHIẾU BÌNH CHỌN</span></div>'
     + '</div></div>'
@@ -1121,6 +1198,7 @@ function openDetail(slug){
   $('#dHeart').addEventListener('click', async ()=>{
     await toggleLike(slug);
     $('#dHeart').innerHTML = IC.heart(DB.liked[slug])+' <span id="dHeartN">'+b.hearts+'</span>';
+    renderShelf();
   });
   $('#dVote').addEventListener('click', async ()=>{
     await toggleVote(slug);
@@ -1182,6 +1260,7 @@ function openAuthModal(){
     + '<button class="btn primary" style="width:100%;justify-content:center" id="authSubmit">Đăng nhập</button></form>'
     + '<div class="demo-logins"><div style="font-size:12.5px;font-weight:700;color:var(--ink-faint);letter-spacing:.05em">VÀO NHANH BẰNG TÀI KHOẢN MẪU</div>'
     + '<button id="demoAuthor" type="button"><span class="avatar">NM</span><span><b>Vương Nhật Minh — Tác giả</b><span>nhatminh@hocsinh.vn · Tác giả của “Tập Thơ Kiếp Người”.</span></span></button>'
+    + '<button id="demoAdmin" type="button"><span class="avatar" style="background:linear-gradient(140deg,#C98F12,#F5B731)">TH</span><span><b>Thu Hằng — Ban biên tập</b><span>bientap@gacsachnho.vn · Duyệt bài, ghim sách tuần, phân quyền.</span></span></button></div>'
     + '<button id="demoGct" type="button"><span class="avatar" style="background:linear-gradient(140deg,#C2452F,#F06A5B)">CT</span><span><b>Giang Châu Tuyết — Tác giả</b><span>giangchautuyet@hocsinh.vn · Tác giả “Tập Thơ Giang Châu Tuyết”.</span></span></button>'
     + '<button id="demoAdmin" type="button"><span class="avatar" style="background:linear-gradient(140deg,#C98F12,#F5B731)">TH</span><span><b>Thu Hằng — Ban biên tập</b><span>bientap@gacsachnho.vn · Duyệt bài, ghim sách tuần, phân quyền.</span></span></button>'
     + '<p class="hint" style="margin:2px 0 0">Các bạn CTV 11A1 có thể đăng nhập bằng email <code>tenkhongdau@11a1.hocsinh.vn</code> (mật khẩu <code>gacsach</code>) hoặc chuyển sang tab <b>Đăng ký</b>.</p></div>'
@@ -2189,7 +2268,7 @@ function openReader(slug, tempBook, startPage){
   R.font = (DB.readerPrefs && DB.readerPrefs.font) || 11.5;
   R.theme = (DB.readerPrefs && DB.readerPrefs.theme) || 'sun';
   R.sound = (DB.readerPrefs && typeof DB.readerPrefs.sound === 'boolean') ? DB.readerPrefs.sound : true;
-  R.leaf = 0; R.idx = 0; R.flipping = false;
+  R.leaf = 0; R.idx = 0; R.flipping = false; R.fxOverride = null;
   readerRoot.innerHTML =
     '<div class="reader" id="readerEl">'
     + '<div class="reader-bar">'
@@ -2249,7 +2328,32 @@ function openReader(slug, tempBook, startPage){
     e.currentTarget.title = R.sound ? 'Đang bật tiếng lật giấy' : 'Đang tắt tiếng lật giấy';
     if (R.sound) rustle();
   });
-  $('#rFx').addEventListener('click', ()=> startReaderFX());
+  $('#rFx').addEventListener('click', ()=>{
+    const pop = $('#themePop'), other = $('#tocPop'); other.hidden = true;
+    const isFx = pop.dataset.mode === 'fx' && !pop.hidden;
+    if (isFx){ pop.hidden = true; return; }
+    pop.dataset.mode = 'fx';
+    const curFx = R.fxOverride || book.effect || 'none';
+    pop.innerHTML = '<h4>Hiệu ứng mở sách</h4>'
+      + '<div class="fx-chips">'
+      + Object.entries(EFFECTS).map(([k,n]) =>
+          '<button type="button" class="fx-chip '+(curFx===k?'on':'')+'" data-fx="'+k+'">'+esc(n)+'</button>'
+        ).join('')
+      + '</div>'
+      + '<div class="fx-pop-actions">'
+      + '<button type="button" class="primary" id="fxReplayBtn">'+IC.spark+' Phát lại ngay</button>'
+      + '<button type="button" id="fxStopBtn">Dừng</button>'
+      + '</div>'
+      + '<p class="pop-hint">Chọn hiệu ứng bất kỳ để xem thử ngay trên trang sách đang mở.</p>';
+    pop.hidden = false;
+    $$('#themePop [data-fx]').forEach(b => b.addEventListener('click', ()=>{
+      R.fxOverride = b.dataset.fx;
+      $$('#themePop [data-fx]').forEach(x => x.classList.toggle('on', x===b));
+      startReaderFX(b.dataset.fx);
+    }));
+    $('#fxReplayBtn').addEventListener('click', ()=> startReaderFX(R.fxOverride || book.effect));
+    $('#fxStopBtn').addEventListener('click', ()=> stopFX());
+  });
   const rsh = $('#rShare'); if (rsh) rsh.addEventListener('click', ()=> shareBook(book.slug));
   const rh = $('#rHeart');
   if (rh) rh.addEventListener('click', async ()=>{ await toggleLike(book.slug); rh.innerHTML = IC.heart(DB.liked[book.slug])+' <span>'+book.hearts+'</span>'; });
@@ -2270,11 +2374,14 @@ function openReader(slug, tempBook, startPage){
   });
   $('#rTheme').addEventListener('click', ()=>{
     const pop = $('#themePop'), other = $('#tocPop'); other.hidden = true;
-    pop.hidden = !pop.hidden;
-    if (!pop.hidden) pop.innerHTML = '<h4>Môi trường đọc</h4><div class="seg">'
+    const isTh = pop.dataset.mode === 'theme' && !pop.hidden;
+    if (isTh){ pop.hidden = true; return; }
+    pop.dataset.mode = 'theme';
+    pop.innerHTML = '<h4>Môi trường đọc</h4><div class="seg">'
       + [['sun','Nắng mai'],['sepia','Giấy ngà'],['night','Đêm đọc sách']].map(([k,n]) =>
         '<button data-th="'+k+'" class="'+(R.theme===k?'on':'')+'">'+n+'</button>').join('') + '</div>'
       + '<p class="pop-hint">Đổi nền giấy không làm thay đổi vị trí trang bạn đang đọc. Sở thích nền &amp; cỡ chữ được tự động ghi nhớ.</p>';
+    pop.hidden = false;
     $$('#themePop [data-th]').forEach(b => b.addEventListener('click', ()=>{
       R.theme = b.dataset.th;
       DB.readerPrefs.theme = R.theme; savePrefs();
@@ -2339,6 +2446,7 @@ function readerKeys(e){
   if (e.key === 'Escape') closeReader();
   else if (e.key === 'ArrowRight') flip(1);
   else if (e.key === 'ArrowLeft') flip(-1);
+  else if (e.key === ' ' && !e.target.closest('button, a')){ e.preventDefault(); flip(1); }
 }
 let resizeT = null;
 function readerResize(){
@@ -2378,132 +2486,540 @@ function closeReader(){
 }
 
 /* ============================================================
-   OPENING EFFECTS — canvas particle celebrations
+   OPENING EFFECTS — Literary Canvas 2D Engine
+   Zero-dependency, sprite-cached, DPR-aware, 3D-inspired motion
    ============================================================ */
 let fx = null;
-function stopFX(){ if (fx){ try{ fx.ctx.clearRect(0,0,fx.W,fx.H); }catch(e){} fx = null; } }
-function startReaderFX(){
-  const c = $('#fxCanvas'); if (!c || !R.book) return;
-  const stage = $('#stage').getBoundingClientRect();
-  startFX(R.book.effect, c, stage.width/2, stage.height*0.62);
+const fxSpriteCache = new Map();
+
+function getGlowSprite(key, inner, mid, outer){
+  if (fxSpriteCache.has(key)) return fxSpriteCache.get(key);
+  const sz = 96, c = document.createElement('canvas');
+  c.width = sz; c.height = sz;
+  const g = c.getContext('2d');
+  const rad = g.createRadialGradient(sz/2, sz/2, 0, sz/2, sz/2, sz/2);
+  rad.addColorStop(0, inner);
+  rad.addColorStop(0.28, mid);
+  rad.addColorStop(1, outer);
+  g.fillStyle = rad;
+  g.fillRect(0, 0, sz, sz);
+  fxSpriteCache.set(key, c);
+  return c;
 }
+
+function stopFX(){
+  if (!fx) return;
+  if (fx.raf) cancelAnimationFrame(fx.raf);
+  try { fx.ctx.clearRect(0, 0, fx.W, fx.H); } catch(e){}
+  fx = null;
+}
+
+function startReaderFX(overrideKind){
+  const c = $('#fxCanvas'); if (!c || !R.book) return;
+  const st = $('#stage'); if (!st) return;
+  const rect = st.getBoundingClientRect();
+  const kind = overrideKind !== undefined ? overrideKind : (R.fxOverride || R.book.effect);
+  startFX(kind, c, rect.width / 2, rect.height * 0.56);
+}
+
 function runEffectPreview(container, kind){
   if (kind === 'none'){ toast('Hiệu ứng “Yên tĩnh” — cuốn sách mở ra trong lặng lẽ, không có hiệu ứng.'); return; }
   const c = document.createElement('canvas');
   c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:300';
   document.body.appendChild(c);
-  startFX(kind, c, window.innerWidth/2, window.innerHeight*0.68);
-  setTimeout(()=>{ c.remove(); }, 4700);
+  startFX(kind, c, window.innerWidth/2, window.innerHeight*0.62);
+  setTimeout(()=>{ stopFX(); c.remove(); }, 6400);
 }
+
+function drawPetalShape(c, sz, isPhuong, cTip, cBase, edgeCol){
+  const grad = c.createLinearGradient(0, -sz*0.95, 0, sz*0.75);
+  grad.addColorStop(0, cTip);
+  grad.addColorStop(0.68, cBase);
+  grad.addColorStop(1, '#FFF9FA');
+  c.fillStyle = grad;
+  c.beginPath();
+  if (isPhuong){
+    /* Elongated flamboyant (hoa phượng) petal */
+    c.moveTo(0, sz*0.85);
+    c.bezierCurveTo(-sz*0.52, sz*0.25, -sz*0.58, -sz*0.55, -sz*0.08, -sz*1.02);
+    c.quadraticCurveTo(0, -sz*1.1, sz*0.08, -sz*1.02);
+    c.bezierCurveTo(sz*0.58, -sz*0.55, sz*0.52, sz*0.25, 0, sz*0.85);
+  } else {
+    /* Authentic notched peach blossom (hoa đào) petal */
+    c.moveTo(0, sz*0.82);
+    c.bezierCurveTo(-sz*0.78, sz*0.28, -sz*0.88, -sz*0.68, -sz*0.24, -sz*0.95);
+    c.quadraticCurveTo(-sz*0.08, -sz*0.98, 0, -sz*0.68);
+    c.quadraticCurveTo(sz*0.08, -sz*0.98, sz*0.24, -sz*0.95);
+    c.bezierCurveTo(sz*0.88, -sz*0.68, sz*0.78, sz*0.28, 0, sz*0.82);
+  }
+  c.closePath();
+  c.fill();
+  /* Delicate center vein & soft edge highlight */
+  c.strokeStyle = edgeCol;
+  c.lineWidth = Math.max(0.5, sz*0.06);
+  c.beginPath();
+  c.moveTo(0, sz*0.66);
+  c.quadraticCurveTo(sz*0.04, 0, 0, -sz*0.52);
+  c.stroke();
+}
+
 function startFX(kind, canvas, ox, oy){
   stopFX();
   if (!canvas || !kind || kind === 'none') return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const W = canvas.clientWidth, H = canvas.clientHeight;
   if (!W || !H) return;
-  canvas.width = W * dpr; canvas.height = H * dpr;
-  const ctx = canvas.getContext('2d'); ctx.scale(dpr, dpr);
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+
   const RND = (a,b) => a + Math.random()*(b-a);
+  const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+  const easeOutCubic = t => 1 - Math.pow(1 - clamp(t,0,1), 3);
+  const scaleFactor = Math.min(1.25, Math.max(0.65, (W * H) / (1100 * 680)));
   const P = [];
-  if (kind === 'birds'){
-    for (let i=0;i<15;i++){
-      const dx = RND(-W*0.42, W*0.42), top = RND(-H*0.05, H*0.30), delay = RND(0, 900), size = RND(7, 13), ph = RND(0, 6.28);
-      const dark = Math.random() < 0.6;
-      P.push({ update(el){ this.t = Math.max(0, Math.min(1, (el - delay)/2500)); },
-        draw(c, fade){ if (this.t<=0 || this.t>=1) return;
-          const t = this.t, x = ox + dx*(2*t*(1-t)*0.6 + t*t) + Math.sin(t*5+ph)*14;
-          const y = oy + (top - oy)*t*t - Math.sin(Math.PI*t)*30;
-          const a = Math.sin(Math.PI*t) * 0.85 * fade, w = Math.sin(performance.now()/95 + ph) * size * 0.7;
-          c.strokeStyle = dark ? 'rgba(65,58,42,'+a+')' : 'rgba(43,122,75,'+a+')';
-          c.lineWidth = 1.8; c.lineCap = 'round'; c.beginPath();
-          c.moveTo(x - size, y - w*0.35); c.quadraticCurveTo(x - size*0.42, y - w, x, y);
-          c.quadraticCurveTo(x + size*0.42, y - w, x + size, y - w*0.35); c.stroke();
-        }});
+  let dur = 5800;
+
+  if (kind === 'petals'){
+    dur = 6200;
+    const peachPalettes = [
+      ['#EE8BA6', '#FBD3DF', 'rgba(205,78,112,.22)'],
+      ['#E57396', '#F8C1D2', 'rgba(186,58,94,.20)'],
+      ['#F3A8BD', '#FDE5EC', 'rgba(220,108,140,.18)'],
+      ['#F7BACB', '#FFF0F4', 'rgba(218,125,148,.16)']
+    ];
+    const phuongPalettes = [
+      ['#D94B38', '#F69A7E', 'rgba(155,34,22,.22)'],
+      ['#E86442', '#F9B89E', 'rgba(175,52,32,.20)']
+    ];
+    const total = Math.round(64 * scaleFactor);
+    /* Layer 0: far misty petals, Layer 1: mid crisp hero petals, Layer 2: large soft foreground bokeh */
+    for (let i = 0; i < total; i++){
+      const r = Math.random();
+      const layer = r < 0.25 ? 0 : (r < 0.86 ? 1 : 2);
+      const isPhuong = Math.random() < 0.26;
+      const pal = isPhuong ? phuongPalettes[i % phuongPalettes.length] : peachPalettes[i % peachPalettes.length];
+      const baseSz = layer === 0 ? RND(4.5, 7) : (layer === 1 ? RND(7.5, 13.5) : RND(17, 25));
+      const delay = layer === 1 ? RND(0, 0.85) : RND(0.05, 1.8);
+      /* Burst upward/outward from the open book spine, then drift downward with breeze */
+      const spreadX = (Math.random() - 0.5) * (layer === 2 ? W * 0.92 : W * 0.56);
+      const xStart = layer === 0 ? RND(W*0.08, W*0.92) : ox + spreadX * 0.35;
+      const yStart = layer === 0 ? RND(-30, H*0.25) : oy + RND(-28, 34);
+      const vxBurst = spreadX * RND(0.38, 0.72) + RND(-35, 35);
+      const vyBurst = layer === 0 ? RND(18, 42) : (layer === 1 ? -RND(110, 235) : -RND(70, 150));
+      const gravity = layer === 0 ? RND(26, 48) : (layer === 1 ? RND(64, 118) : RND(42, 72));
+      const swayFreq = RND(1.15, 2.5);
+      const swayAmp = layer === 0 ? RND(16, 36) : RND(26, 68);
+      const ph = RND(0, Math.PI * 2);
+      const rotZ0 = RND(0, Math.PI * 2);
+      const rotZSpd = RND(-1.9, 1.9);
+      const tilt0 = RND(0, Math.PI * 2);
+      const tiltSpd = RND(1.5, 3.6);
+      const alphaBase = layer === 0 ? RND(0.38, 0.56) : (layer === 1 ? RND(0.76, 0.96) : RND(0.34, 0.50));
+      P.push({
+        layer,
+        x: xStart, y: yStart, vx: vxBurst, vy: vyBurst, t: -delay,
+        update(dt, wind){
+          this.t += dt;
+          if (this.t <= 0) return;
+          /* Gentle air drag + breeze + upward-then-downward arc */
+          const drag = Math.exp(-1.15 * dt);
+          this.vx *= drag;
+          this.vy += gravity * dt;
+          this.vy = Math.min(this.vy, layer === 0 ? 52 : (layer === 1 ? 86 : 64));
+          const sway = Math.cos(this.t * swayFreq + ph) * swayAmp;
+          this.x += (this.vx + wind + sway * 0.55) * dt;
+          this.y += this.vy * dt;
+        },
+        draw(c, fade){
+          if (this.t <= 0 || this.y > H + 40 || this.x < -50 || this.x > W + 50) return;
+          const enter = Math.min(1, this.t * 3.2);
+          const tilt = Math.cos(tilt0 + this.t * tiltSpd);
+          const flipX = Math.max(0.16, Math.abs(tilt));
+          const shade = tilt >= 0 ? 1 : 0.86;
+          c.save();
+          c.translate(this.x, this.y);
+          c.rotate(rotZ0 + this.t * rotZSpd + Math.sin(this.t * swayFreq + ph) * 0.45);
+          c.scale(flipX, shade);
+          c.globalAlpha = enter * alphaBase * fade;
+          drawPetalShape(c, baseSz, isPhuong, pal[0], pal[1], pal[2]);
+          c.restore();
+        }
+      });
     }
+    /* Delicate golden pollen / blossom dust floating from the gutter */
+    const pollenSprite = getGlowSprite('pollen', 'rgba(255,244,205,0.95)', 'rgba(255,214,160,0.45)', 'rgba(255,214,160,0)');
+    for (let i = 0; i < Math.round(22 * scaleFactor); i++){
+      const x0 = ox + RND(-W*0.18, W*0.18), y0 = oy + RND(-20, 20);
+      const vx = RND(-26, 26), vy = -RND(24, 64), r = RND(6, 14), ph = RND(0, 6.28), delay = RND(0, 0.9);
+      P.push({
+        layer: 1, x: x0, y: y0, t: -delay,
+        update(dt, wind){
+          this.t += dt; if (this.t <= 0) return;
+          this.x += (vx + wind * 0.35 + Math.sin(this.t * 2 + ph) * 14) * dt;
+          this.y += vy * dt;
+        },
+        draw(c, fade){
+          if (this.t <= 0) return;
+          const tw = 0.45 + 0.55 * Math.sin(this.t * 3.8 + ph);
+          c.save();
+          c.globalAlpha = Math.min(1, this.t * 2.5) * tw * 0.62 * fade;
+          c.drawImage(pollenSprite, this.x - r, this.y - r, r*2, r*2);
+          c.restore();
+        }
+      });
+    }
+    P.sort((a,b) => a.layer - b.layer);
+
+  } else if (kind === 'birds'){
+    dur = 5200;
+    const count = Math.round(14 * Math.max(0.8, scaleFactor));
+    for (let i = 0; i < count; i++){
+      const side = i % 2 === 0 ? 1 : -1;
+      const rank = Math.floor(i / 2);
+      const delay = rank * 0.14 + RND(0, 0.18);
+      const depth = RND(0.65, 1.2);
+      const sz = 11 * depth;
+      const driftX = side * (W * RND(0.18, 0.48)) + RND(-30, 30);
+      const endY = RND(H * 0.04, H * 0.28);
+      const ph = RND(0, 6.28);
+      const life = RND(2.9, 4.0);
+      const dark = Math.random() < 0.68;
+      P.push({
+        t: -delay,
+        update(dt){ this.t += dt; },
+        draw(c, fade){
+          const p = this.t / life;
+          if (p <= 0 || p >= 1) return;
+          const ep = easeOutCubic(p);
+          const x = ox + driftX * ep + Math.sin(p * Math.PI * 2 + ph) * 18;
+          const y = oy - (oy - endY) * (p * 0.85 + ep * 0.15) - Math.sin(p * Math.PI) * 34;
+          const alpha = Math.sin(p * Math.PI) * (dark ? 0.72 : 0.62) * fade * (0.65 + 0.35 * depth);
+          /* Alternate wing-flap bursts and serene glides */
+          const flapCycle = Math.sin(this.t * 9.5 + ph);
+          const glideMask = Math.max(0.22, 0.55 + 0.45 * Math.sin(this.t * 2.2 + ph));
+          const wingY = flapCycle * sz * 0.62 * glideMask;
+          const tilt = (driftX > 0 ? 1 : -1) * 0.14;
+          c.save();
+          c.translate(x, y);
+          c.rotate(tilt);
+          c.scale(1 - p * 0.32, 1 - p * 0.32);
+          c.globalAlpha = alpha;
+          c.fillStyle = dark ? '#2D2A24' : '#255E3E';
+          /* Tapered sumi-ink bird silhouette */
+          c.beginPath();
+          c.moveTo(0, sz * 0.16);
+          c.quadraticCurveTo(-sz * 0.55, -wingY - sz * 0.25, -sz * 1.35, -wingY * 0.45 - sz * 0.1);
+          c.quadraticCurveTo(-sz * 0.62, -wingY * 0.55 + sz * 0.14, 0, sz * 0.02);
+          c.quadraticCurveTo(sz * 0.62, -wingY * 0.55 + sz * 0.14, sz * 1.35, -wingY * 0.45 - sz * 0.1);
+          c.quadraticCurveTo(sz * 0.55, -wingY - sz * 0.25, 0, sz * 0.16);
+          c.closePath();
+          c.fill();
+          c.restore();
+        }
+      });
+    }
+
   } else if (kind === 'butterflies'){
-    const cols = ['#F7A8B8','#A8C8F0','#BCE3C5','#F9D976','#D9B8F0'];
-    for (let i=0;i<16;i++){
-      const col = cols[i % cols.length], ph = RND(0,6.28), sp = RND(0.35,0.7), drift = RND(-90,90), delay = RND(0,700), sz = RND(6,10);
-      P.push({ update(el){ this.t = Math.max(0,(el-delay)/1000); this.x = ox + drift*this.t*0.4 + Math.sin(el/260+ph)*26*this.t;
-                 this.y = oy - sp*el*0.055 - Math.sin(el/180+ph)*7; this.a = Math.min(1, this.t); },
-        draw(c, fade){ if (this.a<=0 || this.y < -30) return;
-          const fold = 0.25 + 0.75*Math.abs(Math.sin(performance.now()/85 + ph));
-          c.save(); c.translate(this.x, this.y); c.rotate(Math.sin(performance.now()/300+ph)*0.35);
-          c.globalAlpha = this.a * fade; c.fillStyle = col;
-          c.beginPath(); c.ellipse(-sz*0.62, 0, sz*0.62*fold+1.5, sz*0.85, -0.5, 0, 6.29); c.fill();
-          c.beginPath(); c.ellipse( sz*0.62, 0, sz*0.62*fold+1.5, sz*0.85,  0.5, 0, 6.29); c.fill();
-          c.fillStyle = 'rgba(60,45,25,.85)'; c.fillRect(-0.8, -sz*0.55, 1.6, sz*1.1);
-          c.restore(); c.globalAlpha = 1;
-        }});
+    dur = 6000;
+    const cols = [
+      ['#F3A8B8', '#FAD8E0', '#B04D68'],
+      ['#9EC3E8', '#D7E9F8', '#3F6C9E'],
+      ['#F5CE75', '#FBE9B7', '#A47118'],
+      ['#A9D6B6', '#DCF1E1', '#2B7A4B'],
+      ['#CBB0E8', '#E9DCF6', '#69498E']
+    ];
+    const pollen = getGlowSprite('bpollen', 'rgba(255,246,195,0.9)', 'rgba(255,220,130,0.35)', 'rgba(255,220,130,0)');
+    for (let i = 0; i < Math.round(14 * scaleFactor); i++){
+      const pal = cols[i % cols.length];
+      const sz = RND(8.5, 13.5);
+      const delay = RND(0, 0.85);
+      const ph = RND(0, 6.28);
+      const side = (Math.random() - 0.5) * W * 0.68;
+      const upSpeed = RND(42, 82);
+      const swayAmp = RND(36, 84);
+      const swayFreq = RND(1.1, 1.9);
+      P.push({
+        t: -delay, x: ox, y: oy, px: ox, py: oy,
+        update(dt){
+          this.t += dt; if (this.t <= 0) return;
+          this.px = this.x; this.py = this.y;
+          const p = this.t;
+          this.x = ox + side * Math.min(1, p * 0.42) + Math.sin(p * swayFreq + ph) * swayAmp * Math.min(1, p * 0.7);
+          this.y = oy - upSpeed * p + Math.cos(p * swayFreq * 1.4 + ph) * 16;
+        },
+        draw(c, fade){
+          if (this.t <= 0 || this.y < -40) return;
+          const enter = Math.min(1, this.t * 2.2);
+          /* Natural wing flap with brief glide pauses */
+          const raw = Math.sin(this.t * 8.2 + ph);
+          const fold = 0.22 + 0.78 * Math.pow(Math.abs(raw), 0.7);
+          const angle = Math.atan2(this.y - this.py, this.x - this.px) * 0.22;
+          /* Soft pollen shimmer */
+          c.save();
+          c.globalAlpha = enter * 0.35 * fade;
+          c.drawImage(pollen, this.x - sz*1.2, this.y - sz*1.2, sz*2.4, sz*2.4);
+          c.restore();
+
+          c.save();
+          c.translate(this.x, this.y);
+          c.rotate(angle);
+          c.globalAlpha = enter * 0.92 * fade;
+          /* Left & Right Forewing + Hindwing */
+          for (const dir of [-1, 1]){
+            c.save();
+            c.scale(dir * fold, 1);
+            const g = c.createLinearGradient(0, -sz*0.9, sz*1.1, sz*0.7);
+            g.addColorStop(0, pal[0]); g.addColorStop(0.75, pal[1]); g.addColorStop(1, '#FFFDF9');
+            c.fillStyle = g;
+            /* Forewing */
+            c.beginPath();
+            c.moveTo(0, -sz*0.12);
+            c.bezierCurveTo(sz*0.55, -sz*1.08, sz*1.38, -sz*0.72, sz*1.05, -sz*0.02);
+            c.quadraticCurveTo(sz*0.65, sz*0.2, 0, sz*0.04);
+            c.closePath();
+            c.fill();
+            /* Hindwing */
+            c.beginPath();
+            c.moveTo(0, sz*0.04);
+            c.bezierCurveTo(sz*0.82, sz*0.06, sz*0.84, sz*0.78, sz*0.32, sz*0.86);
+            c.quadraticCurveTo(sz*0.08, sz*0.72, 0, sz*0.32);
+            c.closePath();
+            c.fill();
+            /* Delicate wing accent dot */
+            c.fillStyle = pal[2];
+            c.globalAlpha *= 0.42;
+            c.beginPath(); c.arc(sz*0.68, -sz*0.34, sz*0.11, 0, 6.29); c.fill();
+            c.restore();
+          }
+          /* Body & fine antennae */
+          c.strokeStyle = 'rgba(54,42,28,0.82)';
+          c.lineWidth = Math.max(1.2, sz*0.11);
+          c.lineCap = 'round';
+          c.beginPath(); c.moveTo(0, -sz*0.38); c.lineTo(0, sz*0.48); c.stroke();
+          c.lineWidth = 0.8;
+          c.beginPath();
+          c.moveTo(0, -sz*0.36); c.quadraticCurveTo(-sz*0.22, -sz*0.72, -sz*0.36, -sz*0.76);
+          c.moveTo(0, -sz*0.36); c.quadraticCurveTo(sz*0.22, -sz*0.72, sz*0.36, -sz*0.76);
+          c.stroke();
+          c.restore();
+        }
+      });
     }
-  } else if (kind === 'petals'){
-    const cols = ['#F28BA8','#F7A8B8','#FBD3E0','#E4572E','#F6B98A'];
-    for (let i=0;i<48;i++){
-      const x0 = ox + RND(-W*0.34, W*0.34), sp = RND(0.5,1.25), sz = RND(4,10), ph = RND(0,6.28), rot = RND(0,6.28), col = cols[i%cols.length], delay = RND(0,500);
-      P.push({ update(el){ this.t = Math.max(0,(el-delay)/1000); this.y = oy - 30 - sp*el*0.028 + this.t*this.t*el*0.045;
-                 this.x = x0 + Math.sin(el/420+ph)*30; this.r = rot + el/640; this.a = Math.min(1,this.t*2); },
-        draw(c, fade){ if (this.a<=0) return;
-          c.save(); c.translate(this.x, this.y); c.rotate(this.r);
-          c.globalAlpha = this.a * fade * (0.55 + sz/22); c.fillStyle = col;
-          c.beginPath(); c.ellipse(0, 0, sz, sz*0.55, 0, 0, 6.29); c.fill();
-          c.beginPath(); c.ellipse(0, 0, sz*0.5, sz*0.28, 0, 0, 6.29); c.fillStyle = 'rgba(255,255,255,.35)'; c.fill();
-          c.restore(); c.globalAlpha = 1;
-        }});
-    }
+
   } else if (kind === 'sunbeams'){
-    for (let i=0;i<42;i++){
-      const gold = Math.random() < 0.7, x0 = ox + RND(-W*0.3, W*0.3), sp = RND(0.3,0.85), r = RND(2.5,8), ph = RND(0,6.28), delay = RND(0,600);
-      P.push({ update(el){ this.t = Math.max(0,(el-delay)/1000); this.y = oy - sp*el*0.05; this.x = x0 + Math.sin(el/500+ph)*16; this.a = Math.min(1,this.t); },
-        draw(c, fade){ if (this.a<=0 || this.y < -20) return;
-          const tw = 0.55 + 0.45*Math.sin(performance.now()/240 + ph);
-          c.save(); c.globalAlpha = this.a * fade * tw;
-          if (gold){ c.shadowBlur = 16; c.shadowColor = 'rgba(245,183,49,.9)'; c.fillStyle = 'rgba(245,183,49,.85)';
-            c.beginPath(); c.arc(this.x, this.y, r, 0, 6.29); c.fill(); }
-          else { c.fillStyle = '#FFF6D8'; const s = r*1.5*(0.7+0.3*tw);
-            c.beginPath(); c.moveTo(this.x, this.y-s); c.quadraticCurveTo(this.x, this.y, this.x+s, this.y);
-            c.quadraticCurveTo(this.x, this.y, this.x, this.y+s); c.quadraticCurveTo(this.x, this.y, this.x-s, this.y);
-            c.quadraticCurveTo(this.x, this.y, this.x, this.y-s); c.fill(); }
-          c.restore(); c.globalAlpha = 1;
-        }});
+    dur = 6000;
+    const rays = [
+      { xOff: -0.22, wTop: 95, wBot: 260, ph: 0.2, op: 0.14 },
+      { xOff:  0.02, wTop: 120, wBot: 310, ph: 1.5, op: 0.16 },
+      { xOff:  0.24, wTop: 80, wBot: 230, ph: 3.1, op: 0.11 },
+      { xOff: -0.09, wTop: 55, wBot: 170, ph: 4.4, op: 0.10 }
+    ];
+    const moteSprite = getGlowSprite('mote', 'rgba(255,248,214,0.98)', 'rgba(245,196,74,0.42)', 'rgba(245,196,74,0)');
+    for (let i = 0; i < Math.round(44 * scaleFactor); i++){
+      const x0 = ox + RND(-W*0.36, W*0.36), y0 = RND(H*0.08, H*0.85);
+      const vy = -RND(14, 34), vx = RND(-8, 12);
+      const r = RND(5, 16), ph = RND(0, 6.28), delay = RND(0, 0.7);
+      const isStar = Math.random() < 0.24;
+      P.push({
+        t: -delay, x: x0, y: y0,
+        update(dt){
+          this.t += dt; if (this.t <= 0) return;
+          this.x += (vx + Math.sin(this.t * 1.1 + ph) * 10) * dt;
+          this.y += vy * dt;
+        },
+        draw(c, fade){
+          if (this.t <= 0) return;
+          const enter = Math.min(1, this.t * 1.8);
+          const tw = 0.42 + 0.58 * Math.pow(0.5 + 0.5 * Math.sin(this.t * 2.8 + ph), 1.6);
+          /* Brighten dust motes when passing inside the center golden beam */
+          const inBeam = Math.max(0, 1 - Math.abs(this.x - ox) / (W * 0.28));
+          const a = enter * tw * (0.35 + 0.55 * inBeam) * fade;
+          c.save();
+          c.globalAlpha = a;
+          if (isStar){
+            const s = r * 0.68 * (0.8 + 0.3 * tw);
+            c.fillStyle = '#FFF8DC';
+            c.beginPath();
+            c.moveTo(this.x, this.y - s);
+            c.quadraticCurveTo(this.x, this.y, this.x + s, this.y);
+            c.quadraticCurveTo(this.x, this.y, this.x, this.y + s);
+            c.quadraticCurveTo(this.x, this.y, this.x - s, this.y);
+            c.quadraticCurveTo(this.x, this.y, this.x, this.y - s);
+            c.fill();
+          } else {
+            c.drawImage(moteSprite, this.x - r, this.y - r, r*2, r*2);
+          }
+          c.restore();
+        }
+      });
     }
+    fx = {
+      ctx, W, H, P, kind, rays, ox, oy, t0: performance.now(), last: performance.now(), dur, raf: 0,
+      customBg(c, elSec, fade){
+        const breathe = 0.85 + 0.15 * Math.sin(elSec * 0.9);
+        const enter = easeOutCubic(Math.min(1, elSec / 1.1));
+        c.save();
+        c.globalCompositeOperation = 'screen';
+        for (const ray of rays){
+          const rx = W * 0.5 + ray.xOff * W + Math.sin(elSec * 0.45 + ray.ph) * 26;
+          const grad = c.createLinearGradient(rx - 80, 0, rx + 110, H * 0.92);
+          grad.addColorStop(0, 'rgba(255,232,162,' + (ray.op * enter * breathe * fade).toFixed(4) + ')');
+          grad.addColorStop(0.55, 'rgba(255,222,140,' + (ray.op * 0.5 * enter * breathe * fade).toFixed(4) + ')');
+          grad.addColorStop(1, 'rgba(255,222,140,0)');
+          c.fillStyle = grad;
+          c.beginPath();
+          c.moveTo(rx - ray.wTop*0.5 - 90, -20);
+          c.lineTo(rx + ray.wTop*0.5 - 90, -20);
+          c.lineTo(rx + ray.wBot*0.5 + 140, H + 20);
+          c.lineTo(rx - ray.wBot*0.5 + 140, H + 20);
+          c.closePath();
+          c.fill();
+        }
+        c.restore();
+      }
+    };
+    fx.raf = requestAnimationFrame(fxTick);
+    return;
+
   } else if (kind === 'rainbow'){
-    for (let i=0;i<64;i++){
-      const hue = RND(0,360), x0 = ox + RND(-W*0.36, W*0.36), sp = RND(0.7,1.5), r = RND(1.6,4.2), ph = RND(0,6.28), delay = RND(0,700);
-      P.push({ update(el){ this.t = Math.max(0,(el-delay)/1000); this.y = oy - H*0.42 + sp*el*0.052; this.x = x0 + Math.sin(el/360+ph)*12 + el*0.008; this.a = Math.min(1,this.t); },
-        draw(c, fade){ if (this.a<=0 || this.y > oy + 60) return;
-          c.save(); c.globalAlpha = this.a * fade * 0.75; c.fillStyle = 'hsla('+((hue + this.y*0.25)%360)+',85%,70%,1)';
-          c.shadowBlur = 8; c.shadowColor = 'hsla('+hue+',85%,70%,.8)';
-          c.beginPath(); c.arc(this.x, this.y, r, 0, 6.29); c.fill(); c.restore(); c.globalAlpha = 1;
-        }});
+    dur = 6000;
+    const drops = [];
+    for (let i = 0; i < Math.round(72 * scaleFactor); i++){
+      drops.push({
+        x: RND(-W*0.15, W*1.05), y: RND(-H*0.6, H*0.85),
+        len: RND(18, 42), sp: RND(360, 560),
+        a: RND(0.18, 0.42), hue: RND(185, 225)
+      });
     }
-    for (let i=0;i<8;i++){
-      const x0 = ox + RND(-W*0.3, W*0.3), r = RND(50,110), hue = RND(0,360);
-      P.push({ update(el){ this.a = Math.min(1, el/900); },
-        draw(c, fade){ c.save(); c.globalAlpha = 0.05 * this.a * fade;
-          c.fillStyle = 'hsl('+hue+',85%,72%)'; c.beginPath(); c.arc(x0, oy - 60, r, 0, 6.29); c.fill(); c.restore(); c.globalAlpha = 1; }});
-    }
+    const prism = getGlowSprite('prism', 'rgba(255,248,225,0.45)', 'rgba(180,224,255,0.18)', 'rgba(255,190,220,0)');
+    fx = {
+      ctx, W, H, P, kind, ox, oy, t0: performance.now(), last: performance.now(), dur, raf: 0,
+      customBg(c, elSec, fade){
+        const enter = easeOutCubic(Math.min(1, elSec / 1.3));
+        /* Soft misty rainbow arc sweeping across the upper stage */
+        const cx = ox, cy = oy + H * 0.28;
+        const rad = Math.min(W, H) * 0.72;
+        const bands = [
+          'rgba(240,128,128,0.12)', 'rgba(248,178,108,0.12)', 'rgba(248,224,118,0.12)',
+          'rgba(130,214,166,0.12)', 'rgba(128,186,242,0.12)', 'rgba(176,148,236,0.11)'
+        ];
+        c.save();
+        c.globalAlpha = enter * fade;
+        c.lineCap = 'round';
+        bands.forEach((col, idx) => {
+          c.strokeStyle = col;
+          c.lineWidth = Math.max(10, rad * 0.042);
+          c.beginPath();
+          c.arc(cx, cy, rad - idx * (rad * 0.036), Math.PI * 1.12, Math.PI * 1.88);
+          c.stroke();
+        });
+        /* Soft window-glass prism bokeh spots */
+        for (let k = 0; k < 5; k++){
+          const bx = ox + (k - 2) * W * 0.14 + Math.sin(elSec * 0.5 + k) * 18;
+          const by = oy - H * 0.18 + Math.cos(elSec * 0.4 + k * 1.3) * 14;
+          c.globalAlpha = enter * 0.22 * fade;
+          c.drawImage(prism, bx - 70, by - 70, 140, 140);
+        }
+        /* Sunlit diagonal rain streaks */
+        c.lineWidth = 1.1;
+        for (const d of drops){
+          const dx = d.x + (elSec * d.sp * 0.22);
+          const dy = d.y + (elSec * d.sp);
+          const wy = ((dy + H * 0.5) % (H + 140)) - 70;
+          const wx = ((dx + W * 0.2) % (W + 160)) - 80;
+          c.strokeStyle = 'hsla(' + d.hue + ',70%,86%,' + (d.a * enter * fade).toFixed(3) + ')';
+          c.beginPath();
+          c.moveTo(wx, wy);
+          c.lineTo(wx + d.len * 0.22, wy + d.len);
+          c.stroke();
+        }
+        c.restore();
+      }
+    };
+    fx.raf = requestAnimationFrame(fxTick);
+    return;
+
   } else if (kind === 'fireflies'){
-    for (let i=0;i<40;i++){
-      let x = ox + RND(-W*0.36, W*0.36), y = oy - RND(0, H*0.4), ph = RND(0,6.28), r = RND(1.6,3.2);
-      P.push({ update(el){ this.x = x + Math.sin(el/900+ph)*36 + Math.sin(el/310+ph*2)*9; this.y = y + Math.cos(el/1100+ph)*22; },
-        draw(c, fade){ const blink = 0.25 + 0.75*Math.abs(Math.sin(performance.now()/430 + ph));
-          c.save(); c.globalAlpha = blink * fade; c.shadowBlur = 14; c.shadowColor = 'rgba(216,242,110,.95)';
-          c.fillStyle = '#EDF7A0'; c.beginPath(); c.arc(this.x, this.y, r, 0, 6.29); c.fill(); c.restore(); c.globalAlpha = 1; }});
+    dur = 6400;
+    const glowLime = getGlowSprite('ff-lime', 'rgba(255,253,210,1)', 'rgba(210,238,108,0.42)', 'rgba(180,220,90,0)');
+    const glowGold = getGlowSprite('ff-gold', 'rgba(255,248,200,1)', 'rgba(246,198,84,0.38)', 'rgba(246,198,84,0)');
+    for (let i = 0; i < Math.round(36 * scaleFactor); i++){
+      const x0 = ox + RND(-W*0.42, W*0.42), y0 = oy + RND(-H*0.42, H*0.18);
+      const r = RND(11, 22), ph = RND(0, 6.28), delay = RND(0, 0.8);
+      const freq = RND(0.9, 1.85), dx = RND(26, 62), dy = RND(16, 40);
+      const sprite = Math.random() < 0.65 ? glowLime : glowGold;
+      P.push({
+        t: -delay, x: x0, y: y0,
+        update(dt){
+          this.t += dt; if (this.t <= 0) return;
+          this.x = x0 + Math.sin(this.t * 0.65 + ph) * dx + Math.sin(this.t * 1.9 + ph * 2) * 10;
+          this.y = y0 + Math.cos(this.t * 0.55 + ph * 1.2) * dy - this.t * 8;
+        },
+        draw(c, fade){
+          if (this.t <= 0) return;
+          const enter = Math.min(1, this.t * 1.6);
+          /* Natural slow bioluminescent breathing */
+          const pulse = 0.14 + 0.86 * Math.pow(0.5 + 0.5 * Math.sin(this.t * freq + ph), 2.2);
+          const sz = r * (0.78 + 0.36 * pulse);
+          c.save();
+          c.globalAlpha = enter * pulse * fade;
+          c.drawImage(sprite, this.x - sz, this.y - sz, sz*2, sz*2);
+          c.fillStyle = '#FFFCE0';
+          c.beginPath(); c.arc(this.x, this.y, 1.7 + pulse * 0.9, 0, 6.29); c.fill();
+          c.restore();
+        }
+      });
     }
+    fx = {
+      ctx, W, H, P, kind, ox, oy, t0: performance.now(), last: performance.now(), dur, raf: 0,
+      customBg(c, elSec, fade){
+        const enter = easeOutCubic(Math.min(1, elSec / 0.9));
+        const rad = c.createRadialGradient(ox, oy * 0.72, Math.min(W, H) * 0.08, ox, oy * 0.8, Math.max(W, H) * 0.78);
+        rad.addColorStop(0, 'rgba(20,32,28,' + (0.08 * enter * fade).toFixed(4) + ')');
+        rad.addColorStop(1, 'rgba(12,18,26,' + (0.44 * enter * fade).toFixed(4) + ')');
+        c.fillStyle = rad;
+        c.fillRect(0, 0, W, H);
+      }
+    };
+    fx.raf = requestAnimationFrame(fxTick);
+    return;
   }
-  fx = { ctx, W, H, P, kind, t0: performance.now() };
-  requestAnimationFrame(fxTick);
+
+  fx = { ctx, W, H, P, kind, ox, oy, t0: performance.now(), last: performance.now(), dur, raf: 0 };
+  fx.raf = requestAnimationFrame(fxTick);
 }
+
 function fxTick(now){
   if (!fx) return;
-  const el = now - fx.t0, DUR = 4300;
-  const fade = el > DUR - 900 ? Math.max(0, (DUR - el)/900) : 1;
+  if (document.hidden){
+    fx.last = now;
+    fx.raf = requestAnimationFrame(fxTick);
+    return;
+  }
+  const dt = Math.min(0.05, Math.max(0.001, (now - fx.last) / 1000));
+  fx.last = now;
+  const el = now - fx.t0;
+  const elSec = el / 1000;
+  const fadeOutMs = 1150;
+  const fade = el > fx.dur - fadeOutMs ? Math.max(0, (fx.dur - el) / fadeOutMs) : 1;
   const c = fx.ctx;
   c.clearRect(0, 0, fx.W, fx.H);
-  if (fx.kind === 'fireflies'){ c.fillStyle = 'rgba(22,30,22,'+(0.30*fade)+')'; c.fillRect(0, 0, fx.W, fx.H); }
-  fx.P.forEach(p => { p.update(el); p.draw(c, fade); });
-  if (el < DUR) requestAnimationFrame(fxTick);
-  else { c.clearRect(0, 0, fx.W, fx.H); fx = null; }
+  if (fx.customBg) fx.customBg(c, elSec, fade);
+  const wind = Math.sin(elSec * 0.85) * 26 + Math.sin(elSec * 2.1) * 10 + 14;
+  for (let i = 0; i < fx.P.length; i++){
+    const p = fx.P[i];
+    p.update(dt, wind);
+    p.draw(c, fade);
+  }
+  if (el < fx.dur){
+    fx.raf = requestAnimationFrame(fxTick);
+  } else {
+    c.clearRect(0, 0, fx.W, fx.H);
+    fx = null;
+  }
 }
 </script>
 </body>
