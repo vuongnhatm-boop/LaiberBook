@@ -703,6 +703,10 @@
     <div id="measurer"><div id="measIn"></div></div>
     <div class="toast" id="toast"></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="/firebase-config.js"></script>
 <script>
 /* ============================================================
    GÁC SÁCH NHỎ — Literary showcase & publishing studio
@@ -798,6 +802,7 @@ const PREF_KEY = 'gac_sach_nho_prefs_v1';
 
 const DB = {
   user: null,
+  fbUser: null,
   users: [],
   books: [],
   notes: {},
@@ -809,6 +814,103 @@ const DB = {
   readerPrefs: { v:4, font:12.5, theme:'sun', sound:true }
 };
 const UI = { view:'home', query:'', genre:'Tất cả', author:'Tất cả', sort:'new' };
+
+/* ---------- Firebase Auth (Google) & Firestore Comments ---------- */
+const FB = { app: null, auth: null, db: null, ready: false, unsubNotes: null };
+function fbConfigReady(){
+  const c = window.GSN_FIREBASE_CONFIG;
+  return !!(c && c.apiKey && c.authDomain && c.projectId);
+}
+function initFirebase(){
+  if (!fbConfigReady() || !window.firebase) return false;
+  try{
+    FB.app = firebase.apps && firebase.apps.length ? firebase.app() : firebase.initializeApp(window.GSN_FIREBASE_CONFIG);
+    FB.auth = firebase.auth();
+    FB.db = firebase.firestore();
+    FB.ready = true;
+    FB.auth.onAuthStateChanged(u => {
+      DB.fbUser = u ? {
+        uid: u.uid,
+        name: u.displayName || (u.email ? u.email.split('@')[0] : 'Bạn đọc'),
+        email: u.email || '',
+        photoURL: u.photoURL || ''
+      } : null;
+      if (!$('#readerEl')) render();
+    });
+    return true;
+  }catch(e){
+    console.warn('Firebase init error:', e);
+    return false;
+  }
+}
+async function signInWithGoogle(){
+  if (!FB.ready && !initFirebase()){
+    throw new Error('Chưa cấu hình Firebase. Hãy điền thông tin vào file public/firebase-config.js.');
+  }
+  const provider = new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+  await FB.auth.signInWithPopup(provider);
+}
+async function signOutGoogle(){
+  if (FB.auth) await FB.auth.signOut();
+  DB.fbUser = null;
+}
+function stopNotesListener(){
+  if (typeof FB.unsubNotes === 'function'){
+    try { FB.unsubNotes(); } catch(e){}
+    FB.unsubNotes = null;
+  }
+}
+function subscribeBookNotes(slug){
+  stopNotesListener();
+  if (!FB.ready || !FB.db || !slug) return;
+  try{
+    FB.unsubNotes = FB.db.collection('books').doc(slug).collection('notes')
+      .orderBy('createdAt', 'asc')
+      .limit(100)
+      .onSnapshot(snap => {
+        const list = [];
+        snap.forEach(doc => {
+          const d = doc.data() || {};
+          list.push({
+            id: doc.id,
+            name: String(d.name || 'Bạn đọc'),
+            text: String(d.text || ''),
+            date: String(d.date || ''),
+            uid: String(d.uid || ''),
+            photoURL: String(d.photoURL || '')
+          });
+        });
+        DB.notes[slug] = list;
+        if ($('#readerEl') && R.book && R.book.slug === slug && !R.preview){
+          const lists = $$('#book3d .gb-list');
+          if (lists.length){
+            const html = list.length ? list.map(n =>
+              '<div class="gb-note">'+(n.photoURL?'<img src="'+esc(n.photoURL)+'" alt="" style="width:18px;height:18px;border-radius:50%;vertical-align:middle;margin-right:5px;object-fit:cover">':'')
+              +'<b>'+esc(n.name)+'</b><span>'+esc(n.date)+'</span><p>'+esc(n.text)+'</p></div>'
+            ).join('') : '<div class="gb-note"><p>Chưa có lưu bút nào — bạn sẽ là người đầu tiên viết vào trang này.</p></div>';
+            lists.forEach(el => { el.innerHTML = html; });
+          }
+        }
+        if (UI.view === 'home' && !$('#readerEl')) renderShelf();
+      }, err => { console.warn('Firestore notes listener:', err); });
+  }catch(e){
+    console.warn('Firestore subscribe error:', e);
+  }
+}
+async function addBookNoteFirestore(slug, name, text){
+  const u = DB.fbUser;
+  const noteData = {
+    name: String(name || 'Bạn đọc').slice(0, 60),
+    text: String(text || '').slice(0, 500),
+    date: todayVN(),
+    uid: u ? u.uid : '',
+    photoURL: (u && u.photoURL) ? String(u.photoURL).slice(0, 400) : '',
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+  await FB.db.collection('books').doc(slug).collection('notes').add(noteData);
+}
+initFirebase();
 
 function applyBootstrap(data){
   if (!data || typeof data !== 'object') return;
@@ -957,42 +1059,34 @@ function statusBadge(st){
 }
 
 function render(){
-  const u = me();
-  const navStudio = u ? '' : 'hidden';
-  const navAdmin = isStaff() ? '' : 'hidden';
-  const authArea = u
-    ? '<div class="userchip"><span class="avatar">'+esc(initials(u.name))+'</span>'
-      + '<div class="user-meta" style="line-height:1.2"><div class="user-pen" style="font-weight:700;font-size:13.5px">'+esc(u.pen)+'</div>'
-      + '<div class="user-role" style="font-size:11.5px;color:var(--ink-faint)">'+({admin:'Quản trị viên',editor:'Biên tập viên',author:'Tác giả'})[u.role]+'</div></div>'
-      + '<button class="icon-btn" id="btnLogout" title="Đăng xuất" aria-label="Đăng xuất">'+IC.out+'</button></div>'
-    : '<button class="btn primary" id="btnLogin">Đăng nhập</button>';
+  const gUser = DB.fbUser;
+  const authArea = gUser
+    ? '<div class="userchip">'
+      + (gUser.photoURL ? '<img class="avatar" src="'+esc(gUser.photoURL)+'" alt="" style="object-fit:cover">' : '<span class="avatar">'+esc(initials(gUser.name))+'</span>')
+      + '<div class="user-meta" style="line-height:1.2"><div class="user-pen" style="font-weight:700;font-size:13.5px">'+esc(gUser.name)+'</div>'
+      + '<div class="user-role" style="font-size:11.5px;color:var(--ink-faint)">Bạn đọc · Chỉ xem &amp; tim</div></div>'
+      + '<button class="icon-btn" id="btnLogout" title="Đăng xuất Google" aria-label="Đăng xuất">'+IC.out+'</button></div>'
+    : '<button class="btn primary" id="btnLogin">Đăng nhập Google</button>';
   app.innerHTML =
-    '<header class="topbar'+(u?' logged-in':'')+'"><div class="wrap topbar-in">'
+    '<header class="topbar'+(gUser?' logged-in':'')+'"><div class="wrap topbar-in">'
     + '<a class="brand" href="#" id="brandHome"><span class="brand-mark">'+IC.leaf+'</span><span class="brand-name">Gác Sách <em>Nhỏ</em></span></a>'
     + '<nav class="nav">'
-    +   '<button data-view="home" class="'+(UI.view==='home'?'on':'')+'">Kệ sách</button>'
-    +   '<button data-view="studio" class="'+(UI.view==='studio'?'on':'')+' '+navStudio+'">Góc viết của tôi</button>'
-    +   '<button data-view="admin" class="'+(UI.view==='admin'?'on':'')+' '+navAdmin+'">Ban biên tập</button>'
+    +   '<button data-view="home" class="on">Kệ sách</button>'
     + '</nav>' + authArea
     + '</div></header>'
     + '<main id="viewRoot"></main>'
     + '<footer class="site"><div class="wrap"><span class="hand">Gác Sách Nhỏ — viết bằng nắng mai</span>'
-    + '<p>Không gian văn học học đường: viết, minh họa bìa, xuất bản và chia sẻ những trang viết đầu tay.</p></div></footer>';
+    + '<p>Không gian văn học học đường: mở sách để đọc, thả tim, bình chọn và để lại lưu bút cho tác giả.</p></div></footer>';
 
-  $$('.nav [data-view]').forEach(b => b.addEventListener('click', ()=>{ UI.view = b.dataset.view; render(); window.scrollTo({top:0}); }));
   $('#brandHome').addEventListener('click', e => { e.preventDefault(); UI.view='home'; render(); window.scrollTo({top:0}); });
   const bl = $('#btnLogin'); if (bl) bl.addEventListener('click', openAuthModal);
   const bo = $('#btnLogout'); if (bo) bo.addEventListener('click', async ()=>{
-    try{
-      const data = await api('POST', '/api/auth/logout');
-      applyBootstrap(data);
-    }catch(e){ DB.user = null; DB.session = null; }
-    ED=null; UI.view='home'; render(); toast('Đã đăng xuất. Hẹn gặp lại bạn bên trang sách.');
+    try{ await signOutGoogle(); }catch(e){}
+    UI.view='home'; render(); toast('Đã đăng xuất Google. Hẹn gặp lại bạn bên trang sách.');
   });
 
-  if (UI.view==='home') renderHome();
-  else if (UI.view==='studio') renderStudio();
-  else if (UI.view==='admin') renderAdmin();
+  UI.view = 'home';
+  renderHome();
 }
 
 /* ---------------- HOME ---------------- */
@@ -1009,7 +1103,7 @@ function renderHome(){
     + '<h1>Nơi những trang viết học trò <span class="hl">đón nắng sớm</span> đầu ngày</h1>'
     + '<p class="lede">Gác Sách Nhỏ là tủ sách nhỏ trên gác cao — nơi học sinh viết thơ, truyện ngắn, tản văn và kịch, tự tay chọn bìa, chọn hiệu ứng mở sách, rồi xuất bản cho bạn bè cùng trường đọc và lưu bút.</p>'
     + '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn gold" id="heroBrowse">'+IC.book+' Lên kệ sách</button>'
-    + '<button class="btn" id="heroWrite">'+IC.pen+' Bắt đầu viết</button></div>'
+    + (DB.fbUser ? '' : '<button class="btn" id="heroGoogle">Đăng nhập Google</button>') + '</div>'
     + '<div class="hero-stats">'
     + '<div class="hstat"><b>'+pub.length+'</b><span>TÁC PHẨM ĐÃ XUẤT BẢN</span></div>'
     + '<div class="hstat"><b>'+DB.users.filter(u=>u.role==='author').length+'</b><span>TÁC GIẢ HỌC SINH</span></div>'
@@ -1050,7 +1144,7 @@ function renderHome(){
     + '</div></section>';
 
   $('#heroBrowse').addEventListener('click', ()=> $('#shelf').scrollIntoView({behavior:'smooth'}));
-  $('#heroWrite').addEventListener('click', ()=>{ if(me()){ UI.view='studio'; render(); } else openAuthModal(); });
+  const hg = $('#heroGoogle'); if (hg) hg.addEventListener('click', openAuthModal);
   if (feat){
     $('#featRead').addEventListener('click', ()=> openReader(feat.slug));
     $('#featDetail').addEventListener('click', ()=> openReader(feat.slug, null, 1));
@@ -1258,68 +1352,33 @@ async function toggleVote(slug){
   }
 }
 
-/* ---------------- AUTH ---------------- */
+/* ---------------- AUTH (Google Sign-In via Firebase only) ---------------- */
+const GOOGLE_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.2-1.5 3.6-5.5 3.6-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.9 0 3.2.8 3.9 1.5l2.7-2.6C17 2.8 14.7 1.8 12 1.8 6.5 1.8 2 6.3 2 11.6s4.5 9.8 10 9.8c5.8 0 9.6-4.1 9.6-9.8 0-.7-.1-1.2-.2-1.4H12z"/></svg>';
 function openAuthModal(){
+  const configured = fbConfigReady();
   openModal(
     '<button class="icon-btn x" onclick="closeModal()" aria-label="Đóng">'+IC.x+'</button>'
     + '<h2>Chào mừng lên gác sách</h2>'
-    + '<p class="sub">Đăng nhập để mở <b>Góc viết của tôi</b>: viết, xuất bản, thu hồi tác phẩm của riêng bạn. Đọc sách và viết lưu bút thì không cần tài khoản.</p>'
-    + '<div class="tabs"><button id="tabLogin" class="on">Đăng nhập</button><button id="tabReg">Đăng ký</button></div>'
-    + '<div id="authErr"></div>'
-    + '<form id="authForm">'
-    + '<div class="field" id="fName" style="display:none"><label for="aName">Họ tên / bút danh</label><input class="inp" id="aName" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn An"></div>'
-    + '<div class="field"><label for="aEmail">Email</label><input class="inp" id="aEmail" type="email" autocomplete="email" placeholder="ban@hocsinh.vn" required></div>'
-    + '<div class="field"><label for="aPass">Mật khẩu</label><input class="inp" id="aPass" type="password" autocomplete="current-password" placeholder="Ít nhất 6 ký tự" required></div>'
-    + '<button class="btn primary" style="width:100%;justify-content:center" id="authSubmit">Đăng nhập</button></form>'
-    + '<div class="demo-logins"><div style="font-size:12.5px;font-weight:700;color:var(--ink-faint);letter-spacing:.05em">VÀO NHANH BẰNG TÀI KHOẢN MẪU</div>'
-    + '<button id="demoAuthor" type="button"><span class="avatar">NM</span><span><b>Vương Nhật Minh — Tác giả</b><span>nhatminh@hocsinh.vn · Tác giả của “Tập Thơ Kiếp Người”.</span></span></button>'
-    + '<button id="demoAdmin" type="button"><span class="avatar" style="background:linear-gradient(140deg,#C98F12,#F5B731)">TH</span><span><b>Thu Hằng — Ban biên tập</b><span>bientap@gacsachnho.vn · Duyệt bài, ghim sách tuần, phân quyền.</span></span></button></div>'
-    + '<button id="demoGct" type="button"><span class="avatar" style="background:linear-gradient(140deg,#C2452F,#F06A5B)">CT</span><span><b>Giang Châu Tuyết — Tác giả</b><span>giangchautuyet@hocsinh.vn · Tác giả “Tập Thơ Giang Châu Tuyết”.</span></span></button>'
-    + '<button id="demoAdmin" type="button"><span class="avatar" style="background:linear-gradient(140deg,#C98F12,#F5B731)">TH</span><span><b>Thu Hằng — Ban biên tập</b><span>bientap@gacsachnho.vn · Duyệt bài, ghim sách tuần, phân quyền.</span></span></button>'
-    + '<p class="hint" style="margin:2px 0 0">Các bạn CTV 11A1 có thể đăng nhập bằng email <code>tenkhongdau@11a1.hocsinh.vn</code> (mật khẩu <code>gacsach</code>) hoặc chuyển sang tab <b>Đăng ký</b>.</p></div>'
+    + '<p class="sub">Gác Sách Nhỏ hiện tạm tắt đăng ký/đăng nhập mật khẩu và mở tự do cho mọi người đọc sách, thả tim, bình chọn và viết lưu bút. Bạn có thể đăng nhập bằng <b>Google</b> để hiển thị tên &amp; ảnh đại diện khi bình luận.</p>'
+    + '<div id="authErr">'+(configured ? '' : '<div class="ok-note">Đang chờ cấu hình <code>public/firebase-config.js</code> để bật đăng nhập Google và lưu bút Firestore.</div>')+'</div>'
+    + '<button class="btn" id="btnGoogleSignIn" type="button" style="width:100%;justify-content:center;padding:12px 16px;font-size:15px;border-color:#DADCE0">'
+    + GOOGLE_ICON + ' <span>Tiếp tục với Google</span></button>'
+    + '<p class="hint" style="margin:12px 0 0;text-align:center">Tài khoản đăng nhập hiện chỉ có quyền <b>đọc, thả tim, bình chọn và viết lưu bút</b>.</p>'
   );
-  let mode = 'login';
-  const setMode = m => { mode = m;
-    $('#tabLogin').classList.toggle('on', m==='login'); $('#tabReg').classList.toggle('on', m==='reg');
-    $('#fName').style.display = m==='reg' ? 'block':'none';
-    $('#authSubmit').textContent = m==='reg' ? 'Tạo tài khoản & vào góc viết' : 'Đăng nhập';
-  };
-  $('#tabLogin').addEventListener('click', ()=>setMode('login'));
-  $('#tabReg').addEventListener('click', ()=>setMode('reg'));
-  const err = msg => { $('#authErr').innerHTML = '<div class="err">'+esc(msg)+'</div>'; };
-  async function doLogin(email, password, targetView){
-    const data = await api('POST', '/api/auth/login', { email, password });
-    applyBootstrap(data);
-    ED = null;
-    if (targetView) UI.view = targetView;
-    closeModal(); render();
-    toast('Xin chào '+(me() ? me().pen : 'bạn')+'! Chúc bạn một buổi đọc sách đầy nắng.');
-  }
-  $('#authForm').addEventListener('submit', async e => {
-    e.preventDefault();
-    const email = $('#aEmail').value.trim().toLowerCase(), password = $('#aPass').value;
-    const btn = $('#authSubmit'); btn.disabled = true;
+  $('#btnGoogleSignIn').addEventListener('click', async e => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
     try{
-      if (mode==='login'){
-        await doLogin(email, password);
-      } else {
-        const name = $('#aName').value.trim();
-        if (name.length<2) return err('Hãy nhập họ tên hoặc bút danh (ít nhất 2 ký tự).');
-        if (password.length<6) return err('Mật khẩu cần ít nhất 6 ký tự.');
-        const data = await api('POST', '/api/auth/register', { name, email, password });
-        applyBootstrap(data);
-        ED = null; closeModal(); UI.view='studio'; render();
-        toast('Tài khoản đã sẵn sàng. Góc viết của bạn đang chờ trang đầu tiên!');
-      }
+      await signInWithGoogle();
+      closeModal();
+      render();
+      toast('Xin chào '+(DB.fbUser ? DB.fbUser.name : 'bạn')+'! Chúc bạn một buổi đọc sách vui vẻ.');
     }catch(ex){
-      err(ex.message || 'Không thể đăng nhập.');
+      $('#authErr').innerHTML = '<div class="err">'+esc(ex.message || 'Không đăng nhập được Google.')+'</div>';
     }finally{
-      if ($('#authSubmit')) $('#authSubmit').disabled = false;
+      if (btn) btn.disabled = false;
     }
   });
-  const da = $('#demoAuthor'); if (da) da.addEventListener('click', async ()=>{ try{ await doLogin('nhatminh@hocsinh.vn','gacsach','studio'); }catch(ex){ err(ex.message); } });
-  const dg = $('#demoGct'); if (dg) dg.addEventListener('click', async ()=>{ try{ await doLogin('giangchautuyet@hocsinh.vn','gacsach','studio'); }catch(ex){ err(ex.message); } });
-  const dm = $('#demoAdmin'); if (dm) dm.addEventListener('click', async ()=>{ try{ await doLogin('bientap@gacsachnho.vn','gacsach','admin'); }catch(ex){ err(ex.message); } });
 }
 
 /* ---------------- STUDIO ---------------- */
@@ -2045,13 +2104,16 @@ function endpaperHTML(){
 }
 function guestbookHTML(){
   const notes = R.preview ? [] : (DB.notes[R.book.slug] || []);
+  const gUser = DB.fbUser;
+  const defaultName = gUser ? esc(gUser.name) : '';
   return '<div class="gb-wrap"><h3 class="pg-h" style="text-align:center;margin-bottom:.3em">Lưu Bút Bạn Đọc</h3>'
-    + '<p class="pg-p" style="text-align:center;font-size:.9em;margin-bottom:.4em">Cuốn sách khép lại, nhưng câu chuyện còn tiếp tục trong lòng người đọc. Hãy để lại đôi dòng cho tác giả nhé.</p>'
+    + '<p class="pg-p" style="text-align:center;font-size:.9em;margin-bottom:.4em">Cuốn sách khép lại, nhưng câu chuyện còn tiếp tục trong lòng người đọc. Hãy để lại đôi dòng cho tác giả nhé.'+(FB.ready?'':' <span style="opacity:.65">(Lưu bút Firestore sẽ kích hoạt khi điền firebase-config.js)</span>')+'</p>'
     + '<div class="gb-list">' + (notes.length ? notes.map(n =>
-        '<div class="gb-note"><b>'+esc(n.name)+'</b><span>'+esc(n.date)+'</span><p>'+esc(n.text)+'</p></div>').join('')
+        '<div class="gb-note">'+(n.photoURL?'<img src="'+esc(n.photoURL)+'" alt="" style="width:18px;height:18px;border-radius:50%;vertical-align:middle;margin-right:5px;object-fit:cover">':'')
+        +'<b>'+esc(n.name)+'</b><span>'+esc(n.date)+'</span><p>'+esc(n.text)+'</p></div>').join('')
       : '<div class="gb-note"><p>Chưa có lưu bút nào — bạn sẽ là người đầu tiên viết vào trang này.</p></div>') + '</div>'
     + '<form class="gb-form" id="gbForm">'
-    + '<input name="gbName" maxlength="40" placeholder="Tên của bạn (ví dụ: Mai Anh — 11A2)" required>'
+    + '<input name="gbName" maxlength="60" placeholder="Tên của bạn (ví dụ: Mai Anh — 11A2)" value="'+defaultName+'" required>'
     + '<textarea name="gbText" rows="2" maxlength="500" placeholder="Viết lưu bút…" required></textarea>'
     + '<button class="btn primary sm" type="submit" style="justify-content:center">Gửi lưu bút</button></form></div>';
 }
@@ -2135,10 +2197,24 @@ function bindPageActions(){
     const name = f.gbName.value.trim(), text = f.gbText.value.trim();
     if (!name || !text) return;
     if (!R.preview){
+      const btn = f.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
       try{
+        if (FB.ready && FB.db){
+          await addBookNoteFirestore(R.book.slug, name, text);
+          f.gbText.value = '';
+          toast('Cảm ơn bạn! Lưu bút đã được lưu trên Firebase.');
+          if (btn) btn.disabled = false;
+          return;
+        }
         const res = await api('POST', '/api/books/'+encodeURIComponent(R.book.slug)+'/notes', { name, text });
         (DB.notes[R.book.slug] = DB.notes[R.book.slug] || []).push(res.note);
-      }catch(ex){ toast(ex.message || 'Không gửi được lưu bút.'); return; }
+      }catch(ex){
+        toast(ex.message || 'Không gửi được lưu bút.');
+        if (btn) btn.disabled = false;
+        return;
+      }
+      if (btn) btn.disabled = false;
     }
     toast('Cảm ơn bạn! Lưu bút đã được viết vào trang cuối.');
     buildBook();
@@ -2325,6 +2401,7 @@ function openReader(slug, tempBook, startPage){
   const saved = typeof startPage === 'number' ? startPage : (R.preview ? 0 : (DB.progress[book.slug] || 0));
   if (R.single) R.idx = Math.min(saved, R.pages.length-1); else R.leaf = Math.ceil(Math.min(saved, R.pages.length-1)/2);
   buildBook();
+  if (!R.preview && FB.ready) subscribeBookNotes(book.slug);
 
   $('#rClose').addEventListener('click', closeReader);
   $('#navPrev').addEventListener('click', ()=>flip(-1));
@@ -2488,6 +2565,7 @@ function changeFont(d){
 function closeReader(){
   if (flipFinalize){ flipFinalize(true); flipFinalize = null; }
   stopFX();
+  stopNotesListener();
   document.removeEventListener('keydown', readerKeys);
   window.removeEventListener('resize', readerResize);
   document.body.style.overflow = '';

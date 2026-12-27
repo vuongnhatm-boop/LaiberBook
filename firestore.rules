@@ -1,0 +1,123 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Application: Gác Sách Nhỏ (https://laiberbook.vercel.app)
+//
+// Collection: /books/{slug}/notes/{noteId}
+// Document ID: Auto-generated noteId (under book slug)
+// Purpose: Reader guestbook comments per book (publicly readable).
+//          Contains no private PII (no email, phone, or address).
+// Fields:
+//   - name: string (required, 1..60 chars, immutable) - reader display name
+//   - text: string (required, 1..500 chars, immutable) - guestbook message
+//   - date: string (required, 1..30 chars, immutable) - formatted display date
+//   - uid: string | null (required, immutable) - Firebase Auth UID for signed-in users,
+//          or '' / null for guest commenters
+//   - photoURL: string (required, 0..400 chars, '' or http(s) URL, immutable) - avatar URL
+//   - createdAt: timestamp (required, must equal request.time, immutable) - server timestamp
+//
+// Notes:
+//   - Parent /books/{slug} documents are not required to exist in Firestore
+//     (catalog data lives outside Firestore).
+//   - Notes are immutable after creation (update denied).
+//   - Only the signed-in author whose uid matches resource.data.uid may delete their note.
+//   - All other paths are denied by default.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request is from an authenticated Firebase Auth user
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user owns the document via its uid field
+    function isDocOwner() {
+      return isAuthenticated() &&
+        resource.data.uid is string &&
+        resource.data.uid.size() > 0 &&
+        resource.data.uid == request.auth.uid;
+    }
+
+    // Check if all required fields exist on the incoming document
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Check that the incoming document contains only allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate string type and inclusive length bounds
+    function validStringLength(field, minLen, maxLen) {
+      return request.resource.data[field] is string &&
+        request.resource.data[field].size() >= minLen &&
+        request.resource.data[field].size() <= maxLen;
+    }
+
+    // Validate HTTP/HTTPS URL format
+    function isValidUrl(url) {
+      return url is string &&
+        (url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
+    // Ensure uid matches authenticated user, or is empty/null for guests
+    function isValidNoteUid(data) {
+      return (isAuthenticated() && data.uid is string && data.uid == request.auth.uid) ||
+        (!isAuthenticated() && (data.uid == '' || data.uid == null));
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidNote(data) {
+      let allowedFields = ['name', 'text', 'date', 'uid', 'photoURL', 'createdAt'];
+      return hasRequiredFields(allowedFields) &&
+        hasOnlyAllowedFields(allowedFields) &&
+        validStringLength('name', 1, 60) &&
+        validStringLength('text', 1, 500) &&
+        validStringLength('date', 1, 30) &&
+        isValidNoteUid(data) &&
+        data.photoURL is string &&
+        data.photoURL.size() <= 400 &&
+        (data.photoURL == '' || isValidUrl(data.photoURL)) &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Public reader guestbook notes per book
+    match /books/{slug}/notes/{noteId} {
+      // Explicitly requested: anyone visiting the library can read book comments
+      allow read: if true;
+
+      // Guests and signed-in users may create strictly validated notes
+      allow create: if isValidNote(request.resource.data);
+
+      // Guestbook notes are immutable; updates are denied
+      allow update: if false;
+
+      // Only the signed-in owner may delete their own note
+      allow delete: if isDocOwner();
+    }
+
+    // Default deny all other collections and documents
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

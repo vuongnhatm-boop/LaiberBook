@@ -345,6 +345,11 @@ function createRequestHandler({ db, config }) {
         return;
       }
 
+      if (method === 'GET' && pathname === '/firebase-config.js') {
+        await serveStatic(res, path.join(config.PUBLIC_DIR, 'firebase-config.js'), 'application/javascript; charset=utf-8', 'no-cache');
+        return;
+      }
+
       if (method === 'GET' && pathname.startsWith('/covers/')) {
         const publicCoversDir = path.join(config.PUBLIC_DIR, 'covers');
         const name = path.basename(pathname);
