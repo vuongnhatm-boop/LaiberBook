@@ -350,6 +350,11 @@ function createRequestHandler({ db, config }) {
         return;
       }
 
+      if (method === 'GET' && pathname === '/logo-l.svg') {
+        await serveStatic(res, path.join(config.PUBLIC_DIR, 'logo-l.svg'), 'image/svg+xml; charset=utf-8', 'public, max-age=86400');
+        return;
+      }
+
       if (method === 'GET' && pathname.startsWith('/covers/')) {
         const publicCoversDir = path.join(config.PUBLIC_DIR, 'covers');
         const name = path.basename(pathname);

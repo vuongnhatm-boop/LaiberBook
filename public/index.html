@@ -4,7 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/svg+xml" href="/logo-l.svg" />
+    <link rel="apple-touch-icon" href="/logo-l.svg" />
     <title>Gác Sách Nhỏ — Không gian văn học học đường</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -67,8 +68,9 @@
       }
       .topbar-in{display:flex; align-items:center; gap:14px; height:62px}
       .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); margin-right:6px}
-      .brand-mark{width:34px; height:34px; border-radius:10px; display:grid; place-items:center;
-        background:linear-gradient(140deg,#FFF3C4,#FDE9B8); border:1px solid #F1DFA6; color:var(--emerald-deep); box-shadow:var(--shadow-sm)}
+      .brand-mark{width:38px; height:38px; border-radius:10px; display:grid; place-items:center; overflow:hidden;
+        background:transparent; border:0; box-shadow:var(--shadow-sm); flex:none}
+      .brand-mark img{width:100%; height:100%; display:block}
       .brand-name{font-family:var(--serif); font-weight:700; font-size:20px; letter-spacing:.2px; white-space:nowrap}
       .brand-name em{font-style:normal; color:var(--emerald)}
       .nav{display:flex; gap:2px; margin-left:auto}
@@ -1069,7 +1071,7 @@ function render(){
     : '<button class="btn primary" id="btnLogin">Đăng nhập Google</button>';
   app.innerHTML =
     '<header class="topbar'+(gUser?' logged-in':'')+'"><div class="wrap topbar-in">'
-    + '<a class="brand" href="#" id="brandHome"><span class="brand-mark">'+IC.leaf+'</span><span class="brand-name">Gác Sách <em>Nhỏ</em></span></a>'
+    + '<a class="brand" href="#" id="brandHome"><span class="brand-mark"><img src="/logo-l.svg" alt="Gác Sách Nhỏ" /></span><span class="brand-name">Gác Sách <em>Nhỏ</em></span></a>'
     + '<nav class="nav">'
     +   '<button data-view="home" class="on">Kệ sách</button>'
     + '</nav>' + authArea

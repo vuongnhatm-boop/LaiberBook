@@ -3,6 +3,6 @@
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index.js" },
     { "source": "/uploads/(.*)", "destination": "/api/index.js" },
-    { "source": "/((?!covers/|firebase-config\\.js$).*)", "destination": "/index.html" }
+    { "source": "/((?!covers/|firebase-config\\.js$|logo-l\\.svg$).*)", "destination": "/index.html" }
   ]
 }
