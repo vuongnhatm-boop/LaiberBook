@@ -1186,7 +1186,7 @@ const SEED_BOOKS = [
     "synopsis": "“Nếu câu nói ‘anh yêu em’ biến mất khỏi thế giới này, anh sẽ bày tỏ tình yêu như thế nào?” “Anh sẽ gọi tên em.”",
     "blocks": [
       {
-        "type": "dropcap",
+        "type": "para",
         "text": "“Nếu câu nói ‘anh yêu em’ biến mất khỏi thế giới này, anh sẽ bày tỏ tình yêu như thế nào?”"
       },
       {
@@ -1984,7 +1984,7 @@ const SEED_BOOKS = [
         "text": "Mùa xuân mẹ chờ"
       },
       {
-        "type": "dropcap",
+        "type": "para",
         "text": "\"Đẹp quá à! Trông cứ như mây dưới đất ý\". Bé Ly nói với mẹ mình trong khi mắt vẫn còn dán chặt vào cánh rừng phía trước. Cánh rừng với những chùm hoa lê nở bung trắng xóa cả một vùng trời, những bông hoa mỏng manh lay trong gió xuân, mang trong mình một mùi hương dìu dịu"
       },
       {
@@ -2041,7 +2041,7 @@ const SEED_BOOKS = [
       },
       {
         "type": "para",
-        "text": "Và rồi, không lâu sau đó tiếng thở đều đặn vang lên, con bé đã chìm vào giấc ngủ.   Giữa màn đêm tĩnh mịch điểm vài tiếng tí tách của nước đọng trên mái hiên rơi xuống chum hứng, người phụ nữ với dáng người mảnh khảnh lọ mọ xuống bếp chuẩn bị thêm đồ đúc đi cho con, khói hương từ trên bàn thờ toả khắp căn nhà cũ kĩ."
+        "text": "Và rồi, không lâu sau đó tiếng thở đều đặn vang lên, con bé đã chìm vào giấc ngủ. Giữa màn đêm tĩnh mịch điểm vài tiếng tí tách của nước đọng trên mái hiên rơi xuống chum hứng, người phụ nữ với dáng người mảnh khảnh lọ mọ xuống bếp chuẩn bị thêm đồ đúc đi cho con, khói hương từ trên bàn thờ toả khắp căn nhà cũ kĩ."
       },
       {
         "type": "para",
@@ -2073,11 +2073,11 @@ const SEED_BOOKS = [
       },
       {
         "type": "para",
-        "text": "- Ừm – Nó đáp khẽ  rồi chuẩn bị sách vở cho tiết tự học buổi tối."
+        "text": "- Ừm – Nó đáp khẽ rồi chuẩn bị sách vở cho tiết tự học buổi tối."
       },
       {
         "type": "para",
-        "text": "Hôm sau, tại làng nhỏ khi mưa vừa tạnh được,một buổi sáng, trời lại tối sầm, mây đen phủ kín cả một vùng trời. Từng giọt mưa lách tách rơi xuống nền đất ẩm rồi dần dần mưa to hơn và mưa như trút nước. Những cơn gió  rít như gào thét muốn cuốn đi mái nhà ọp ẹp, cuốn đi cả tán cây ngọn cỏ đang vươn mình đầy sức sống. Sấm chớp liên hồi vang vọng khắp nói rừng. Nhìn vô căn nhà gỗ, người phụ nữ gầy gò vẫn đang vội vã hứng từng chúm nước nơi mái nhà bị dột. Ánh đèn le lói chiếu lên bóng lưng bà làm nổi bật nỗi khắc khoải của người mẹ đã ốm yếu vì bệnh tật. Mưa ngày một lớn tạo nên một màn mưa dày đặc, ngôi nhà chưa kịp gia cố đã bị tốc mái, nước mưa dội vàp nhà, dội vào bà và dội vào mèo Mun. Với mái tóc ướt đãm, quần áo bị gió thổi tung, người phụ nữ vội vàng chạy qua nhà bác Tư. Nhưng chưa đi được vài bước, đôi chân bà chững lại, bà nhìn thấy chồng mình, ông đang cười và vươn tay về phía bà. Nước mắt dâng trào, bà hồi tưởng về quá khứ, lần cuối cùng bà nghĩ đến Dương Ly."
+        "text": "Hôm sau, tại làng nhỏ khi mưa vừa tạnh được,một buổi sáng, trời lại tối sầm, mây đen phủ kín cả một vùng trời. Từng giọt mưa lách tách rơi xuống nền đất ẩm rồi dần dần mưa to hơn và mưa như trút nước. Những cơn gió rít như gào thét muốn cuốn đi mái nhà ọp ẹp, cuốn đi cả tán cây ngọn cỏ đang vươn mình đầy sức sống. Sấm chớp liên hồi vang vọng khắp nói rừng. Nhìn vô căn nhà gỗ, người phụ nữ gầy gò vẫn đang vội vã hứng từng chúm nước nơi mái nhà bị dột. Ánh đèn le lói chiếu lên bóng lưng bà làm nổi bật nỗi khắc khoải của người mẹ đã ốm yếu vì bệnh tật. Mưa ngày một lớn tạo nên một màn mưa dày đặc, ngôi nhà chưa kịp gia cố đã bị tốc mái, nước mưa dội vàp nhà, dội vào bà và dội vào mèo Mun. Với mái tóc ướt đãm, quần áo bị gió thổi tung, người phụ nữ vội vàng chạy qua nhà bác Tư. Nhưng chưa đi được vài bước, đôi chân bà chững lại, bà nhìn thấy chồng mình, ông đang cười và vươn tay về phía bà. Nước mắt dâng trào, bà hồi tưởng về quá khứ, lần cuối cùng bà nghĩ đến Dương Ly."
       },
       {
         "type": "para",
@@ -2101,7 +2101,11 @@ const SEED_BOOKS = [
       },
       {
         "type": "para",
-        "text": "Ly giật mình dần thoát ra khỏi vùng ký ức, cô ngước nhìn người bên cạnh, và đứng chết lặng. Dưới gốc cây lê, nắng sớm mai tràn lên mái tóc, cánh hoa theo gió khẽ chạm lên vai cô và hai con người chưa từng gặp mặt, cô cất tiếng gọi:\n    - Mẹ!"
+        "text": "Ly giật mình dần thoát ra khỏi vùng ký ức, cô ngước nhìn người bên cạnh, và đứng chết lặng. Dưới gốc cây lê, nắng sớm mai tràn lên mái tóc, cánh hoa theo gió khẽ chạm lên vai cô và hai con người chưa từng gặp mặt, cô cất tiếng gọi:"
+      },
+      {
+        "type": "para",
+        "text": "- Mẹ!"
       }
     ]
   },
@@ -2533,7 +2537,7 @@ const SEED_BOOKS = [
       },
       {
         "type": "para",
-        "text": "Mỗi lần nghỉ hè, Sấy lại trở về bản. Dọc con đường đất cũ, em thấy Dền Thàng đã khác: có lớp học mới, có điện sáng đến từng nhà, có những đứa trẻ tung tăng hát giữa sân trường. Sấy ghé thăm trường cũ, tặng mấy em khóa dưới vài cuốn sách Sinh học cũ.  “Cố gắng nhé, đừng để giấc mơ chỉ nằm trên giấy,” em nói, nụ cười hiền như nắng. Buổi chiều, đứng trên đỉnh đồi nhìn xuống thung lũng, em khẽ nhắm mắt. Trong gió thoảng, tiếng khèn Mông vang lên dìu dặt. Ánh mặt trời nhuộm vàng những nếp nhà, như tô thêm sắc ấm cho quê hương. Tia nắng ấy - cũng như em - lớn lên từ sương gió, nhưng mang trong mình sức sống bền bỉ của núi rừng."
+        "text": "Mỗi lần nghỉ hè, Sấy lại trở về bản. Dọc con đường đất cũ, em thấy Dền Thàng đã khác: có lớp học mới, có điện sáng đến từng nhà, có những đứa trẻ tung tăng hát giữa sân trường. Sấy ghé thăm trường cũ, tặng mấy em khóa dưới vài cuốn sách Sinh học cũ. “Cố gắng nhé, đừng để giấc mơ chỉ nằm trên giấy,” em nói, nụ cười hiền như nắng. Buổi chiều, đứng trên đỉnh đồi nhìn xuống thung lũng, em khẽ nhắm mắt. Trong gió thoảng, tiếng khèn Mông vang lên dìu dặt. Ánh mặt trời nhuộm vàng những nếp nhà, như tô thêm sắc ấm cho quê hương. Tia nắng ấy - cũng như em - lớn lên từ sương gió, nhưng mang trong mình sức sống bền bỉ của núi rừng."
       },
       {
         "type": "para",
@@ -3764,7 +3768,7 @@ const SEED_BOOKS = [
         "text": "* * *"
       },
       {
-        "type": "dropcap",
+        "type": "para",
         "text": "\"Tôi từng nghĩ, cuộc đời này ai rồi cũng phải tự mình đi qua những cơn mưa. Cho đến ngày ấy... khi một chiếc ô màu vàng rực rỡ nghiêng trọn về phía tôi, xua tan đi sự lạnh lẽo trong lòng.\""
       },
       {
@@ -4095,7 +4099,7 @@ const SEED_BOOKS = [
     "synopsis": "“Nếu ngày ấy mình dũng cảm hơn một chút, liệu giờ chúng ta đã là của nhau..?” _______________________________________________________________________",
     "blocks": [
       {
-        "type": "dropcap",
+        "type": "para",
         "text": "“Nếu ngày ấy mình dũng cảm hơn một chút, liệu giờ chúng ta đã là của nhau..?”"
       },
       {
@@ -4468,8 +4472,8 @@ const SEED_BOOKS = [
         "text": "Không ngoảnh lại."
       },
       {
-        "type": "para",
-        "text": "NGOẠI TRUYỆN:"
+        "type": "heading",
+        "text": "Ngoại truyện"
       },
       {
         "type": "para",
@@ -4629,11 +4633,15 @@ const SEED_BOOKS = [
       },
       {
         "type": "para",
-        "text": "Mặt trời đã lên cao qua những ngọn núi, một ngày mới bắt đầu rồi. Hôm nay Mải không phải đi học, nhưng ở vùng núi này, những ngày nghỉ học lại là những ngày công việc trên nương đang chờ đợi. Trên này, mọi người làm việc quanh năm suốt tháng, có ngày nghỉ nhưng ít lắm. “Ông với cô chú ơi, ăn sáng thôi ạ!”. Tiếng Mải gọi vang lên bên bếp lửa hồng. Mọi người quây quần bên nhau, cùng ăn bữa sáng ấm áp. Ăn xong, ai nấy lại chuẩn bị đồ đạc để lên nương, bắt đầu một ngày làm việc mới. Con đường lên nương rậm rạp cỏ cây. Mỗi bước chân như dẫm lên hương rừng ẩm ướt, nghe đâu đây tiếng chim hót trong vắt giữa không gian xanh biếc. Gió từ đỉnh núi thổi xuống, mang theo mùi ngai ngái của lá, mùi đất mới sau cơn mưa đêm qua. Từ trên cao nhìn xuống, ngôi làng nhỏ nằm nép mình bên sườn núi Mải dừng chân, đôi mắt cô sáng lên vừa thân quen, vừa tự hào. “Ông ơi, Mải khẽ nói, giọng chan chứa -làng mình đẹp quá phải không? Cả bản sắc văn hoá cũng đẹp tuyệt vời... Cháu ước gì một ngày có thể đi qua ngọn núi này, đem văn hoá dân tộc mình đi muôn nơi.” Ông chỉ mỉm cười, ánh nhìn hiền từ lấp lánh:\n“Người trẻ ai cũng nghĩ được như cháu thì tốt biết bao.”"
+        "text": "Mặt trời đã lên cao qua những ngọn núi, một ngày mới bắt đầu rồi. Hôm nay Mải không phải đi học, nhưng ở vùng núi này, những ngày nghỉ học lại là những ngày công việc trên nương đang chờ đợi. Trên này, mọi người làm việc quanh năm suốt tháng, có ngày nghỉ nhưng ít lắm. “Ông với cô chú ơi, ăn sáng thôi ạ!”. Tiếng Mải gọi vang lên bên bếp lửa hồng. Mọi người quây quần bên nhau, cùng ăn bữa sáng ấm áp. Ăn xong, ai nấy lại chuẩn bị đồ đạc để lên nương, bắt đầu một ngày làm việc mới. Con đường lên nương rậm rạp cỏ cây. Mỗi bước chân như dẫm lên hương rừng ẩm ướt, nghe đâu đây tiếng chim hót trong vắt giữa không gian xanh biếc. Gió từ đỉnh núi thổi xuống, mang theo mùi ngai ngái của lá, mùi đất mới sau cơn mưa đêm qua. Từ trên cao nhìn xuống, ngôi làng nhỏ nằm nép mình bên sườn núi Mải dừng chân, đôi mắt cô sáng lên vừa thân quen, vừa tự hào. “Ông ơi, Mải khẽ nói, giọng chan chứa -làng mình đẹp quá phải không? Cả bản sắc văn hoá cũng đẹp tuyệt vời... Cháu ước gì một ngày có thể đi qua ngọn núi này, đem văn hoá dân tộc mình đi muôn nơi.” Ông chỉ mỉm cười, ánh nhìn hiền từ lấp lánh:"
       },
       {
         "type": "para",
-        "text": "Chiều ấy, gió nhẹ lùa qua hiên nhà. Mải ngồi bên khung thêu, đôi tay khéo léo luồn từng sợi chỉ qua tấm vải. Ánh mắt Mải lấp lánh soi chiếu từng sợi chỉ xanh, đỏ, vàng,…  đôi bàn tay Mải thanh thoát nhẹ nhàng và đầy vẻ dịu dàng. Từ xa, tiếng cười nói rộn ràng vang lên. Một nhóm bạn cùng thôn chạy lại, khuôn mặt ai nấy đều rạng rỡ. “Mải ơi! Đi chơi không? Hiếm lắm mới có ngày nghỉ đấy, hôm nay bọn này không phải đi chăn trâu nữa đâu!” - Một bạn gọi lớn. Mải ngẩng đầu lên, mỉm cười hiền. Cô nhìn nhóm bạn, lòng chợt thấy ấm áp. Nhưng rồi, sau thoáng lưỡng lự, cô lắc đầu: “Các bạn đi đi, mình còn phải thêu cho xong tấm này.” Tết sắp đến rồi, cô muốn có một bộ trang phục thật đẹp, thật rực rỡ một bộ váy mang trọn nét đẹp của dân tộc mình, được dệt nên bằng chính đôi tay và tình yêu của cô với quê hương. Nhóm bạn nhìn nhau, có người khẽ thở dài: “Lúc nào Mải cũng chỉ biết thêu thùa. Toàn mấy thứ cũ kỹ thôi, có ai còn mặc nữa đâu…”. Họ nói xong rồi bước đi giữa tiếng gió và tiếng lá khô xào xạc. Tiếng cười nói tan dần nơi cuối con đường. Mải vẫn ngồi đó, cúi xuống tấm vải. Cô nghe rõ từng lời bạn nói, nhưng chỉ khẽ mỉm cười. Với Mải, những đường chỉ kia không chỉ là màu sắc đó là ký ức, là hơi thở của dân tộc, là điều khiến cô thấy mình thuộc về nơi này. Tấm thổ cẩm trên tay cô dần hoàn thiện, rực rỡ trong ánh chiều muộn. Và giữa những đổi thay của bản làng, Mải vẫn ngồi đó lặng lẽ, bền bỉ, giữ lấy những điều tưởng chừng đã cũ mà với cô, lại quý giá hơn tất cả, là điều khiến cô cảm thấy vui vẻ, hạnh phúc những giá trị của quê hương dân tộc đã thấm nhuần vào trong cô trở thành một phần trái tim linh hồn không thể đánh mất trong cô."
+        "text": "“Người trẻ ai cũng nghĩ được như cháu thì tốt biết bao.”"
+      },
+      {
+        "type": "para",
+        "text": "Chiều ấy, gió nhẹ lùa qua hiên nhà. Mải ngồi bên khung thêu, đôi tay khéo léo luồn từng sợi chỉ qua tấm vải. Ánh mắt Mải lấp lánh soi chiếu từng sợi chỉ xanh, đỏ, vàng,… đôi bàn tay Mải thanh thoát nhẹ nhàng và đầy vẻ dịu dàng. Từ xa, tiếng cười nói rộn ràng vang lên. Một nhóm bạn cùng thôn chạy lại, khuôn mặt ai nấy đều rạng rỡ. “Mải ơi! Đi chơi không? Hiếm lắm mới có ngày nghỉ đấy, hôm nay bọn này không phải đi chăn trâu nữa đâu!” - Một bạn gọi lớn. Mải ngẩng đầu lên, mỉm cười hiền. Cô nhìn nhóm bạn, lòng chợt thấy ấm áp. Nhưng rồi, sau thoáng lưỡng lự, cô lắc đầu: “Các bạn đi đi, mình còn phải thêu cho xong tấm này.” Tết sắp đến rồi, cô muốn có một bộ trang phục thật đẹp, thật rực rỡ một bộ váy mang trọn nét đẹp của dân tộc mình, được dệt nên bằng chính đôi tay và tình yêu của cô với quê hương. Nhóm bạn nhìn nhau, có người khẽ thở dài: “Lúc nào Mải cũng chỉ biết thêu thùa. Toàn mấy thứ cũ kỹ thôi, có ai còn mặc nữa đâu…”. Họ nói xong rồi bước đi giữa tiếng gió và tiếng lá khô xào xạc. Tiếng cười nói tan dần nơi cuối con đường. Mải vẫn ngồi đó, cúi xuống tấm vải. Cô nghe rõ từng lời bạn nói, nhưng chỉ khẽ mỉm cười. Với Mải, những đường chỉ kia không chỉ là màu sắc đó là ký ức, là hơi thở của dân tộc, là điều khiến cô thấy mình thuộc về nơi này. Tấm thổ cẩm trên tay cô dần hoàn thiện, rực rỡ trong ánh chiều muộn. Và giữa những đổi thay của bản làng, Mải vẫn ngồi đó lặng lẽ, bền bỉ, giữ lấy những điều tưởng chừng đã cũ mà với cô, lại quý giá hơn tất cả, là điều khiến cô cảm thấy vui vẻ, hạnh phúc những giá trị của quê hương dân tộc đã thấm nhuần vào trong cô trở thành một phần trái tim linh hồn không thể đánh mất trong cô."
       },
       {
         "type": "para",
@@ -4711,11 +4719,11 @@ const SEED_BOOKS = [
       },
       {
         "type": "dropcap",
-        "text": "Gió lành lạnh thổi những chiếc lá cuối cùng của mùa thu bay mất. Ánh nắng nhẹ nhàng chiếu sáng bản làng sau thung lũng hoa Bắc Hà, Thải Giàng Phố. Những hạt nắng len  lỏi  theo khe cửa hắt vào ngôi nhà đơn sơ của Hà Thy – một cô bé mồ côi. Trận lũ quét năm ấy đặc biệt mạnh, gần như nhấn chìm cả bản làng thung lũng ấy. Lũ đã cướp đi toàn bộ tài sản của người dân cũng như gia đình của Thy. Ngay sáng hôm sau, Hà Thy điên cuồng lục lại trong đống đổ nát ấy,cô khóc cạn nước mắt sau khi thấy các chú cán bộ tìm kiếm gia đình cô lên nhưng không còn ai sống sót."
+        "text": "Gió lành lạnh thổi những chiếc lá cuối cùng của mùa thu bay mất. Ánh nắng nhẹ nhàng chiếu sáng bản làng sau thung lũng hoa Bắc Hà, Thải Giàng Phố. Những hạt nắng len lỏi theo khe cửa hắt vào ngôi nhà đơn sơ của Hà Thy – một cô bé mồ côi. Trận lũ quét năm ấy đặc biệt mạnh, gần như nhấn chìm cả bản làng thung lũng ấy. Lũ đã cướp đi toàn bộ tài sản của người dân cũng như gia đình của Thy. Ngay sáng hôm sau, Hà Thy điên cuồng lục lại trong đống đổ nát ấy,cô khóc cạn nước mắt sau khi thấy các chú cán bộ tìm kiếm gia đình cô lên nhưng không còn ai sống sót."
       },
       {
         "type": "para",
-        "text": "Cô bé Hà Thy năm ấy chỉ mới 11 tuổi khóc đến sưng cả mắt. Căn nhà luôn tràn ngập hơi ấm giờ chỉ còn mình cô bơ vơ không biết về đâu. Nhưng xung quanh cô vẫn còn có dân bản, những con người dù không cùng chung huyết thống máu thịt mà  thương yêu cô như con cháu trong nhà. Nhà có gì cũng sẽ chia sẻ với cô, Hà Thy lớn lên trong tình yêu thương, đùm bọc giản dị nhưng đầy tình cảm của bản làng ."
+        "text": "Cô bé Hà Thy năm ấy chỉ mới 11 tuổi khóc đến sưng cả mắt. Căn nhà luôn tràn ngập hơi ấm giờ chỉ còn mình cô bơ vơ không biết về đâu. Nhưng xung quanh cô vẫn còn có dân bản, những con người dù không cùng chung huyết thống máu thịt mà thương yêu cô như con cháu trong nhà. Nhà có gì cũng sẽ chia sẻ với cô, Hà Thy lớn lên trong tình yêu thương, đùm bọc giản dị nhưng đầy tình cảm của bản làng ."
       },
       {
         "type": "para",
@@ -4735,7 +4743,7 @@ const SEED_BOOKS = [
       },
       {
         "type": "para",
-        "text": "Cô đầu tư cho dân làng trồng rau cải, cô mua giống cùng người dân chăm sóc rau. Cô vận động mọi người lao động trồng rau nuôi cá. Cô mua một mảnh đất rồi trồng cây mận. Ngày  nào cô cũng cùng dân làng chăm sóc. Sau hai tháng, cây rau cải đến lúc thu hoạch. Nhìn những rổ rau to đầy ắp cùng nụ cười trên môi những người dân, cô biết mình đã hoàn thành ước mơ của mình. Từng xe rau chạy ra ngoài, dù mệt nhưng với công sức mình bỏ ra mọi người đều cảm thấy rất vui. Nhận được thành quả đầu tiên, dân làng cùng nhau canh tác trồng đậu hà lan. Với mỗi loại khí hậu dân làng đều trồng rau phù hợp với đất và chăm sóc đúng cách. Chẳng mấy chốc dân làng có của ăn của để. Lúc đấy cô đã hoàn thành được ước mơ dang dở của mình. Làng nghèo nhưng sau mấy năm đã thoát nghèo nhờ sự chăm chỉ, cố gắng của người dân và sự hỗ trợ của Thy. Cuối cùng sau bao năm cô cố gắng cô đã vực dậy sau cơm mưa năm ấy, tìm lại được ánh sáng mà bản thân đã đánh mất."
+        "text": "Cô đầu tư cho dân làng trồng rau cải, cô mua giống cùng người dân chăm sóc rau. Cô vận động mọi người lao động trồng rau nuôi cá. Cô mua một mảnh đất rồi trồng cây mận. Ngày nào cô cũng cùng dân làng chăm sóc. Sau hai tháng, cây rau cải đến lúc thu hoạch. Nhìn những rổ rau to đầy ắp cùng nụ cười trên môi những người dân, cô biết mình đã hoàn thành ước mơ của mình. Từng xe rau chạy ra ngoài, dù mệt nhưng với công sức mình bỏ ra mọi người đều cảm thấy rất vui. Nhận được thành quả đầu tiên, dân làng cùng nhau canh tác trồng đậu hà lan. Với mỗi loại khí hậu dân làng đều trồng rau phù hợp với đất và chăm sóc đúng cách. Chẳng mấy chốc dân làng có của ăn của để. Lúc đấy cô đã hoàn thành được ước mơ dang dở của mình. Làng nghèo nhưng sau mấy năm đã thoát nghèo nhờ sự chăm chỉ, cố gắng của người dân và sự hỗ trợ của Thy. Cuối cùng sau bao năm cô cố gắng cô đã vực dậy sau cơm mưa năm ấy, tìm lại được ánh sáng mà bản thân đã đánh mất."
       }
     ]
   },
@@ -5544,11 +5552,19 @@ const SEED_BOOKS = [
       },
       {
         "type": "para",
-        "text": "Mẹ nhìn cô, nhẹ nhàng xoa đầu:\n- Không sao đâu con, ở đây có bố mẹ. Con đừng sợ."
+        "text": "Mẹ nhìn cô, nhẹ nhàng xoa đầu:"
       },
       {
         "type": "para",
-        "text": "Bố cũng thêm vào, giọng trấn an:\n- Thiên tai thì ghê thật, nhưng mình cẩn thận là được. Con yên tâm nhé."
+        "text": "- Không sao đâu con, ở đây có bố mẹ. Con đừng sợ."
+      },
+      {
+        "type": "para",
+        "text": "Bố cũng thêm vào, giọng trấn an:"
+      },
+      {
+        "type": "para",
+        "text": "- Thiên tai thì ghê thật, nhưng mình cẩn thận là được. Con yên tâm nhé."
       },
       {
         "type": "para",
@@ -5560,11 +5576,19 @@ const SEED_BOOKS = [
       },
       {
         "type": "para",
-        "text": "Một buổi chiều, khi ánh nắng yếu ớt len qua khung cửa sổ bệnh viện, cô y tá trẻ tên Diệp ngồi cạnh giường, giọng dịu dàng:\n- An Nhiên, con có muốn kể với cô về bố mẹ không? Cô biết con đang rất buồn, nhưng nếu giấu đi, nỗi đau sẽ càng nặng nề hơn."
+        "text": "Một buổi chiều, khi ánh nắng yếu ớt len qua khung cửa sổ bệnh viện, cô y tá trẻ tên Diệp ngồi cạnh giường, giọng dịu dàng:"
       },
       {
         "type": "para",
-        "text": "An Nhiên chỉ lặng im, đôi mắt vẫn nhìn ra cửa sổ, cố che đi dòng lệ. Cô Diệp không ép, chỉ nhẹ nhàng đặt tay lên tay em:\n- Con biết bố mẹ yêu con lắm, và con cũng mạnh mẽ hơn con nghĩ. Hãy tin cô, nếu con muốn, chúng ta có thể cùng nhau nhớ về bố mẹ, không phải để buồn nữa mà để họ vẫn sống trong con."
+        "text": "- An Nhiên, con có muốn kể với cô về bố mẹ không? Cô biết con đang rất buồn, nhưng nếu giấu đi, nỗi đau sẽ càng nặng nề hơn."
+      },
+      {
+        "type": "para",
+        "text": "An Nhiên chỉ lặng im, đôi mắt vẫn nhìn ra cửa sổ, cố che đi dòng lệ. Cô Diệp không ép, chỉ nhẹ nhàng đặt tay lên tay em:"
+      },
+      {
+        "type": "para",
+        "text": "- Con biết bố mẹ yêu con lắm, và con cũng mạnh mẽ hơn con nghĩ. Hãy tin cô, nếu con muốn, chúng ta có thể cùng nhau nhớ về bố mẹ, không phải để buồn nữa mà để họ vẫn sống trong con."
       },
       {
         "type": "para",
@@ -5572,7 +5596,11 @@ const SEED_BOOKS = [
       },
       {
         "type": "para",
-        "text": "Hai hôm sau, đội cứu hộ báo tin đã tìm thấy bố mẹ cô rồi tổ chức tang lễ cho bố mẹ cô bé thật đơn sơ. An Nhiên nghĩ thầm trong đầu “Đến cuối cùng… bố mẹ cũng không thể có cho mình một nơi yên nghỉ trọn vẹn”. Họ chôn bố mẹ cô ở một gò đất cao tạm an toàn, gần một khóm tre già – nơi tiếng gió thổi nghe như một lời ru buồn. Sau lễ chôn cất, An Nhiên ngồi một mình trước hai nấm mộ mới đắp. Cô khẽ nói, giọng yếu ớt:\n- Bố mẹ ơi… con ở đây… con sẽ cố sống tốt, để bố mẹ không phải lo nữa… bố mẹ yên tâm nhé…"
+        "text": "Hai hôm sau, đội cứu hộ báo tin đã tìm thấy bố mẹ cô rồi tổ chức tang lễ cho bố mẹ cô bé thật đơn sơ. An Nhiên nghĩ thầm trong đầu “Đến cuối cùng… bố mẹ cũng không thể có cho mình một nơi yên nghỉ trọn vẹn”. Họ chôn bố mẹ cô ở một gò đất cao tạm an toàn, gần một khóm tre già – nơi tiếng gió thổi nghe như một lời ru buồn. Sau lễ chôn cất, An Nhiên ngồi một mình trước hai nấm mộ mới đắp. Cô khẽ nói, giọng yếu ớt:"
+      },
+      {
+        "type": "para",
+        "text": "- Bố mẹ ơi… con ở đây… con sẽ cố sống tốt, để bố mẹ không phải lo nữa… bố mẹ yên tâm nhé…"
       },
       {
         "type": "para",
@@ -6653,15 +6681,27 @@ const SEED_BOOKS = [
       },
       {
         "type": "para",
-        "text": "Em dừng lại bên cửa sổ, mỉm cười và nói bằng giọng Kinh còn vụng:\n– Anh mua vòng đi, em làm đấy. Mỗi cái mười lăm nghìn thôi."
+        "text": "Em dừng lại bên cửa sổ, mỉm cười và nói bằng giọng Kinh còn vụng:"
       },
       {
         "type": "para",
-        "text": "Tôi bật cười, mua một chiếc vòng và hỏi:\n– Em đi học chưa?"
+        "text": "– Anh mua vòng đi, em làm đấy. Mỗi cái mười lăm nghìn thôi."
       },
       {
         "type": "para",
-        "text": "Em gật đầu, mắt sáng lên:\n– Em học buổi chiều. Buổi sáng em đi bán để giúp mẹ. Sau này, em muốn làm hướng dẫn viên du lịch. Em muốn nói với khách nước ngoài rằng Sa Pa đẹp lắm, người Mông hiền lắm."
+        "text": "Tôi bật cười, mua một chiếc vòng và hỏi:"
+      },
+      {
+        "type": "para",
+        "text": "– Em đi học chưa?"
+      },
+      {
+        "type": "para",
+        "text": "Em gật đầu, mắt sáng lên:"
+      },
+      {
+        "type": "para",
+        "text": "– Em học buổi chiều. Buổi sáng em đi bán để giúp mẹ. Sau này, em muốn làm hướng dẫn viên du lịch. Em muốn nói với khách nước ngoài rằng Sa Pa đẹp lắm, người Mông hiền lắm."
       },
       {
         "type": "para",
@@ -6669,7 +6709,11 @@ const SEED_BOOKS = [
       },
       {
         "type": "para",
-        "text": "Tôi hỏi tên em, em bảo:\n– Em tên là Súa. Ở bản Cát Cát. Nhà em có mẹ, có hai đứa em nhỏ. Mẹ em nói chỉ có học mới đỡ khổ thôi."
+        "text": "Tôi hỏi tên em, em bảo:"
+      },
+      {
+        "type": "para",
+        "text": "– Em tên là Súa. Ở bản Cát Cát. Nhà em có mẹ, có hai đứa em nhỏ. Mẹ em nói chỉ có học mới đỡ khổ thôi."
       },
       {
         "type": "para",
@@ -6681,7 +6725,11 @@ const SEED_BOOKS = [
       },
       {
         "type": "para",
-        "text": "Tình cờ, tôi gặp lại Súa. Em không còn là cô bé gùi giỏ hàng nữa. Giờ em mặc áo dài dân tộc, đeo bảng tên, đứng ở cổng khu du lịch Fansipan, giọng nói trong trẻo hướng dẫn du khách bằng cả tiếng Việt lẫn tiếng Anh. Khi tôi cất tiếng gọi, em nhận ra tôi ngay, nở nụ cười rạng rỡ:\n– Anh còn nhớ em à? Em làm hướng dẫn viên rồi! Em vẫn kể cho khách nghe về Sa Pa, về Lào Cai mình đấy."
+        "text": "Tình cờ, tôi gặp lại Súa. Em không còn là cô bé gùi giỏ hàng nữa. Giờ em mặc áo dài dân tộc, đeo bảng tên, đứng ở cổng khu du lịch Fansipan, giọng nói trong trẻo hướng dẫn du khách bằng cả tiếng Việt lẫn tiếng Anh. Khi tôi cất tiếng gọi, em nhận ra tôi ngay, nở nụ cười rạng rỡ:"
+      },
+      {
+        "type": "para",
+        "text": "– Anh còn nhớ em à? Em làm hướng dẫn viên rồi! Em vẫn kể cho khách nghe về Sa Pa, về Lào Cai mình đấy."
       },
       {
         "type": "para",
@@ -6689,7 +6737,11 @@ const SEED_BOOKS = [
       },
       {
         "type": "para",
-        "text": "Khi chia tay Súa, em nói với tôi:\n– Anh ơi, Lào Cai mình bây giờ khác lắm rồi, nhưng em vẫn thích nhất là những buổi sáng có sương. Vì trong sương, mọi thứ đều như mới bắt đầu."
+        "text": "Khi chia tay Súa, em nói với tôi:"
+      },
+      {
+        "type": "para",
+        "text": "– Anh ơi, Lào Cai mình bây giờ khác lắm rồi, nhưng em vẫn thích nhất là những buổi sáng có sương. Vì trong sương, mọi thứ đều như mới bắt đầu."
       },
       {
         "type": "para",
@@ -7007,7 +7059,11 @@ const SEED_BOOKS = [
       },
       {
         "type": "para",
-        "text": "- Tôi sinh ra ở nơi có mây quấn chân người đi, có đất ôm lấy những bàn tay lam lũ. Tôi từng nghĩ mình không thể đi xa. Nhưng mỗi lần tưởng gục ngã… luôn có người kéo tôi dậy.\n Lử nhìn xuống hàng ghế, nơi Mẩy đang lặng lẽ lau nước mắt."
+        "text": "- Tôi sinh ra ở nơi có mây quấn chân người đi, có đất ôm lấy những bàn tay lam lũ. Tôi từng nghĩ mình không thể đi xa. Nhưng mỗi lần tưởng gục ngã… luôn có người kéo tôi dậy."
+      },
+      {
+        "type": "para",
+        "text": "Lử nhìn xuống hàng ghế, nơi Mẩy đang lặng lẽ lau nước mắt."
       },
       {
         "type": "para",
@@ -7043,7 +7099,7 @@ const SEED_BOOKS = [
       },
       {
         "type": "para",
-        "text": "-  Lử này… ai đi qua bóng tối mà không cần một bàn tay đâu."
+        "text": "- Lử này… ai đi qua bóng tối mà không cần một bàn tay đâu."
       },
       {
         "type": "para",
@@ -7259,7 +7315,7 @@ const SEED_BOOKS = [
       },
       {
         "type": "para",
-        "text": "Tôi nói xong thì hơi ngượng. Dũng và tôi vốn không thân,  tôi sợ cậu chỉ hỏi cho có rồi sẽ đi trước. Nhưng Dũng nhìn ra sân trường, sau đó hỏi:"
+        "text": "Tôi nói xong thì hơi ngượng. Dũng và tôi vốn không thân, tôi sợ cậu chỉ hỏi cho có rồi sẽ đi trước. Nhưng Dũng nhìn ra sân trường, sau đó hỏi:"
       },
       {
         "type": "para",
@@ -7303,7 +7359,7 @@ const SEED_BOOKS = [
       },
       {
         "type": "para",
-        "text": "Dũng cũng cười. Đó là lần đầu tiên tôi thấy cậu cười thoải mái như vậy. Con đường từ khu lớp học về khu nội trú vốn ngày nào tôi cũng đi qua, vậy mà hôm ấy lại có cảm giác khác hẳn. Chỉ với đoạn đường đó thôi mà hai đứa nói với nhau đủ thứ chuyện. Tôi biết Dũng thích đọc sách, thích bóng rổ và thường thức khuya học bài. Việc Dũng thích chơi bống rổ tôi không bất ngờ lắm vì cậu ấy có ngoại hình rất cao ráo và tương đối ưa nhìn, cậu ấy còn tham gia câu lạc bộ Bóng rổ của trường nữa, nhưng đó chỉ là tôi biết nhờ vào các tờ đăng kí câu lạc bộ trên lớp chứ tôi chưa từng được xem trực tiếp Dũng khi chơi bóng sẽ mang dáng vẻ thế nào. Tôi nghĩ chắc chắn khi ấy xung quanh cậu sẽ tràn ngập sức khí của tuổi 17, phóng khoáng giống như một cơn gió mùa hạ, không chịu sự ràng buộc, đắm mình trong những đường bóng với đam mê cháy bỏng.  Minh biết tôi rất sợ những bài kiểm tra bất ngờ và thi thoảng quên mang theo đồ dùng học tập. Những chuyện dù rất nhỏ nhưng không hiểu sao tôi lại thấy vui. Tôi chợt nhận ra mình đã học cùng Minh hơn một năm mà những điều tôi biết về cậu lại quá ít ỏi. Có lẽ chúng tôi không thiếu thời gian để trở thành bạn, chỉ là trước đây chẳng ai chủ động bước đến gần ai."
+        "text": "Dũng cũng cười. Đó là lần đầu tiên tôi thấy cậu cười thoải mái như vậy. Con đường từ khu lớp học về khu nội trú vốn ngày nào tôi cũng đi qua, vậy mà hôm ấy lại có cảm giác khác hẳn. Chỉ với đoạn đường đó thôi mà hai đứa nói với nhau đủ thứ chuyện. Tôi biết Dũng thích đọc sách, thích bóng rổ và thường thức khuya học bài. Việc Dũng thích chơi bống rổ tôi không bất ngờ lắm vì cậu ấy có ngoại hình rất cao ráo và tương đối ưa nhìn, cậu ấy còn tham gia câu lạc bộ Bóng rổ của trường nữa, nhưng đó chỉ là tôi biết nhờ vào các tờ đăng kí câu lạc bộ trên lớp chứ tôi chưa từng được xem trực tiếp Dũng khi chơi bóng sẽ mang dáng vẻ thế nào. Tôi nghĩ chắc chắn khi ấy xung quanh cậu sẽ tràn ngập sức khí của tuổi 17, phóng khoáng giống như một cơn gió mùa hạ, không chịu sự ràng buộc, đắm mình trong những đường bóng với đam mê cháy bỏng. Minh biết tôi rất sợ những bài kiểm tra bất ngờ và thi thoảng quên mang theo đồ dùng học tập. Những chuyện dù rất nhỏ nhưng không hiểu sao tôi lại thấy vui. Tôi chợt nhận ra mình đã học cùng Minh hơn một năm mà những điều tôi biết về cậu lại quá ít ỏi. Có lẽ chúng tôi không thiếu thời gian để trở thành bạn, chỉ là trước đây chẳng ai chủ động bước đến gần ai."
       },
       {
         "type": "para",
