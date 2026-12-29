@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <filter id="wlaocaima-ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="172" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="wlaocaima-paper">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.06"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="400" height="600" fill="#FBF5E8"/>
+  <g filter="url(#wlaocaima-ink)">
+    <path d="M21.2,24.0 Q197.5,27.4 373.9,23.3 L369.1,53.2 Q197.5,51.4 21.7,53.2 Z" fill="#D8EAD8" opacity="0.78"/>
+<path d="M25.3,50.4 Q201.2,49.5 377.0,49.5 L368.6,82.1 Q201.2,79.7 29.0,82.1 Z" fill="#D8EAD8" opacity="0.79"/>
+<path d="M16.2,76.9 Q195.7,77.9 375.2,78.0 L370.3,103.4 Q195.7,106.0 23.9,103.4 Z" fill="#D8EAD8" opacity="0.64"/>
+<path d="M24.8,103.3 Q196.0,103.7 367.1,102.7 L359.3,129.1 Q196.0,127.4 33.8,129.1 Z" fill="#D8EAD8" opacity="0.61"/>
+<path d="M26.2,129.8 Q203.6,129.3 380.9,130.2 L379.9,155.8 Q203.6,156.9 29.5,155.8 Z" fill="#D8EAD8" opacity="0.57"/>
+<path d="M20.4,156.2 Q195.7,153.8 371.1,153.9 L367.8,193.8 Q195.7,188.0 26.7,193.8 Z" fill="#D8EAD8" opacity="0.78"/>
+<path d="M30.8,182.7 Q206.9,178.2 383.0,183.3 L373.8,208.1 Q206.9,209.8 33.9,208.1 Z" fill="#D8EAD8" opacity="0.75"/>
+<path d="M22.0,209.1 Q198.7,211.8 375.4,206.8 L370.0,241.3 Q198.7,235.6 27.1,241.3 Z" fill="#D8EAD8" opacity="0.73"/>
+<path d="M20.7,235.6 Q201.8,234.6 383.0,237.5 L382.2,262.1 Q201.8,267.1 22.5,262.1 Z" fill="#D8EAD8" opacity="0.84"/>
+    <path d="M32.0,172.0 Q194.2,167.8 356.5,172.3 L356.4,180.8 Q194.2,181.6 39.7,180.8 Z" fill="#E9F4D8" opacity="0.28"/>
+<path d="M47.4,180.4 Q206.9,176.4 366.3,181.4 L366.3,190.8 Q206.9,193.2 55.2,190.8 Z" fill="#E9F4D8" opacity="0.28"/>
+<path d="M40.5,188.9 Q198.0,194.4 355.5,188.7 L350.1,197.4 Q198.0,197.0 50.1,197.4 Z" fill="#E9F4D8" opacity="0.28"/>
+<path d="M32.6,197.3 Q201.2,199.4 369.8,197.5 L364.2,206.1 Q201.2,206.4 41.1,206.1 Z" fill="#E9F4D8" opacity="0.37"/>
+<path d="M38.8,205.8 Q199.8,208.6 360.8,205.4 L359.2,216.1 Q199.8,215.3 39.3,216.1 Z" fill="#E9F4D8" opacity="0.31"/>
+<path d="M41.8,214.2 Q204.5,213.7 367.2,215.6 L358.6,226.5 Q204.5,230.1 43.5,226.5 Z" fill="#E9F4D8" opacity="0.33"/>
+<path d="M47.7,222.7 Q200.5,225.4 353.4,221.4 L351.3,233.8 Q200.5,230.7 47.9,233.8 Z" fill="#E9F4D8" opacity="0.41"/>
+<path d="M46.6,231.1 Q208.2,226.8 369.7,233.1 L364.2,239.3 Q208.2,244.2 53.1,239.3 Z" fill="#E9F4D8" opacity="0.35"/>
+<path d="M30.6,239.6 Q195.9,239.5 361.2,238.1 L360.9,251.6 Q195.9,248.0 36.1,251.6 Z" fill="#E9F4D8" opacity="0.28"/>
+    <path d="M29.2,266.0 Q199.6,268.3 370.0,266.7 L363.3,309.9 Q199.6,311.7 32.0,309.9 Z" fill="#5E92A8" opacity="0.62"/>
+<path d="M24.2,300.4 Q198.9,303.0 373.6,301.0 L367.6,342.9 Q198.9,344.5 26.7,342.9 Z" fill="#5E92A8" opacity="0.69"/>
+<path d="M29.4,334.9 Q200.2,331.3 371.0,335.4 L364.0,374.3 Q200.2,375.6 29.4,374.3 Z" fill="#5E92A8" opacity="0.87"/>
+<path d="M21.3,369.3 Q200.5,365.0 379.6,367.9 L379.6,420.2 Q200.5,416.6 25.3,420.2 Z" fill="#5E92A8" opacity="0.71"/>
+<path d="M15.5,403.8 Q200.6,402.1 385.7,403.5 L379.7,450.2 Q200.6,449.5 22.9,450.2 Z" fill="#5E92A8" opacity="0.95"/>
+<path d="M31.5,438.2 Q204.0,439.5 376.5,439.1 L370.8,482.9 Q204.0,485.2 37.1,482.9 Z" fill="#5E92A8" opacity="0.69"/>
+<path d="M20.0,472.7 Q197.3,467.1 374.6,472.8 L369.3,510.9 Q197.3,511.1 22.1,510.9 Z" fill="#5E92A8" opacity="0.77"/>
+<path d="M17.2,507.1 Q194.0,507.1 370.8,505.1 L369.9,542.6 Q194.0,537.5 27.0,542.6 Z" fill="#5E92A8" opacity="0.86"/>
+<path d="M30.6,541.6 Q206.1,541.2 381.5,539.7 L377.6,577.1 Q206.1,572.5 38.1,577.1 Z" fill="#5E92A8" opacity="0.88"/>
+    
+    <path d="M24,468 L138,322 L238,448 L314,344 L376,468 L376,562 L24,562 Z" fill="#4D7E6A" stroke="#23201C" stroke-width="2.6"/>
+    <path d="M24,504 Q168,468 272,516 Q336,496 376,522 L376,562 L24,562 Z" fill="#C9784F" stroke="#23201C" stroke-width="2.4"/>
+    <circle cx="290" cy="306" r="24" fill="#F5C453" stroke="#23201C" stroke-width="2.2"/>
+  
+  </g>
+  <rect width="400" height="600" filter="url(#wlaocaima-paper)" opacity="0.65" pointer-events="none"/>
+</svg>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <filter id="wtianangt-ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="179" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="wtianangt-paper">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.06"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="400" height="600" fill="#FBF5E8"/>
+  <g filter="url(#wtianangt-ink)">
+    <path d="M28.2,24.0 Q200.8,27.0 373.4,24.5 L370.9,53.2 Q200.8,54.3 34.1,53.2 Z" fill="#F7E1AC" opacity="0.60"/>
+<path d="M26.2,50.4 Q200.1,46.4 374.0,51.7 L368.7,85.9 Q200.1,89.1 35.5,85.9 Z" fill="#F7E1AC" opacity="0.81"/>
+<path d="M22.8,76.9 Q196.4,82.8 369.9,75.8 L368.7,114.9 Q196.4,112.2 23.0,114.9 Z" fill="#F7E1AC" opacity="0.58"/>
+<path d="M32.3,103.3 Q199.3,105.5 366.3,105.6 L356.9,142.8 Q199.3,148.5 38.1,142.8 Z" fill="#F7E1AC" opacity="0.61"/>
+<path d="M16.8,129.8 Q197.3,132.8 377.8,128.0 L375.2,158.7 Q197.3,154.4 21.9,158.7 Z" fill="#F7E1AC" opacity="0.58"/>
+<path d="M18.9,156.2 Q193.3,153.3 367.7,155.9 L365.6,194.9 Q193.3,194.1 20.8,194.9 Z" fill="#F7E1AC" opacity="0.69"/>
+<path d="M30.1,182.7 Q205.6,177.8 381.0,183.4 L374.5,218.8 Q205.6,220.6 39.9,218.8 Z" fill="#F7E1AC" opacity="0.75"/>
+<path d="M21.2,209.1 Q201.2,210.8 381.2,207.8 L373.3,243.0 Q201.2,239.8 29.1,243.0 Z" fill="#F7E1AC" opacity="0.64"/>
+<path d="M15.9,235.6 Q192.7,236.0 369.5,235.4 L365.2,267.5 Q192.7,267.2 18.5,267.5 Z" fill="#F7E1AC" opacity="0.85"/>
+    <path d="M35.3,172.0 Q200.3,174.9 365.2,173.3 L356.3,184.2 Q200.3,187.4 37.0,184.2 Z" fill="#FEF5D6" opacity="0.36"/>
+<path d="M35.4,180.4 Q194.6,178.8 353.7,181.8 L343.9,191.4 Q194.6,194.7 41.9,191.4 Z" fill="#FEF5D6" opacity="0.28"/>
+<path d="M32.2,188.9 Q198.0,184.5 363.8,189.0 L360.1,196.9 Q198.0,197.2 38.6,196.9 Z" fill="#FEF5D6" opacity="0.33"/>
+<path d="M43.5,197.3 Q204.2,201.7 364.9,195.0 L357.5,208.5 Q204.2,202.6 45.8,208.5 Z" fill="#FEF5D6" opacity="0.33"/>
+<path d="M42.4,205.8 Q199.5,199.9 356.7,206.8 L352.8,216.0 Q199.5,218.5 47.8,216.0 Z" fill="#FEF5D6" opacity="0.38"/>
+<path d="M32.1,214.2 Q200.0,211.3 367.9,214.5 L364.5,224.3 Q200.0,225.0 39.1,224.3 Z" fill="#FEF5D6" opacity="0.37"/>
+<path d="M40.3,222.7 Q203.3,219.9 366.3,222.4 L362.9,231.5 Q203.3,230.9 46.8,231.5 Z" fill="#FEF5D6" opacity="0.41"/>
+<path d="M31.2,231.1 Q196.7,231.1 362.1,233.3 L357.5,241.5 Q196.7,247.0 35.6,241.5 Z" fill="#FEF5D6" opacity="0.32"/>
+<path d="M46.7,239.6 Q202.2,244.9 357.7,237.4 L348.6,249.0 Q202.2,243.5 51.7,249.0 Z" fill="#FEF5D6" opacity="0.28"/>
+    <path d="M28.7,266.0 Q202.1,265.4 375.6,263.8 L372.4,300.2 Q202.1,294.7 33.9,300.2 Z" fill="#6E9A76" opacity="0.87"/>
+<path d="M25.3,300.4 Q202.6,301.7 380.0,301.7 L372.0,351.9 Q202.6,355.0 27.5,351.9 Z" fill="#6E9A76" opacity="0.86"/>
+<path d="M14.2,334.9 Q199.7,332.7 385.2,333.9 L382.9,379.9 Q199.7,377.5 21.1,379.9 Z" fill="#6E9A76" opacity="0.76"/>
+<path d="M22.3,369.3 Q195.9,367.9 369.5,370.3 L362.5,409.8 Q195.9,412.3 22.6,409.8 Z" fill="#6E9A76" opacity="0.75"/>
+<path d="M27.1,403.8 Q203.8,408.6 380.5,404.8 L373.5,437.5 Q203.8,440.0 31.6,437.5 Z" fill="#6E9A76" opacity="0.64"/>
+<path d="M28.5,438.2 Q206.2,438.0 384.0,440.0 L374.8,485.7 Q206.2,490.1 34.9,485.7 Z" fill="#6E9A76" opacity="0.86"/>
+<path d="M19.9,472.7 Q196.8,473.4 373.6,473.8 L370.7,505.6 Q196.8,508.5 26.5,505.6 Z" fill="#6E9A76" opacity="0.72"/>
+<path d="M24.5,507.1 Q199.4,506.7 374.2,508.7 L374.2,542.0 Q199.4,545.9 32.9,542.0 Z" fill="#6E9A76" opacity="0.71"/>
+<path d="M19.7,541.6 Q198.7,536.5 377.7,541.0 L371.4,581.3 Q198.7,579.8 26.9,581.3 Z" fill="#6E9A76" opacity="0.91"/>
+    
+    <polygon points="200,264 256,264 134,548 54,548" fill="#FFF3C4" opacity="0.52"/>
+    <polygon points="200,264 268,264 342,548 242,548" fill="#FFF3C4" opacity="0.46"/>
+    <path d="M24,492 Q132,420 238,472 Q320,428 376,482 L376,562 L24,562 Z" fill="#53825C" stroke="#23201C" stroke-width="2.4"/>
+    <circle cx="200" cy="296" r="28" fill="#F5B942" stroke="#23201C" stroke-width="2.4"/>
+  
+  </g>
+  <rect width="400" height="600" filter="url(#wtianangt-paper)" opacity="0.65" pointer-events="none"/>
+</svg>

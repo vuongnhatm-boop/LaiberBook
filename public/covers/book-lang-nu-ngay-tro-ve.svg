@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <filter id="wlangnung-ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="714" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="wlangnung-paper">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.06"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="400" height="600" fill="#FBF5E8"/>
+  <g filter="url(#wlangnung-ink)">
+    <path d="M15.9,24.0 Q198.1,22.7 380.2,26.2 L374.3,52.7 Q198.1,58.3 18.2,52.7 Z" fill="#F5E6BE" opacity="0.85"/>
+<path d="M17.0,50.4 Q198.1,47.2 379.1,48.5 L378.6,86.6 Q198.1,81.6 22.2,86.6 Z" fill="#F5E6BE" opacity="0.73"/>
+<path d="M27.2,76.9 Q199.9,75.5 372.6,77.7 L364.1,105.1 Q199.9,107.1 33.9,105.1 Z" fill="#F5E6BE" opacity="0.69"/>
+<path d="M30.2,103.3 Q198.7,99.8 367.3,104.2 L362.5,143.0 Q198.7,145.2 38.8,143.0 Z" fill="#F5E6BE" opacity="0.60"/>
+<path d="M29.9,129.8 Q200.4,133.3 370.9,127.9 L362.5,168.8 Q200.4,164.0 31.1,168.8 Z" fill="#F5E6BE" opacity="0.77"/>
+<path d="M32.1,156.2 Q204.7,158.3 377.3,153.9 L368.1,191.2 Q204.7,185.3 36.5,191.2 Z" fill="#F5E6BE" opacity="0.74"/>
+<path d="M24.4,182.7 Q203.5,186.0 382.6,180.9 L372.7,213.0 Q203.5,208.5 25.7,213.0 Z" fill="#F5E6BE" opacity="0.82"/>
+<path d="M17.6,209.1 Q196.8,212.4 376.0,210.8 L373.0,245.3 Q196.8,249.4 24.5,245.3 Z" fill="#F5E6BE" opacity="0.65"/>
+<path d="M23.6,235.6 Q195.2,239.3 366.7,234.3 L357.4,271.0 Q195.2,267.9 32.1,271.0 Z" fill="#F5E6BE" opacity="0.58"/>
+    <path d="M42.6,172.0 Q199.4,173.0 356.2,172.1 L353.7,180.3 Q199.4,180.7 51.0,180.3 Z" fill="#FCF3D6" opacity="0.35"/>
+<path d="M42.1,180.4 Q199.4,181.8 356.7,179.9 L354.6,189.5 Q199.4,188.2 45.6,189.5 Z" fill="#FCF3D6" opacity="0.36"/>
+<path d="M38.3,188.9 Q200.1,190.0 362.0,190.3 L353.5,198.2 Q200.1,201.6 46.3,198.2 Z" fill="#FCF3D6" opacity="0.39"/>
+<path d="M39.0,197.3 Q197.5,194.8 356.0,197.4 L355.7,206.7 Q197.5,206.8 42.8,206.7 Z" fill="#FCF3D6" opacity="0.40"/>
+<path d="M32.0,205.8 Q192.8,211.0 353.7,205.2 L345.1,215.7 Q192.8,214.2 39.2,215.7 Z" fill="#FCF3D6" opacity="0.33"/>
+<path d="M38.0,214.2 Q202.7,212.0 367.4,213.1 L363.5,222.2 Q202.7,219.4 45.1,222.2 Z" fill="#FCF3D6" opacity="0.41"/>
+<path d="M32.5,222.7 Q195.8,226.9 359.2,222.0 L350.5,235.0 Q195.8,233.4 32.9,235.0 Z" fill="#FCF3D6" opacity="0.38"/>
+<path d="M39.0,231.1 Q203.8,226.5 368.6,229.7 L362.0,243.7 Q203.8,240.2 47.7,243.7 Z" fill="#FCF3D6" opacity="0.32"/>
+<path d="M40.5,239.6 Q198.9,241.0 357.3,240.5 L348.4,250.5 Q198.9,252.8 42.0,250.5 Z" fill="#FCF3D6" opacity="0.37"/>
+    <path d="M14.8,266.0 Q196.9,270.1 379.1,267.1 L377.3,313.6 Q196.9,316.5 23.0,313.6 Z" fill="#769E73" opacity="0.77"/>
+<path d="M19.8,300.4 Q197.1,298.4 374.3,298.8 L364.7,340.3 Q197.1,336.2 27.9,340.3 Z" fill="#769E73" opacity="0.73"/>
+<path d="M29.1,334.9 Q205.0,339.3 380.8,337.0 L378.8,379.9 Q205.0,385.1 31.1,379.9 Z" fill="#769E73" opacity="0.74"/>
+<path d="M24.4,369.3 Q203.9,366.4 383.4,370.7 L376.9,418.3 Q203.9,421.7 28.3,418.3 Z" fill="#769E73" opacity="0.95"/>
+<path d="M28.3,403.8 Q203.4,408.1 378.5,404.5 L374.5,449.6 Q203.4,451.5 29.6,449.6 Z" fill="#769E73" opacity="0.81"/>
+<path d="M28.4,438.2 Q203.0,437.7 377.6,438.6 L368.9,478.3 Q203.0,479.3 33.9,478.3 Z" fill="#769E73" opacity="0.94"/>
+<path d="M21.0,472.7 Q202.9,476.5 384.9,471.0 L383.3,521.6 Q202.9,517.5 23.1,521.6 Z" fill="#769E73" opacity="0.88"/>
+<path d="M30.4,507.1 Q203.0,501.6 375.6,505.2 L372.0,551.5 Q203.0,546.8 31.3,551.5 Z" fill="#769E73" opacity="0.83"/>
+<path d="M21.3,541.6 Q201.3,542.1 381.3,542.3 L377.6,575.6 Q201.3,577.3 24.8,575.6 Z" fill="#769E73" opacity="0.70"/>
+    
+    <path d="M24,468 Q140,382 248,432 Q328,398 376,464 L376,562 L24,562 Z" fill="#5D875B" stroke="#23201C" stroke-width="2.4"/>
+    <polygon points="118,438 200,378 282,438" fill="#C9784F" stroke="#23201C" stroke-width="2.8"/>
+    <rect x="138" y="438" width="124" height="68" fill="#FBF2DE" stroke="#23201C" stroke-width="2.6"/>
+    <path d="M200,346 Q180,318 200,300 Q220,318 200,346 Z" fill="#F2C864" stroke="#23201C" stroke-width="2"/>
+    <ellipse cx="267.0" cy="501.2" rx="3.0" ry="2.2" transform="rotate(71 267.0 501.2)" fill="#F2E59B" opacity="0.84"/><ellipse cx="345.9" cy="519.9" rx="3.7" ry="3.6" transform="rotate(13 345.9 519.9)" fill="#F2E59B" opacity="0.64"/><ellipse cx="116.6" cy="492.7" rx="4.8" ry="3.0" transform="rotate(93 116.6 492.7)" fill="#F2E59B" opacity="0.62"/><ellipse cx="244.0" cy="523.1" rx="4.1" ry="3.9" transform="rotate(88 244.0 523.1)" fill="#F2E59B" opacity="0.80"/><ellipse cx="252.5" cy="541.9" rx="5.4" ry="5.8" transform="rotate(37 252.5 541.9)" fill="#F2E59B" opacity="0.76"/><ellipse cx="106.6" cy="513.7" rx="5.6" ry="6.0" transform="rotate(142 106.6 513.7)" fill="#F2E59B" opacity="0.77"/><ellipse cx="291.6" cy="493.4" rx="5.2" ry="5.3" transform="rotate(21 291.6 493.4)" fill="#F2E59B" opacity="0.75"/><ellipse cx="329.0" cy="509.0" rx="5.0" ry="3.0" transform="rotate(115 329.0 509.0)" fill="#F2E59B" opacity="0.83"/><ellipse cx="180.0" cy="507.2" rx="4.5" ry="2.9" transform="rotate(141 180.0 507.2)" fill="#F2E59B" opacity="0.59"/><ellipse cx="318.5" cy="541.6" rx="3.4" ry="3.3" transform="rotate(19 318.5 541.6)" fill="#F2E59B" opacity="0.69"/><ellipse cx="284.6" cy="533.8" rx="4.1" ry="3.1" transform="rotate(125 284.6 533.8)" fill="#F2E59B" opacity="0.76"/><ellipse cx="181.1" cy="540.7" rx="5.4" ry="3.9" transform="rotate(29 181.1 540.7)" fill="#F2E59B" opacity="0.83"/><ellipse cx="309.6" cy="491.3" rx="5.1" ry="5.1" transform="rotate(104 309.6 491.3)" fill="#F2E59B" opacity="0.71"/><ellipse cx="226.1" cy="501.8" rx="5.5" ry="3.9" transform="rotate(124 226.1 501.8)" fill="#F2E59B" opacity="0.78"/><ellipse cx="234.8" cy="509.2" rx="5.0" ry="3.5" transform="rotate(63 234.8 509.2)" fill="#F2E59B" opacity="0.63"/><ellipse cx="192.9" cy="513.0" rx="4.8" ry="4.7" transform="rotate(143 192.9 513.0)" fill="#F2E59B" opacity="0.80"/>
+  
+  </g>
+  <rect width="400" height="600" filter="url(#wlangnung-paper)" opacity="0.65" pointer-events="none"/>
+</svg>

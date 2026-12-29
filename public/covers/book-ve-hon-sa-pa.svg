@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <filter id="wvehonsap-ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="753" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="wvehonsap-paper">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.06"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="400" height="600" fill="#FBF5E8"/>
+  <g filter="url(#wvehonsap-ink)">
+    <path d="M27.4,24.0 Q205.3,27.3 383.2,25.0 L377.8,63.6 Q205.3,66.1 35.4,63.6 Z" fill="#E6DCE8" opacity="0.73"/>
+<path d="M17.3,50.4 Q197.9,49.8 378.5,50.5 L373.7,77.6 Q197.9,77.7 22.2,77.6 Z" fill="#E6DCE8" opacity="0.63"/>
+<path d="M31.7,76.9 Q206.2,81.1 380.7,77.7 L379.1,114.4 Q206.2,116.5 37.7,114.4 Z" fill="#E6DCE8" opacity="0.61"/>
+<path d="M22.3,103.3 Q201.5,108.3 380.6,105.5 L380.1,137.7 Q201.5,143.1 30.9,137.7 Z" fill="#E6DCE8" opacity="0.85"/>
+<path d="M18.6,129.8 Q192.9,135.4 367.2,131.8 L360.2,168.1 Q192.9,173.2 26.6,168.1 Z" fill="#E6DCE8" opacity="0.66"/>
+<path d="M19.5,156.2 Q200.5,162.0 381.4,156.6 L371.9,185.8 Q200.5,186.8 28.8,185.8 Z" fill="#E6DCE8" opacity="0.83"/>
+<path d="M30.8,182.7 Q201.8,176.9 372.9,183.7 L372.6,211.6 Q201.8,214.2 35.6,211.6 Z" fill="#E6DCE8" opacity="0.74"/>
+<path d="M21.6,209.1 Q199.7,208.6 377.8,209.3 L373.4,234.6 Q199.7,235.0 25.0,234.6 Z" fill="#E6DCE8" opacity="0.75"/>
+<path d="M17.1,235.6 Q194.4,240.2 371.6,235.9 L367.9,272.0 Q194.4,272.8 25.9,272.0 Z" fill="#E6DCE8" opacity="0.82"/>
+    <path d="M37.3,172.0 Q199.2,176.8 361.2,174.3 L359.5,181.6 Q199.2,187.3 46.6,181.6 Z" fill="#F6EEF2" opacity="0.39"/>
+<path d="M38.3,180.4 Q199.9,175.2 361.6,178.7 L360.5,192.4 Q199.9,188.1 47.6,192.4 Z" fill="#F6EEF2" opacity="0.42"/>
+<path d="M36.0,188.9 Q200.7,185.3 365.3,189.0 L362.7,199.7 Q200.7,200.0 38.1,199.7 Z" fill="#F6EEF2" opacity="0.31"/>
+<path d="M32.2,197.3 Q199.3,194.2 366.3,197.4 L361.0,209.0 Q199.3,209.3 32.9,209.0 Z" fill="#F6EEF2" opacity="0.38"/>
+<path d="M39.2,205.8 Q203.9,207.9 368.5,206.9 L365.7,217.2 Q203.9,220.1 43.0,217.2 Z" fill="#F6EEF2" opacity="0.41"/>
+<path d="M43.8,214.2 Q202.1,212.9 360.4,213.4 L359.3,225.5 Q202.1,223.5 49.6,225.5 Z" fill="#F6EEF2" opacity="0.39"/>
+<path d="M41.6,222.7 Q199.6,222.3 357.6,220.6 L347.7,232.2 Q199.6,227.2 44.2,232.2 Z" fill="#F6EEF2" opacity="0.28"/>
+<path d="M47.5,231.1 Q200.5,225.3 353.5,229.6 L349.8,243.2 Q200.5,239.5 52.5,243.2 Z" fill="#F6EEF2" opacity="0.33"/>
+<path d="M41.3,239.6 Q199.1,243.9 356.9,241.3 L353.5,251.6 Q199.1,256.0 48.3,251.6 Z" fill="#F6EEF2" opacity="0.37"/>
+    <path d="M21.1,266.0 Q195.0,260.9 368.8,266.8 L368.1,311.3 Q195.0,313.2 29.7,311.3 Z" fill="#5E849C" opacity="0.79"/>
+<path d="M21.1,300.4 Q198.0,299.4 374.9,301.5 L368.4,333.6 Q198.0,336.1 24.1,333.6 Z" fill="#5E849C" opacity="0.91"/>
+<path d="M27.0,334.9 Q205.5,330.0 383.9,335.6 L379.0,382.3 Q205.5,384.0 27.0,382.3 Z" fill="#5E849C" opacity="0.84"/>
+<path d="M24.7,369.3 Q196.8,365.1 369.0,371.0 L363.3,414.9 Q196.8,419.2 34.5,414.9 Z" fill="#5E849C" opacity="0.93"/>
+<path d="M17.6,403.8 Q201.1,406.2 384.6,404.3 L381.4,440.7 Q201.1,441.9 18.5,440.7 Z" fill="#5E849C" opacity="0.84"/>
+<path d="M26.1,438.2 Q199.8,435.2 373.5,439.7 L369.4,489.7 Q199.8,493.4 28.0,489.7 Z" fill="#5E849C" opacity="0.67"/>
+<path d="M21.3,472.7 Q203.4,475.9 385.5,473.1 L376.6,519.3 Q203.4,520.5 25.7,519.3 Z" fill="#5E849C" opacity="0.70"/>
+<path d="M24.9,507.1 Q205.5,501.5 386.1,508.0 L384.4,557.8 Q205.5,560.0 28.8,557.8 Z" fill="#5E849C" opacity="0.91"/>
+<path d="M18.8,541.6 Q201.6,536.8 384.4,540.9 L375.6,581.6 Q201.6,579.9 25.5,581.6 Z" fill="#5E849C" opacity="0.90"/>
+    
+    <path d="M24,492 Q132,374 242,452 Q318,390 376,472 L376,562 L24,562 Z" fill="#466B82" stroke="#23201C" stroke-width="2.6"/>
+    <ellipse cx="144" cy="462" rx="64" ry="44" fill="#F2E2C4" stroke="#23201C" stroke-width="2.8"/>
+    <circle cx="122" cy="446" r="9" fill="#C8553D"/>
+    <circle cx="152" cy="442" r="9" fill="#2E7550"/>
+    <circle cx="176" cy="460" r="9" fill="#E6A92E"/>
+    <path d="M188,434 L318,318" stroke="#23201C" stroke-width="6" stroke-linecap="round"/>
+  
+  </g>
+  <rect width="400" height="600" filter="url(#wvehonsap-paper)" opacity="0.65" pointer-events="none"/>
+</svg>

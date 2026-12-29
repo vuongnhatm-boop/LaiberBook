@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <filter id="wlaocaivu-ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="183" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="wlaocaivu-paper">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.06"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="400" height="600" fill="#FBF5E8"/>
+  <g filter="url(#wlaocaivu-ink)">
+    <path d="M22.1,24.0 Q195.4,21.9 368.7,23.6 L358.8,59.7 Q195.4,58.6 24.4,59.7 Z" fill="#F7E0B0" opacity="0.85"/>
+<path d="M17.7,50.4 Q195.6,49.2 373.6,51.5 L372.9,86.5 Q195.6,89.2 22.2,86.5 Z" fill="#F7E0B0" opacity="0.82"/>
+<path d="M30.1,76.9 Q200.6,71.6 371.1,75.4 L370.8,109.9 Q200.6,106.2 38.4,109.9 Z" fill="#F7E0B0" opacity="0.69"/>
+<path d="M23.3,103.3 Q202.6,109.2 381.8,101.4 L375.7,133.8 Q202.6,129.1 26.4,133.8 Z" fill="#F7E0B0" opacity="0.65"/>
+<path d="M22.7,129.8 Q203.5,132.7 384.2,128.0 L383.9,160.6 Q203.5,156.2 25.5,160.6 Z" fill="#F7E0B0" opacity="0.83"/>
+<path d="M27.6,156.2 Q199.2,156.7 370.7,157.4 L367.0,190.4 Q199.2,193.4 33.7,190.4 Z" fill="#F7E0B0" opacity="0.75"/>
+<path d="M27.6,182.7 Q204.8,184.5 381.9,183.8 L375.5,217.9 Q204.8,220.8 37.4,217.9 Z" fill="#F7E0B0" opacity="0.78"/>
+<path d="M30.1,209.1 Q202.0,207.5 373.9,208.4 L369.1,239.0 Q202.0,237.4 38.2,239.0 Z" fill="#F7E0B0" opacity="0.69"/>
+<path d="M33.7,235.6 Q203.8,235.7 373.8,235.2 L367.8,275.0 Q203.8,274.0 36.0,275.0 Z" fill="#F7E0B0" opacity="0.57"/>
+    <path d="M44.2,172.0 Q198.2,168.3 352.3,173.7 L349.2,182.4 Q198.2,186.6 47.9,182.4 Z" fill="#FDEFC9" opacity="0.35"/>
+<path d="M32.4,180.4 Q196.8,183.5 361.1,179.1 L360.1,191.7 Q196.8,188.3 35.9,191.7 Z" fill="#FDEFC9" opacity="0.41"/>
+<path d="M34.1,188.9 Q198.7,189.1 363.2,188.1 L358.1,198.2 Q198.7,196.1 39.7,198.2 Z" fill="#FDEFC9" opacity="0.38"/>
+<path d="M37.3,197.3 Q200.7,197.9 364.0,198.9 L361.9,208.6 Q200.7,212.6 47.1,208.6 Z" fill="#FDEFC9" opacity="0.28"/>
+<path d="M37.1,205.8 Q202.4,203.8 367.8,205.6 L363.0,217.1 Q202.4,216.6 40.5,217.1 Z" fill="#FDEFC9" opacity="0.40"/>
+<path d="M41.8,214.2 Q197.6,210.4 353.5,215.7 L350.6,222.5 Q197.6,226.3 45.1,222.5 Z" fill="#FDEFC9" opacity="0.39"/>
+<path d="M33.7,222.7 Q198.4,225.1 363.1,224.4 L355.3,231.2 Q198.4,235.4 36.4,231.2 Z" fill="#FDEFC9" opacity="0.34"/>
+<path d="M32.6,231.1 Q199.3,235.9 366.1,230.4 L363.5,239.3 Q199.3,237.6 35.2,239.3 Z" fill="#FDEFC9" opacity="0.37"/>
+<path d="M41.9,239.6 Q205.6,243.5 369.3,241.6 L361.9,252.0 Q205.6,257.2 47.4,252.0 Z" fill="#FDEFC9" opacity="0.34"/>
+    <path d="M31.5,266.0 Q201.6,265.4 371.7,265.7 L370.2,304.8 Q201.6,304.0 37.5,304.8 Z" fill="#5A8EAD" opacity="0.71"/>
+<path d="M29.1,300.4 Q200.0,296.3 370.9,302.3 L370.1,340.5 Q200.0,345.1 32.3,340.5 Z" fill="#5A8EAD" opacity="0.78"/>
+<path d="M18.0,334.9 Q198.8,329.1 379.7,333.7 L374.7,368.6 Q198.8,365.7 25.1,368.6 Z" fill="#5A8EAD" opacity="0.84"/>
+<path d="M13.7,369.3 Q196.1,364.6 378.4,371.4 L373.1,419.1 Q196.1,424.2 15.9,419.1 Z" fill="#5A8EAD" opacity="0.84"/>
+<path d="M31.0,403.8 Q206.6,408.5 382.2,402.4 L379.5,451.1 Q206.6,447.7 32.0,451.1 Z" fill="#5A8EAD" opacity="0.63"/>
+<path d="M23.2,438.2 Q203.4,441.3 383.6,437.5 L380.2,481.8 Q203.4,479.9 23.3,481.8 Z" fill="#5A8EAD" opacity="0.72"/>
+<path d="M23.5,472.7 Q200.6,476.6 377.7,470.8 L372.2,516.8 Q200.6,512.2 32.3,516.8 Z" fill="#5A8EAD" opacity="0.68"/>
+<path d="M26.6,507.1 Q205.0,508.3 383.3,508.4 L382.9,547.2 Q205.0,550.3 33.9,547.2 Z" fill="#5A8EAD" opacity="0.74"/>
+<path d="M14.0,541.6 Q198.5,538.2 383.1,540.7 L373.4,588.9 Q198.5,586.8 15.8,588.9 Z" fill="#5A8EAD" opacity="0.88"/>
+    
+    <circle cx="200" cy="396" r="56" fill="#F6C860" stroke="#23201C" stroke-width="2.4"/>
+    <path d="M24,522 Q128,408 200,456 Q272,408 376,522 L376,562 L24,562 Z" fill="#3F6E85" stroke="#23201C" stroke-width="2.6"/>
+    <path d="M180,454 L220,308" stroke="#23201C" stroke-width="2.6" stroke-dasharray="8,6"/>
+    <polygon points="220,308 256,330 226,342" fill="#E36E52" stroke="#23201C" stroke-width="2"/>
+  
+  </g>
+  <rect width="400" height="600" filter="url(#wlaocaivu-paper)" opacity="0.65" pointer-events="none"/>
+</svg>

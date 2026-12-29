@@ -243,6 +243,150 @@ const SEED_USERS = [
     "pass": "gacsach",
     "role": "author",
     "bio": "Cộng tác viên văn học lớp 11A1 — Trường PTDTNT THPT Lào Cai."
+  },
+  {
+    "id": "u-vangthitang",
+    "name": "Vàng Thị Tàng",
+    "pen": "Vàng Thị Tàng",
+    "email": "vangthitang@dtnt.hocsinh.vn",
+    "pass": "gacsach",
+    "role": "author",
+    "bio": "Học sinh lớp 12C1, Trường PT Dân tộc Nội trú THPT Lào Cai."
+  },
+  {
+    "id": "u-luubichly",
+    "name": "Lưu Bích Ly",
+    "pen": "Lưu Bích Ly",
+    "email": "luubichly@dtnt.hocsinh.vn",
+    "pass": "gacsach",
+    "role": "author",
+    "bio": "Học sinh lớp 12C1, Trường PT Dân tộc Nội trú THPT Lào Cai."
+  },
+  {
+    "id": "u-nguyenquynhdiep",
+    "name": "Nguyễn Quỳnh Diệp",
+    "pen": "Nguyễn Quỳnh Diệp",
+    "email": "nguyenquynhdiep@dtnt.hocsinh.vn",
+    "pass": "gacsach",
+    "role": "author",
+    "bio": "Học sinh lớp 10C1, Trường PT Dân tộc Nội trú THPT Lào Cai."
+  },
+  {
+    "id": "u-nguyenlinhdan",
+    "name": "Nguyễn Linh Đan",
+    "pen": "Nguyễn Linh Đan",
+    "email": "nguyenlinhdan@dtnt.hocsinh.vn",
+    "pass": "gacsach",
+    "role": "author",
+    "bio": "Học sinh lớp 10C2, Trường PT Dân tộc Nội trú THPT Lào Cai."
+  },
+  {
+    "id": "u-giangthiva",
+    "name": "Giàng Thị Vá",
+    "pen": "Giàng Thị Vá",
+    "email": "giangthiva@dtnt.hocsinh.vn",
+    "pass": "gacsach",
+    "role": "author",
+    "bio": "Học sinh lớp 11C1, Trường PT Dân tộc Nội trú THPT Lào Cai."
+  },
+  {
+    "id": "u-hangthimai",
+    "name": "Hạng Thị Mai",
+    "pen": "Hạng Thị Mai",
+    "email": "hangthimai@dtnt.hocsinh.vn",
+    "pass": "gacsach",
+    "role": "author",
+    "bio": "Học sinh lớp 11C2, Trường PT Dân tộc Nội trú THPT Lào Cai."
+  },
+  {
+    "id": "u-halinhngoc",
+    "name": "Hà Linh Ngọc",
+    "pen": "Hà Linh Ngọc",
+    "email": "halinhngoc@dtnt.hocsinh.vn",
+    "pass": "gacsach",
+    "role": "author",
+    "bio": "Học sinh lớp 10C1, Trường PT Dân tộc Nội trú THPT Lào Cai."
+  },
+  {
+    "id": "u-nguyenthiphuclinh",
+    "name": "Nguyễn Thị Phúc Linh",
+    "pen": "Nguyễn Thị Phúc Linh",
+    "email": "nguyenthiphuclinh@dtnt.hocsinh.vn",
+    "pass": "gacsach",
+    "role": "author",
+    "bio": "Học sinh lớp 10C2, Trường PT Dân tộc Nội trú THPT Lào Cai."
+  },
+  {
+    "id": "u-sungthiminhthu",
+    "name": "Sủng Thị Minh Thư",
+    "pen": "Sủng Thị Minh Thư",
+    "email": "sungthiminhthu@dtnt.hocsinh.vn",
+    "pass": "gacsach",
+    "role": "author",
+    "bio": "Học sinh lớp 10A3, Trường PT Dân tộc Nội trú THPT Lào Cai."
+  },
+  {
+    "id": "u-lythiphiyen",
+    "name": "Lý Thị Phi Yến",
+    "pen": "Lý Thị Phi Yến",
+    "email": "lythiphiyen@dtnt.hocsinh.vn",
+    "pass": "gacsach",
+    "role": "author",
+    "bio": "Học sinh lớp 11C1, Trường PT Dân tộc Nội trú THPT Lào Cai."
+  },
+  {
+    "id": "u-hoangthikimsieu",
+    "name": "Hoàng Thị Kim Siếu",
+    "pen": "Hoàng Thị Kim Siếu",
+    "email": "hoangthikimsieu@dtnt.hocsinh.vn",
+    "pass": "gacsach",
+    "role": "author",
+    "bio": "Học sinh lớp 10C1, Trường PT Dân tộc Nội trú THPT Lào Cai."
+  },
+  {
+    "id": "u-trangthipa",
+    "name": "Tráng Thị Pà",
+    "pen": "Tráng Thị Pà",
+    "email": "trangthipa@dtnt.hocsinh.vn",
+    "pass": "gacsach",
+    "role": "author",
+    "bio": "Học sinh lớp 10C1, Trường PT Dân tộc Nội trú THPT Lào Cai."
+  },
+  {
+    "id": "u-lauthisinh",
+    "name": "Lầu Thị Sinh",
+    "pen": "Lầu Thị Sinh",
+    "email": "lauthisinh@dtnt.hocsinh.vn",
+    "pass": "gacsach",
+    "role": "author",
+    "bio": "Học sinh lớp 12C1, Trường PT Dân tộc Nội trú THPT Lào Cai."
+  },
+  {
+    "id": "u-vangphuongthao",
+    "name": "Vàng Phương Thảo",
+    "pen": "Vàng Phương Thảo",
+    "email": "vangphuongthao@dtnt.hocsinh.vn",
+    "pass": "gacsach",
+    "role": "author",
+    "bio": "Học sinh Trường PT Dân tộc Nội trú THPT Lào Cai."
+  },
+  {
+    "id": "u-nguyenthuhuyen",
+    "name": "Nguyễn Thu Huyền",
+    "pen": "Nguyễn Thu Huyền",
+    "email": "nguyenthuhuyen@dtnt.hocsinh.vn",
+    "pass": "gacsach",
+    "role": "author",
+    "bio": "Học sinh lớp 10C1, Trường PT Dân tộc Nội trú THPT Lào Cai."
+  },
+  {
+    "id": "u-sungthikieutrang",
+    "name": "Sùng Thị Kiều Trang",
+    "pen": "Sùng Thị Kiều Trang",
+    "email": "sungthikieutrang@dtnt.hocsinh.vn",
+    "pass": "gacsach",
+    "role": "author",
+    "bio": "Học sinh lớp 10C2, Trường PT Dân tộc Nội trú THPT Lào Cai."
   }
 ];
 
@@ -6292,6 +6436,1546 @@ const SEED_BOOKS = [
       {
         "type": "poem",
         "text": "Có những ngày lòng nặng tựa đá,\nGiấu niềm đau sau nét chữ nhạt nhòa.\nTrang vở mở, hồn như buông thả,\nGiữa dòng đời, lòng vẫn xót xa.\n\nCó những lúc muốn về ngày bé,\nNghe mẹ ru bên mái hiên nhà.\nQuên giông bão, quên đời dâu bể,\nNgủ yên lành trong tiếng mẹ xa.\n\nĐèn còn sáng giữa đêm tĩnh lặng,\nEm bên trang sách thức canh dài.\nDẫu phía trước đường xa mưa nắng,\nVẫn tin ngày mai nắng ban mai.\n\nRồi giông bão cũng dần đi khuất,\nNắng hong khô những giọt lệ buồn.\nEm sẽ thấy sau ngàn thử thách,\nMầm xanh vươn mình đón bình minh."
+      }
+    ]
+  },
+  {
+    "id": "bk-bac-ha-men-thuong",
+    "slug": "bac-ha-men-thuong",
+    "title": "Bắc Hà mến thương",
+    "genre": "Thơ",
+    "synopsis": "Bắc Hà ơi… từ làn sương trắng đầu ngày quê mình thức dậy trong nhịp đổi mới. Những con đường mở dài theo triền núi, những mái nhà sáng lên như ánh mắt người miền cao nhìn…",
+    "coverTemplate": "kem-nang",
+    "coverImage": "",
+    "effect": "sunbeams",
+    "hearts": 0,
+    "votes": 0,
+    "status": "published",
+    "reviewNote": "Tác phẩm dự thi cuộc thi “Lào Cai - Vươn tới tương lai” — Trường PT Dân tộc Nội trú THPT Lào Cai.",
+    "authorId": "u-vangthitang",
+    "createdAt": "2026-12-29",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Bắc Hà mến thương"
+      },
+      {
+        "type": "poem",
+        "text": "Bắc Hà ơi… từ làn sương trắng đầu ngày\nquê mình thức dậy trong nhịp đổi mới.\nNhững con đường mở dài theo triền núi,\nnhững mái nhà sáng lên\nnhư ánh mắt người miền cao nhìn về tương lai.\n\nNgựa thồ đã đi vào chuyện kể,\nnhường chỗ cho phố phường tấp nập,\ncho bước chân trẻ trung\nđang gõ nhịp vào mùa phát triển.\nNhưng giữa bao chuyển mình của đất,\nhồn quê vẫn đứng đó – vững như núi,\nđằm như mạch nguồn Tam Hoa ngọt lịm.\n\nBắc Hà vươn dậy từng ngày,\ntiếng máy reo giữa ruộng nương,\ntiếng vui vang nơi chợ phiên đầy sắc màu.\nCao nguyên này đang bước cùng thời đại,\nmạnh mẽ, tự tin,\nnhư mây trắng bay cao mà không quên bầu trời đã sinh mình.\nMen ủ đá ấm ngọn lửa kiên cường,\nrượu ngô thơm như niềm tin của người ở lạị.\n\nNhững đứa con Bắc Hà hôm nay\nmang khát vọng gửi vào trang vở,\nmang trí thức gieo xuống đồi nương,\nđể ngày mai quê hương sáng hơn từng thung lũng.\nMận Tam Hoa rực màu trên sườn gió,\nlê trắng ngần mở mùa no đủ,\nchè cổ thụ tỏa hương như chứng nhân\ncủa cả một miền đất bền bỉ vươn lên.\nTừ quả ngọt đến nụ cười bản nhỏ,\ntất cả hòa thành sức sống\nđang đẩy Bắc Hà tiến lên phía trước.\n\nThắng cố, rượu ngô, mèn mén…\nmỗi món ăn là một câu chuyện,\nmột niềm tự hào chất chứa nơi cao nguyên tuyết trắng.\nKhách phương xa đến rồi chẳng muốn rời,\nbởi giữa nhịp sống mới\nvẫn thấy một Bắc Hà nồng hậu – kiêu hãnh – thủy chung,\nđể mỗi chuyến đi trở thành một lần nhớ."
+      }
+    ]
+  },
+  {
+    "id": "bk-bo-anh-dep-nhat",
+    "slug": "bo-anh-dep-nhat",
+    "title": "Bộ ảnh đẹp nhất",
+    "genre": "Truyện ngắn",
+    "synopsis": "Lâm sinh ra ở Lào Cai- một tỉnh thuộc miền núi phía Bắc của Việt Nam, nhưng càng lớn, anh lại càng cảm thấy cái tên ấy mờ nhạt trong tâm trí, như thuộc về một ai khác. Nó…",
+    "coverTemplate": "hong-dao",
+    "coverImage": "",
+    "effect": "petals",
+    "hearts": 0,
+    "votes": 0,
+    "status": "published",
+    "reviewNote": "Tác phẩm dự thi cuộc thi “Lào Cai - Vươn tới tương lai” — Trường PT Dân tộc Nội trú THPT Lào Cai.",
+    "authorId": "u-luubichly",
+    "createdAt": "2026-12-29",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Bộ ảnh đẹp nhất"
+      },
+      {
+        "type": "dropcap",
+        "text": "Lâm sinh ra ở Lào Cai- một tỉnh thuộc miền núi phía Bắc của Việt Nam, nhưng càng lớn, anh lại càng cảm thấy cái tên ấy mờ nhạt trong tâm trí, như thuộc về một ai khác. Nó chỉ còn là một dòng chữ điền cho đủ vào những tờ khai, vài hình ảnh vụn vặt: bùn đất đỏ quạch sau mưa, tiếng khèn rơi xuống như tro tàn trong đêm lạnh, và bàn tay chai của bố khi dắt anh qua những bậc đá trơn. Tất cả nhạt dần khi gia đình chuyển xuống Hà Nội, nơi đường xá đông đúc, hiện đại và những dãy nhà cao tầng giấu đi mọi ký ức về miền núi. Phố thị nhiều ánh đèn quá, mà ký ức thì vốn nhút nhát cứ thế bị ánh sáng làm cho co lại."
+      },
+      {
+        "type": "para",
+        "text": "Năm cuối đại học, Lâm nhận đề tài ảnh báo chí về một vùng đất xinh đẹp đang trong quá trình phát triển. Hầu như không suy nghĩ, anh chọn Đà Lạt, một nơi mà chỉ cần đưa máy lên là có ảnh đẹp, nơi an toàn, dễ chịu, không thể thất bại. Nhưng rồi Khá, người bạn thân của anh từ khi chuyển ra Hà Nội, người có cái nhìn sắc sảo đến mức đôi khi làm Lâm cảm thấy khó chịu chỉ khẽ nhíu mày: \"Đà Lạt là nơi ai cũng từng thấy, từng nghe qua, như thế chẳng phải thiếu tính mới mẻ à. Sao cậu không về Lào Cai, nơi mà cậu đã được sinh ra? Không phải chỉ là để chụp mà còn để xem nó giờ đã thay đổi ra sao, khác với trong trí nhớ cũ của cậu bao nhiêu thôi.\" Lâm chỉ cười, ai mà biết được chứ, nhưng câu nói ấy như viên sỏi rơi xuống mặt hồ, tạo những vòng sóng lặng mà sâu. Đêm đó, anh không ngủ được. Lần đầu tiên sau nhiều năm, anh tự hỏi: quê hương mình… bây giờ ra sao?"
+      },
+      {
+        "type": "para",
+        "text": "Chiều muộn, Lâm bắt chuyến xe đi Lào Cai. Khi bước xuống bến, luồng khí lạnh vùng cao vào tháng Mười Hai khiến anh rùng mình. Nhưng sự ngỡ ngàng đến ngay sau đó: Lào Cai đã biến đổi đến mức anh tưởng như lạc vào một thành phố khác. Những tòa nhà kính sáng lấp lóa, đại lộ rộng mở, quán xá hiện đại nối nhau chạy dài. Lâm đứng chôn chân tại chỗ, dù bên ngoài anh vẫn đang im lặng nhưng trong lòng đã cuộn trào một làn sóng lớn, cảm giác như ký ức tuổi thơ trong anh bị ai đó lén thay bằng một bức ảnh hoàn toàn mới. Tầm nhìn xung quanh anh như mờ đi, nhiều hơn sự kinh ngạc là sự hứng thú chưa từng thấy. Anh bật máy, và lần đầu tiên sau một khảng thời gian dài bí ý tưởng, anh chụp bằng cảm xúc thật."
+      },
+      {
+        "type": "para",
+        "text": "Thế rồi khi anh rẽ vào con ngõ dẫn tới khu chợ Cốc Lếu, một hơi ấm bất ngờ chạm vào lòng. Những gian hàng gỗ, thổ cẩm phấp phới trong gió, nhìn về phía xa xa là dăm ba hàng hoa quả, đặc sản như bánh chưng gù, bánh gai, bánh khảo... và cả cốm nữa. Tiếng mấy cô, mấy bác gọi hàng sang sảng sao mà thân thuộc, Lâm cảm giác một phần ký ức đã mất đi nay đã dần tìm đường mà trở lại. Tất cả khiến anh nhận ra: giữa thay đổi, vẫn có những thứ không chịu lùi lại. Vẫn có một Lào Cai cũ nhưng không hề cũ, mềm mại, bền bỉ, âm thầm giữ lấy phần hồn của mình trong quá trình phát triển. Và dường như có thứ gì đấy trong anh đã nhen nhóm và nổi lên một tầng nhỏ, nó khiến anh hào hứng giơ máy ra chụp lia lịa."
+      },
+      {
+        "type": "para",
+        "text": "Buổi chiều, anh được một nhóm thanh niên Dao đỏ mời vào homestay. Họ không chỉ nói tiếng phổ thông rất \" sõi\" mà trình độ nói tiếng Anh cũng rất trôi chảy. Họ cười giòn và hồ hởi kể về dự án du lịch cộng đồng mà họ đang xây dựng: \"Ngày trước tụi em bỏ làng, bỏ bản đi làm thuê ở mấy khu công nghiệp ở Bắc Ninh đây. Giờ thì không. Bố em bảo quê hương giờ đang phát triển lắm, mình phải về cùng xây dựng nó chứ.\" Lâm chụp họ giữa ánh nắng xiên qua mái hiên; trong mắt họ, anh thấy niềm tin vào mãnh liệt vào tương lai. Điều đó khiến nhận thức của anh lần nữa được đổi mới."
+      },
+      {
+        "type": "para",
+        "text": "Hôm sau, Lâm thức dậy với sự khoan khoái, anh đã không chờ nổi mà muốn lao ra ngoài ngay. Không khí ở đây thật trong lành biết bao, không như trên Hà Nội đông đúc đến nghẹt thở. Phải chăng cứ ở mãi như này thì còn gì bằng. Nhưng không, chỉ còn hôm nay nữa thôi, mai anh lại phải trở về trường rồi. Nào, hãy để anh dùng quãng thời gian còn lại để hết mình với mảnh đất này đây."
+      },
+      {
+        "type": "para",
+        "text": "Anh đi đến Y Tý - mảnh đất nổi tiếng với những nét đẹp truyền thống đậm đà bản sắc dân tộc. Tại đây Lâm gặp một người thiếu nữ mặc trang phục Hmông có vô số hoa văn cầu kì và phức tạp ấy mà lại vô cùng hài hoà với người mặc lên nó. Cô có đôi mắt trong đến lạ, nhìn vào ấy, trong lòng anh giật mình thốt lên: \" Đây rồi! Chính là đây\". Thứ nghệ thuật mang nét mộc mạc khiến anh khó lòng rời mắt nổi. Lâm nhanh chóng tiến lên phía trước"
+      },
+      {
+        "type": "para",
+        "text": "\" Em ơi, em có thể làm mẫu ảnh cho anh được chứ?\""
+      },
+      {
+        "type": "para",
+        "text": "\" Dạ? Em á?\" Vẻ mặt cô tràn ngập sự kinh ngạc nhưng rất nhanh biểu cảm trên khuôn mặt đã thay thế bằng một nụ cười tươi.\" Dạ được ạ!\""
+      },
+      {
+        "type": "para",
+        "text": "Ánh nắng vàng chiếu rọi trên đỉnh đầu, từ dâu tới một vài cơn gió nhẹ lặng lẽ lay động mái tóc em. Tất cả đều tạo nên một khung cảnh tuyệt đẹp, chưa bao giờ Lâm thấy cảm hứng trong mình dâng trào bất tận như khi anh về với quê hương Lào Cai này."
+      },
+      {
+        "type": "para",
+        "text": "Đêm cuối, anh nghỉ lại ở một nhà tốt bụng, giữa cái lạnh thấu xương anh cùng gia đình ấy ngồi quây bên đống lửa, bên dưới lớp than đỏ rực là những tầng tro đang bao lấy mấy củ khoai. Họ nói về đủ thứ chuyện, thật mới mẻ và độc đáo làm sao, điều đó khiến anh cười không ngớt. Không những thế, anh còn được trải nghiệm cảm giác rùng rợn và sợ hãi khi nghe họ kể về chuyện ma của dân tộc. \"Tất cả đều vô cùng đáng giá\" đó là suy nghĩ của anh trong chuyến thăm lần này. Đêm nay, Lâm trằn trọc không sao chợp mắt nổi, lần đầu tiên anh thấy quyết định của mình bị lung lay. Những hình ảnh của mảnh đất, khung cảnh và con người của Lào Cai cứ thi nhau hiện ra trước mắt anh. Như có một giọng nói trong lòng nhắc anh đừng bao giờ quên đi cội nguồn của mình."
+      },
+      {
+        "type": "para",
+        "text": "Sáng hôm sau, dù có mang trong mình sự tiếc nuối vô hạn, Lâm vẫn phải lên đường. Bầu trời như rộng hơn. Anh mang theo vài món đặc sản trong ba lô định bụng sẽ chia sẻ cho những bạn trên đó để họ cùng biết thêm về đặc sắc vùng cao, không nặng, nhưng khiến anh thấy mình có gốc, có rễ. Và có một nơi anh nhớ đủ nhiều để giữ lại một chút gì đó cho riêng mình."
+      },
+      {
+        "type": "para",
+        "text": "Bộ ảnh của Lâm hoàn thành với tên gọi: \"Giữa những tầng mây quê nhà.\" Trong buổi triển lãm, khi những bức ảnh về Lào Cai của anh được trưng lên, cả khán phòng tràn ngập tiếng tán thưởng. Thầy hướng dẫn chỉ nói một câu:"
+      },
+      {
+        "type": "para",
+        "text": "- \"Rất tốt! Em không chỉ ghi lại sự phát triển, em đã chụp được chính mình.\""
+      },
+      {
+        "type": "para",
+        "text": "- \"Thầy ơi, em quyết định sau khi tốt nghiệp sẽ quay trở về Lào Cai ạ.\""
+      },
+      {
+        "type": "para",
+        "text": "Thầy vỗ vai anh, mỉm cười: \"Được rồi, thầy tôn trọng quyết định của em.\" Dù phía trước còn nhiều hành trình, Lâm biết rằng ở cuối mỗi đoạn đường, khi ngẩng đầu nhìn những tầng mây, anh sẽ nhớ về nơi bắt đầu. Một vùng đất đã chứng kiến anh được sinh ra, đợi anh đủ trưởng thành để trở lại."
+      }
+    ]
+  },
+  {
+    "id": "bk-khong-the-cuon-troi",
+    "slug": "khong-the-cuon-troi",
+    "title": "Không thể cuốn trôi",
+    "genre": "Truyện ngắn",
+    "synopsis": "A Minh - một chàng trai vùng cao, sinh ra và lớn lên trong một bản nhỏ nằm trên triền núi Sa Pa. Tuổi thơ của Minh gắn liền với những buổi sáng sương phủ trắng bản làng,…",
+    "coverTemplate": "xanh-ngoc",
+    "coverImage": "",
+    "effect": "birds",
+    "hearts": 0,
+    "votes": 0,
+    "status": "published",
+    "reviewNote": "Tác phẩm dự thi cuộc thi “Lào Cai - Vươn tới tương lai” — Trường PT Dân tộc Nội trú THPT Lào Cai.",
+    "authorId": "u-nguyenhoangtu",
+    "createdAt": "2026-12-29",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Không thể cuốn trôi"
+      },
+      {
+        "type": "dropcap",
+        "text": "A Minh - một chàng trai vùng cao, sinh ra và lớn lên trong một bản nhỏ nằm trên triền núi Sa Pa. Tuổi thơ của Minh gắn liền với những buổi sáng sương phủ trắng bản làng, tiếng gà gáy vọng từ thung lũng, và bước chân cha mẹ gùi củi, làm rẫy trên những bậc ruộng bậc thang. Cuộc sống nơi đây nghèo khó, mùa mưa bão thường đe dọa cuốn trôi nương ngô, ruộng lúa, nhưng trong ánh mắt của người dân bản vẫn luôn sáng lên niềm kiên cường. Minh lớn lên giữa cái nghèo dai dẳng ấy, đôi bàn tay chai sần từ nhỏ đã quen với đất và nương, nhưng trong lòng cậu vẫn nuôi một khát vọng: sống mạnh mẽ, không để số phận vùng cao níu chân mình."
+      },
+      {
+        "type": "para",
+        "text": "Cuối năm ấy, miền Bắc hứng chịu một siêu bão dữ dội. Tin tức về bão lan khắp nơi, khiến người dân từ đồng bằng đến thành phố đều bất an. Ở đô thị, người ta lo ngại cảnh ngập lụt, nước dâng tràn vào nhà cửa, đường phố biến thành sông. Còn ở vùng núi cao như bản của Minh, nỗi sợ lại khác: sạt lở đồi, lũ quét, lũ ống có thể ập xuống bất cứ lúc nào, cuốn trôi cả nương ngô, ruộng lúa và những mái nhà gỗ nhỏ bé. Không khí trong bản trở nên nặng nề, từng cơn gió rít qua khe núi như lời cảnh báo của thiên nhiên. Người dân nhìn nhau, ánh mắt thấp thỏm, bởi ai cũng hiểu rằng một khi bão đã chạm tới núi rừng, hậu quả sẽ khôn lường."
+      },
+      {
+        "type": "para",
+        "text": "Nhà Minh không có tivi, sóng điện thoại lại chập chờn, nên cậu gần như không biết gì về tình hình bão đang hoành hành khắp miền Bắc. Sáng hôm ấy, mưa nặng hạt hơn, gió thổi mạnh hơn, nhưng Minh vẫn khoác chiếc áo cũ, mang theo dao và chiếc gùi tre lên đồi săn thú rừng, hái thảo mộc như bao ngày. Núi rừng quen thuộc, nhưng trong tiếng gió rít và mưa xối, dường như đang ẩn giấu một điều gì đó bất thường mà Minh chưa kịp nhận ra. Bất ngờ, mặt đất dưới chân Minh rung lên dữ dội. Từ xa vọng lại tiếng ầm ầm như núi đang gãy, từng khối đất đá đổ xuống thành một trận sạt lở kinh hoàng. Minh giật mình, tim đập thình thịch, mắt nhìn về phía thung lũng. Khói bụi mù mịt, cây cối bị cuốn đi như những chiếc que nhỏ bé. Trong khoảnh khắc ấy, Minh hoảng hốt nghĩ đến cha mẹ và bản làng. Nhưng rồi cậu nhận ra nơi sạt lở nằm xa bản mình, chưa ảnh hưởng trực tiếp. Dẫu vậy, nỗi lo vẫn dấy lên trong lòng, như một bóng mây đen phủ kín. Minh vội vã quay xuống núi, bước chân nặng trĩu, chỉ mong gia đình và bà con được bình an trước cơn thịnh nộ của thiên nhiên. Tối đến, Minh ngồi bên bếp lửa, ngọn lửa nhỏ hắt bóng lên vách gỗ cũ. Ngoài kia, gió rít qua khe núi như tiếng hú dài, khiến lòng cậu bồn chồn không yên. Không có sóng điện thoại, không thể liên lạc với ai, Minh chỉ biết chắp tay cầu trời cho bản làng bình an. Trong đầu cậu, hình ảnh cha mẹ và những mái nhà nhỏ bé cứ hiện lên, khiến tim nặng trĩu."
+      },
+      {
+        "type": "para",
+        "text": "Sáng hôm sau, Minh vẫn cố tiếp tục công việc thường ngày. Nhưng khi đang bước trên triền đồi, bất ngờ mặt đất rung chuyển, cả mảng đất dưới chân sạt xuống. Minh hoảng hốt, cơ thể rơi theo dòng đất đá, trong khoảnh khắc chỉ kịp đưa tay bám vào một cành cây. Bàn tay rớm máu, tim đập dồn dập, cậu treo lơ lửng giữa khoảng không, cảm nhận rõ rệt sự mong manh của sự sống. Chưa kịp hoàn hồn, lũ quét đã tràn qua bản. Nước đục ngầu cuốn theo đất đá, cây cối, tiếng người la hét hòa cùng tiếng trâu bò chạy loạn. Minh lao xuống, không kịp nghĩ cho bản thân. Cậu dùng dây thừng buộc vào thắt lưng, buộc vào một tảng đá chắc chắn rồi nhảy vào dòng nước dữ. Từng người một, Minh dìu lên gò cao, đôi tay rát bỏng, cơ thể rã rời nhưng ánh mắt vẫn kiên định. Trong khoảnh khắc ấy, cậu chỉ có một ý nghĩ: phải cứu người, phải giữ lấy sự sống cho bản làng. Nhờ sức khỏe và tinh thần thương thân thương ái, Minh cứu được nhiều người dân. Nhưng khi quay về tìm gia đình, cậu chỉ thấy căn nhà gỗ đã bị cuốn trôi, tiếng gọi cha mẹ lạc trong tiếng nước siết vô vọng. Minh quỵ xuống bên bờ nước, đôi mắt bỗng trống rỗng. Nỗi đau mất mát dội vào tim như nhát dao lạnh. Cậu đã cứu được bao nhiêu người, nhưng không thể cứu chính những người thân yêu nhất của mình."
+      },
+      {
+        "type": "para",
+        "text": "Sau thảm họa đó, Minh như người bị rút hết sinh lực, sống khép mình, ít nói, tránh tiếp xúc với mọi người. Mỗi lần nghe tiếng mưa rơi trên mái nhà, cậu lại giật mình, tim đập nhanh như thể lũ quét đang trở lại. Nhưng một đêm, khi đi qua khu rừng, tiếng trẻ con kêu cứu lại vang lên, xé toang sự im lặng. Bản năng trỗi dậy, Minh không kịp nghĩ ngợi, lao vào dòng nước lạnh. Nước xiết quất vào người, bùn đất bám đầy chân tay, nhưng cậu vẫn gắng sức lội đi. Cuối cùng, Minh tìm thấy một đứa trẻ đang chới với, chính là con trai của người bạn thân đã mất trong trận lũ trước. Minh ôm chặt lấy nó, kéo ra khỏi dòng nước, hơi thở gấp gáp nhưng ánh mắt kiên định. Trong khoảnh khắc ấy, Minh hiểu rằng dù bản thân mang nỗi đau không thể xóa, cậu vẫn không thể bỏ mặc sự sống của người khác. Sau những ngày kinh hoàng, Minh cùng bà con còn sống sót được di dời tới một khu vực an toàn để tạm trú. Dưới những mái nhà tạm dựng vội, tiếng trẻ con khóc xen lẫn tiếng gió rít, ai cũng mang trong lòng nỗi sợ hãi chưa kịp nguôi. Minh ngồi lặng, đôi mắt vẫn ám ảnh bởi dòng nước dữ, nhưng bàn tay anh chưa bao giờ thôi sẵn sàng nắm lấy người khác khi cần."
+      },
+      {
+        "type": "para",
+        "text": "Thế rồi, bão lại tiếp tục đổ bộ. Gió gào thét, mái tôn rung bần bật, từng cơn mưa quất vào vách nhà như roi da. Trong khoảnh khắc hỗn loạn ấy, một đứa trẻ vô tình chạy ra ban công, tiếng cười ngây thơ chưa kịp dứt thì thân hình nhỏ bé bị gió cuốn nhấc bổng lên. Tiếng hét thất thanh vang khắp căn nhà. Không kịp nghĩ, Minh lao ra giữa mưa bão. Gió quất vào mặt, nước mưa xối xuống người, nhưng anh vẫn vươn tay chộp lấy chân đứa trẻ. Cả cơ thể anh chao đảo, tưởng như sẽ bị cuốn đi cùng cơn gió dữ. Trong giây phút sinh tử, bà con trong nhà đồng loạt lao tới, nắm chặt lấy Minh, kéo anh và đứa trẻ vào trong. Khi cánh cửa đóng sập lại, mọi người ôm lấy nhau, thở dốc. Minh ngồi bệt xuống nền, tay vẫn giữ chặt đứa trẻ run rẩy trong lòng. Ánh mắt anh đỏ hoe, nhưng sâu trong đó là sự kiên định: dù thiên tai có dữ dội đến đâu, anh cũng không thể để một sinh mạng nhỏ bé bị cuốn đi trước mắt mình."
+      },
+      {
+        "type": "para",
+        "text": "Bão vừa tan, nhưng lũ lụt lại dâng lên, cuốn theo đất đá, cây cối, mọi thứ trên đường. Khu phố - nơi Minh tạm trú chìm trong cảnh hoang tàn. Khi đội công an nhân dân mang hàng tiếp tế đến, Minh không ngồi yên. Anh xin đi theo, đôi mắt ánh lên sự quyết tâm: nếu còn sức, anh phải góp phần cứu người. Trong lúc cứu nạn, giữa tiếng nước gầm và tiếng người hô hoán, Minh bất chợt nghe thấy tiếng khóc lớn của trẻ con, xen lẫn tiếng kêu thất thanh của một người phụ nữ. Âm thanh ấy như mũi dao xuyên vào tim, khiến Minh không thể chờ đợi. Không kịp báo cho đội cứu hộ, anh tự mình lần theo tiếng khóc, lao qua dòng nước xiết."
+      },
+      {
+        "type": "para",
+        "text": "Trước mắt Minh là một ngôi nhà ngập nửa thân, nơi lan can gỗ mục, một cặp mẹ con đang cố bám chặt để không bị cuốn trôi. Người mẹ kiệt sức, đứa trẻ khóc nấc, đôi tay nhỏ bé run rẩy. Minh không nghĩ ngợi, trèo lên mái, vươn tay kéo họ lên cao. Trong lúc gắng sức, chân anh vô tình trượt vào một mảnh kim loại nhọn, đâm sâu vào thịt. Máu hòa cùng nước lũ, đau buốt đến tận óc. Nhưng Minh mặc kệ. Anh nghiến răng, đôi tay run rẩy nhưng vẫn siết chặt, kéo hai mẹ con lên khỏi dòng nước. Khi họ đã an toàn trên mái nhà, Minh mới hét lớn gọi đội cứu hộ đến. Đôi mắt anh nhòe đi vì mưa và máu, nhưng trong ánh nhìn vẫn sáng lên một niềm tin: dù thân thể rách nát, anh không thể bỏ mặc sự sống trước mắt mình. Khi thiên tai tạm lắng, Minh quyết định quay trở lại nơi rừng núi - quê ngoại của cậu. Anh mong tìm chút bình yên giữa những triền đồi quen thuộc, nơi tuổi thơ từng gắn bó. Nhưng chỉ ở được một ngày, đất trời lại nổi cơn dữ. Một quả đồi bất ngờ sạt xuống, cuốn trôi cả một ngôi nhà. Tiếng người hô hoán vang khắp bản, ai nấy đều đứng nhìn trong hoảng loạn. Chỉ có Minh, mang trong mình nỗi đau mất gia đình và ám ảnh từ những trận lũ trước, không chần chừ. Anh lao mình vào dòng đất đá, đôi tay quờ quạng, đôi chân rớm máu, chỉ khao khát kéo được ai đó ra khỏi tử thần. Trong khoảnh khắc ấy, Minh không còn nghĩ đến bản thân, chỉ còn tiếng gọi của lòng nhân ái thúc giục. Một hồi sau, đất chỗ đó lại sạt xuống lần nữa. Tiếng đất đá vỡ tung, tiếng người hét thất thanh. Nhưng không ai thấy Minh quay về. Chỉ có một đứa trẻ òa khóc chạy ra từ đống đổ nát, đôi mắt hoảng loạn nhưng thân thể còn nguyên vẹn. Người dân lặng đi, hiểu rằng chính Minh đã trao sự sống cho đứa trẻ bằng chính mạng sống của mình."
+      },
+      {
+        "type": "para",
+        "text": "Câu chuyện về Minh lan khắp bản, rồi vượt ra khỏi núi rừng. Người ta nhắc đến anh không chỉ như một chàng trai vùng cao, mà như biểu tượng của tình thương và lòng quả cảm. Bởi dù thiên tai có thể cuốn trôi tất cả, nhưng không thể cuốn đi lòng nhân ái và khát vọng sống của con người."
+      }
+    ]
+  },
+  {
+    "id": "bk-lang-nu-ngay-tro-ve",
+    "slug": "lang-nu-ngay-tro-ve",
+    "title": "Làng Nủ - ngày trở về",
+    "genre": "Truyện ngắn",
+    "synopsis": "Giữa những dải núi xanh bất tận của tỉnh Lào Cai, nơi mây trắng quấn quýt bên sườn đồi có một ngôi làng nhỏ bình yên như nét chấm mềm trên bức tranh núi rừng. Ngôi làng ấy…",
+    "coverTemplate": "troi-som",
+    "coverImage": "",
+    "effect": "butterflies",
+    "hearts": 0,
+    "votes": 0,
+    "status": "published",
+    "reviewNote": "Tác phẩm dự thi cuộc thi “Lào Cai - Vươn tới tương lai” — Trường PT Dân tộc Nội trú THPT Lào Cai.",
+    "authorId": "u-nguyenquynhdiep",
+    "createdAt": "2026-12-29",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Làng Nủ - ngày trở về"
+      },
+      {
+        "type": "dropcap",
+        "text": "Giữa những dải núi xanh bất tận của tỉnh Lào Cai, nơi mây trắng quấn quýt bên sườn đồi có một ngôi làng nhỏ bình yên như nét chấm mềm trên bức tranh núi rừng. Ngôi làng ấy mang tên Làng Nủ, nằm dưới chân núi Voi sừng sững. Ở đó có một cô bé tên An Nhiên, sinh ra giữa mùa xuân, khi những nương ngô còn đọng sương lấp lánh dưới ánh bình minh. An Nhiên lớn lên cùng mùi khói bếp, tiếng chày giã bánh dày, những ngày theo mẹ lên nương và những buổi chiều bắt cá dưới suối. Với An Nhiên, không nơi nào trên đời có thể đẹp bằng quê hương mình. Nhưng An Nhiên đâu biết rằng, phía sau những ngày bình yên tưởng như bất tận ấy, một bi kịch đang âm thầm chuẩn bị ập đến - nhanh đến mức chẳng ai kịp trở tay."
+      },
+      {
+        "type": "para",
+        "text": "Buổi tối sau khi ăn cơm xong, An Nhiên lại háo hức ngồi xem thời sự. Tối hôm đó, bản tin thời sự chiếu cảnh cơn bão YaGi khủng khiếp gây ra mưa lũ tàn phá nhiều vùng, ngoài trời cũng mưa xối xả như muốn nuốt trọn cả núi rừng. Ngồi ôm gối, An Nhiên lặng người trước những gia đình mất trắng sau bão, lũ, đôi mắt buồn buồn không rời khỏi màn hình, cô bé khẽ nói, giọng run run:"
+      },
+      {
+        "type": "para",
+        "text": "- Bố mẹ… mưa lũ đáng sợ thật. Con thấy người ta mất hết cả rồi."
+      },
+      {
+        "type": "para",
+        "text": "Mẹ nhìn cô, nhẹ nhàng xoa đầu:\n- Không sao đâu con, ở đây có bố mẹ. Con đừng sợ."
+      },
+      {
+        "type": "para",
+        "text": "Bố cũng thêm vào, giọng trấn an:\n- Thiên tai thì ghê thật, nhưng mình cẩn thận là được. Con yên tâm nhé."
+      },
+      {
+        "type": "para",
+        "text": "Trở vào phòng, cô trằn trọc mãi không ngủ được, cứ như có điều gì bất an đang thì thầm ngay bên tai nhưng lại không sao diễn tả nổi. Đêm ấy, An Nhiên ngủ say nhưng không yên. Bản tin thời sự, mưa bão vẫn còn văng vẳng trong đầu. Bỗng một tiếng “Ầm!” vang rền khắp núi rừng. Nước từ thượng nguồn như thác dữ, ồ ạt tràn xuống, cuốn theo bùn, đá, cây cối và mọi thứ trên đường đi. Chưa kịp hiểu chuyện gì, An Nhiên thấy dòng nước sôi sùng sục tràn vào sân, xô cửa nhà bật tung, cuốn cả ngôi nhà gỗ lim cùng ao cá ra ngoài. “Bố mẹ! Con đây!” – cô bé hét to, đôi tay bấu víu vào cột nhà còn sót lại, nhưng nước cuốn mạnh đến mức cô bị nhấc lên, trôi đi theo dòng lũ. Bên cạnh, tiếng bố mẹ gọi tên cô khàn đặc, giọng đầy tuyệt vọng: “An Nhiên! Giữ chặt! Con phải sống!” Trong vài giây hỗn loạn, bố mẹ lao vào ôm lấy cô, dồn hết sức lực ra ngoài, chống lại dòng nước dữ. Nhưng dòng nước quá mạnh, bùn đá nhấn chìm họ ngay trước mắt An Nhiên. Cô bé bị cuốn đi, lảo đảo giữa dòng lũ, nhưng may mắn bám vào một thân cây lớn, xoay người né các tảng đá và cành cây đang lao tới. An Nhiên bám chặt vào thân cây, cơ thể run rẩy, nước bùn ập vào mặt, va vào người đau nhói. Dòng lũ cuốn qua xoáy mạnh, cô bé cố gắng giữ lấy từng nhịp thở, nhưng sức lực dần cạn kiệt. Mắt cô mờ đi, tay bám cột cây tưởng chừng như sẽ không còn giữ nổi, và cuối cùng, cơ thể bé nhỏ kiệt sức, ngã lịm trên thân cây, mặc cho lũ cuốn."
+      },
+      {
+        "type": "para",
+        "text": "Khi tỉnh lại, An Nhiên thấy mình đang nằm trên giường bệnh, trong căn phòng sáng trưng, êm ấm. Cô bé run rẩy, cơ thể vẫn còn mệt lả, nhưng nhận ra mình vẫn còn sống. Ngoài cửa sổ, ánh sáng ban mai len qua rèm, nhìn ra khung cảnh yên bình lạ lùng, khác hẳn với đêm kinh hoàng vừa qua. Ký ức bỗng trỗi dậy: tiếng bố mẹ hét gọi tên cô, đôi tay họ bám lấy cô rồi bị dòng nước dữ cuốn đi. Cô nhận ra bố mẹ có lẽ đã không còn nữa. Những ngày sau đó, An Nhiên trở nên trầm lặng, dường như mất hồn, chỉ còn ám ảnh tiếng nước đêm hôm ấy. Dù được các y tá, bác sĩ trong bệnh viện quan tâm, cô vẫn thu mình lặng lẽ, không phản ứng, khiến mọi người lo sợ."
+      },
+      {
+        "type": "para",
+        "text": "Một buổi chiều, khi ánh nắng yếu ớt len qua khung cửa sổ bệnh viện, cô y tá trẻ tên Diệp ngồi cạnh giường, giọng dịu dàng:\n- An Nhiên, con có muốn kể với cô về bố mẹ không? Cô biết con đang rất buồn, nhưng nếu giấu đi, nỗi đau sẽ càng nặng nề hơn."
+      },
+      {
+        "type": "para",
+        "text": "An Nhiên chỉ lặng im, đôi mắt vẫn nhìn ra cửa sổ, cố che đi dòng lệ. Cô Diệp không ép, chỉ nhẹ nhàng đặt tay lên tay em:\n- Con biết bố mẹ yêu con lắm, và con cũng mạnh mẽ hơn con nghĩ. Hãy tin cô, nếu con muốn, chúng ta có thể cùng nhau nhớ về bố mẹ, không phải để buồn nữa mà để họ vẫn sống trong con."
+      },
+      {
+        "type": "para",
+        "text": "Lời nói ấy như ánh sáng le lói trong bóng tối, khiến An Nhiên run run. Cô bé khẽ nhắm mắt, cảm nhận hơi ấm từ bàn tay Diệp, và lần đầu tiên sau nhiều ngày, một tiếng thở dài trôi ra: nhẹ nhõm, vừa đau vừa dịu. Đêm hôm ấy, An Nhiên nằm yên trong chăn, không khóc nữa, nhưng trong lòng bắt đầu chớm nhen nhóm một điều gì đó: hy vọng. Dù bố mẹ chưa trở lại, nhưng cô biết, mình vẫn còn một lý do để sống, để bước tiếp."
+      },
+      {
+        "type": "para",
+        "text": "Hai hôm sau, đội cứu hộ báo tin đã tìm thấy bố mẹ cô rồi tổ chức tang lễ cho bố mẹ cô bé thật đơn sơ. An Nhiên nghĩ thầm trong đầu “Đến cuối cùng… bố mẹ cũng không thể có cho mình một nơi yên nghỉ trọn vẹn”. Họ chôn bố mẹ cô ở một gò đất cao tạm an toàn, gần một khóm tre già – nơi tiếng gió thổi nghe như một lời ru buồn. Sau lễ chôn cất, An Nhiên ngồi một mình trước hai nấm mộ mới đắp. Cô khẽ nói, giọng yếu ớt:\n- Bố mẹ ơi… con ở đây… con sẽ cố sống tốt, để bố mẹ không phải lo nữa… bố mẹ yên tâm nhé…"
+      },
+      {
+        "type": "para",
+        "text": "Đúng lúc ấy, một con bướm trắng và một con bướm đen bay tới, nhẹ nhàng đáp xuống mu bàn tay cô, rồi đập cánh khẽ khàng như một cái chạm an ủi. An Nhiên sững lại. Gió thổi qua, khóm tre xào xạc như tiếng ai đang gọi tên cô thật nhẹ. Cô mỉm cười, đôi mắt còn ngấn lệ: “Con biết… bố mẹ vẫn ở đây với con.”. Con bướm lại bay một vòng trước mặt cô, rồi chậm rãi rời đi, để lại một cảm giác ấm áp lan khắp lồng ngực – như vòng tay mà cô tưởng rằng mình đã mất mãi mãi."
+      },
+      {
+        "type": "para",
+        "text": "Sau ngày đó, An Nhiên trở về bệnh viện, nhưng lần này ánh mắt cô không còn u tối như trước nữa. Nhìn bản tin thời sự chiếu số người mất tích và thiệt mạng trong cơn lũ, cô cảm thấy nỗi đau vẫn còn, nhưng không còn khiến cô tuyệt vọng. Thay vào đó, một quyết tâm âm thầm nảy nở: cô phải sống, phải trưởng thành, và mang hy vọng trở lại cho ngôi làng bé nhỏ nơi cô sinh ra. Họ hàng muốn cô bé theo họ lên thành phố sống cùng để chăm sóc, nhưng cô khẽ lắc đầu từ chối vì cô không muốn bỏ rơi ngôi làng ở đây, quyết tâm xây dựng lại Làng Nủ."
+      },
+      {
+        "type": "para",
+        "text": "Ngôi làng dần được phục dựng nhờ sự giúp đỡ của nhiều người hảo tâm. An Nhiên chứng kiến căn nhà mới của mình dựng xong, với tấm biển: “Nhà của An Nhiên – để em có nơi bắt đầu lại.” Cô nhận ra Làng Nủ sống lại, và mình cũng vậy. Nhiều năm trôi qua như một cái chớp mắt. Từ cô bé ướt sũng bùn đất được cứu trong cơn lũ kinh hoàng năm ấy, An Nhiên giờ đã trở thành một thiếu nữ mạnh mẽ, trầm tĩnh và đầy quyết tâm. Sau khi tốt nghiệp cấp ba, cô thi đỗ vào khoa Du lịch - Quản lý văn hoá của một trường đại học lớn. Ai cũng bất ngờ khi thấy cô bé của Làng Nủ ngày nào nay lại chọn con đường ấy, nhưng chỉ có An Nhiên hiểu rõ hơn ai hết: Cô muốn đưa Làng Nủ sống lại một lần nữa - theo cách đẹp đẽ nhất. Trong những năm học đại học, An Nhiên cố gắng gấp đôi người khác. Cô tham gia các câu lạc bộ, các chuyến đi thực tế, tự học thêm nhiếp ảnh, học kể chuyện văn hoá, học cách tổ chức tour, thậm chí còn xin thực tập ở các khu du lịch cộng đồng nổi tiếng để hiểu rõ cách vận hành. Và khi tấm bằng tốt nghiệp nằm gọn trong tay, An Nhiên không do dự một giây nào - cô trở về Làng Nủ. Ngày trở về, làng đã khác xưa nhiều. Cô biết: mọi thứ mới chỉ bắt đầu. An Nhiên bắt đầu đến từng nhà, trò chuyện cùng bà con, hướng dẫn họ cách đón khách, những cách để bản làng trở thành một khu du lịch. Hằng đêm, ánh đèn trong căn nhà nhỏ của cô vẫn sáng đến khuya. Nhờ sự kiên trì ấy, Làng Nủ dần khoác lên mình một diện mạo mới, ngày càng trở nên nổi tiếng, mỗi năm hàng chục nghìn lượt khách tới tham quan. Từ đó, đời sống người dân được cải thiện đáng kể. Trẻ em được đi học đầy đủ. Người lớn có công việc ổn định. Ngôi làng từng bị lũ xóa sổ, giờ trở thành điểm sáng của du lịch cộng đồng."
+      },
+      {
+        "type": "para",
+        "text": "Một buổi chiều, An Nhiên đi dọc con dốc nhỏ dẫn lên ngọn đồi nơi bố mẹ đang yên nghỉ. Mộ đã được lát đá sạch sẽ, trồng thêm vài khóm cúc trắng mà cô chăm hằng tuần. Ngồi xuống, cô vuốt nhẹ mặt đất, giọng thì thầm: “Bố mẹ à…hôm nay làng mình đông lắm. Khách tới nhiều lắm. Ai cũng khen đẹp, khen bình yên. Con làm được rồi… bố mẹ có thấy không?”"
+      },
+      {
+        "type": "para",
+        "text": "Gió chiều bỗng nổi lên, mang theo hương hoa rừng dìu dịu. An Nhiên nhìn theo những chú bướm đang bay lượn trên bầu trời đỏ rực, mắt bỗng long lanh nhưng không còn đau nữa - chỉ còn lại một sự ấm áp, tràn đầy. Cô đứng lên, phủi nhẹ bụi đất trên đầu gối, hít một hơi thật sâu. Dưới chân đồi, Làng Nủ lung linh trong ánh nắng cuối ngày, đẹp như một giấc mơ vừa hồi sinh. Tiếng trẻ con cười vang, tiếng ai đó gọi tên cô, tiếng bước chân của những vị khách đang chờ người hướng dẫn của họ. “Bố mẹ ơi… Làng Nủ sống lại rồi. Và con cũng vậy.” Rồi cô chạy xuống đồi, hòa vào những âm thanh sống động của ngôi làng - nơi đã cướp đi tuổi thơ cô, nhưng cũng chính là nơi nuôi dưỡng cô lớn lên lần thứ hai."
+      }
+    ]
+  },
+  {
+    "id": "bk-lao-cai-manh-dat-toi-yeu",
+    "slug": "lao-cai-manh-dat-toi-yeu",
+    "title": "Lào Cai - mảnh đất tôi yêu",
+    "genre": "Thơ",
+    "synopsis": "Trong bao la bao la nắng gió Lào Cai tôi ở đó Xưa xa đồi núi đất quanh co Bạt ngàn hương nắng tinh thần mới Lào Cai ơi cao vời vợi Có việc chi ta không thể làm Dân tôi ý…",
+    "coverTemplate": "giay-kraft",
+    "coverImage": "",
+    "effect": "rainbow",
+    "hearts": 0,
+    "votes": 0,
+    "status": "published",
+    "reviewNote": "Tác phẩm dự thi cuộc thi “Lào Cai - Vươn tới tương lai” — Trường PT Dân tộc Nội trú THPT Lào Cai.",
+    "authorId": "u-nhatminh",
+    "createdAt": "2026-12-29",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Lào Cai - mảnh đất tôi yêu"
+      },
+      {
+        "type": "poem",
+        "text": "Trong bao la bao la nắng gió\nLào Cai tôi ở đó\nXưa xa đồi núi đất quanh co\nBạt ngàn hương nắng tinh thần mới\nLào Cai ơi cao vời vợi\nCó việc chi ta không thể làm\nDân tôi ý chí dài miên man\nTừ Hoàng Liên Sơn qua thành phố lớn\nĐường ta đi,chân ta đặt đến\nKhắp muôn nơi ta tự hào người Lào Cai\n\nDân Lào Cai một nắng sương mai\nYêu quê hương\nYêu bản sắc dân tộc\nDưới ánh hồng của trời cao đất nước\nLào Cai tôi lại tiến thêm một bước vươn mình cao xa\nDân Lào Cai vốn dĩ hiền hòa\nTình chan chất câu ca ngôn ngữ nói\nNói lên rằng bản sắc là tất cả\nTrăm dặm xa cũng không bằng trở về\nLào Cai tôi là con đường kinh tế\nKhắp bốn bể giao thoa nền văn hóa\nTôi đi và đi trăm đất lạ\nThấy nơi đây vẫn đáng để quay về\n\nLào Cai ơi có điểm dừng không thế?\nMãi phát triển với nghìn gió trăm hoa\nDân tôi no, họ hạnh phúc\nBao điệp trùng khăn khó cũng vượt qua\nTia sáng tỏa qua niềm tin mới\nLà những khu công nghiệp rợp trời\nLà cửa khẩu\nTa đang đặt chân tới\nTim loạn nhịp nghe theo tiếng gọi mời\nTa tới chơi cùng ruộng lúa bậc thang\nDạo bước quanh thiên nhiên bạt ngàn\nTa say mê chợt cất tiếng hát:\n“Lào Cai ơi tôi yêu nhất thế gian”\nVì tôi biết thế gian có muôn màu\nNhưng chẳng ai bị bỏ lại phía sau\nTa yêu,ta thương lấy một màu\nCho gam ấy có tinh thần phấn đấu\n\nThế đấy! Tôi yêu có vậy thôi\nYêu con người điệp non đồi đồi\nYêu quê hương,yêu tất thảy những cái mới\nBao phương trời Lào Cai vẫn trong tôi!"
+      }
+    ]
+  },
+  {
+    "id": "bk-lao-cai-vuon-toi-tuong-lai",
+    "slug": "lao-cai-vuon-toi-tuong-lai",
+    "title": "Lào Cai - vươn tới tương lai",
+    "genre": "Thơ",
+    "synopsis": "Lào Cai rực sáng trời mây, Núi non mở lối, sông đầy phù sa. Ruộng bậc xanh ngắt bao la, Tiếng khèn vọng núi chan hòa tình thương. Phố trẻ sáng ánh công trường, Đường cao…",
+    "coverTemplate": "phuong-do",
+    "coverImage": "",
+    "effect": "fireflies",
+    "hearts": 0,
+    "votes": 0,
+    "status": "published",
+    "reviewNote": "Tác phẩm dự thi cuộc thi “Lào Cai - Vươn tới tương lai” — Trường PT Dân tộc Nội trú THPT Lào Cai.",
+    "authorId": "u-nguyenlinhdan",
+    "createdAt": "2026-12-29",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Lào Cai - vươn tới tương lai"
+      },
+      {
+        "type": "poem",
+        "text": "Lào Cai rực sáng trời mây,\nNúi non mở lối, sông đầy phù sa.\nRuộng bậc xanh ngắt bao la,\nTiếng khèn vọng núi chan hòa tình thương.\nPhố trẻ sáng ánh công trường,\nĐường cao tốc nối muôn phương giao hòa.\nChợ vùng rộn tiếng ngân nga,\nNgười vui xây dựng, nở hoa cuộc đời.\nEm đi giữa nắng vàng tươi,\nNghe trong tiếng gió vọng lời cha ông.\nHọc hành vun đắp ước mong,\nMai sau em sẽ góp công dựng đời.\nTừ miền biên viễn xa xôi,\nLào Cai vươn cánh – rạng ngời tương lai!"
+      }
+    ]
+  },
+  {
+    "id": "bk-lao-cai-hom-nay",
+    "slug": "lao-cai-hom-nay",
+    "title": "Lào Cai hôm nay",
+    "genre": "Thơ",
+    "synopsis": "Trên dải đất biên cương rực nắng Gió sông Hồng vẫn hát khúc ngàn xưa Từ nếp nhà sàn, từ ruộng bậc thang Lào Cai thức giấc – mang hồn thời đại mới Những ngọn núi vươn mình…",
+    "coverTemplate": "kem-nang",
+    "coverImage": "",
+    "effect": "sunbeams",
+    "hearts": 0,
+    "votes": 0,
+    "status": "published",
+    "reviewNote": "Tác phẩm dự thi cuộc thi “Lào Cai - Vươn tới tương lai” — Trường PT Dân tộc Nội trú THPT Lào Cai.",
+    "authorId": "u-giangthiva",
+    "createdAt": "2026-12-29",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Lào Cai hôm nay"
+      },
+      {
+        "type": "poem",
+        "text": "Trên dải đất biên cương rực nắng\nGió sông Hồng vẫn hát khúc ngàn xưa\nTừ nếp nhà sàn, từ ruộng bậc thang\nLào Cai thức giấc – mang hồn thời đại mới\nNhững ngọn núi vươn mình trong nhịp thở\nÁnh đèn đô thị nối sáng chân mây\nTiếng máy reo thay khúc hát cấy cày\nMỗi công trình là một trang sử mới\nĐường cao tốc trải dài như lụa\nCửa khẩu mở ra nhịp bước thương hồ\nCông nghệ số dệt giấc mơ mùa vụ\nKết nối biên cương, hội nhập bốn bề\nTrong ánh mắt tuổi trẻ đầy tin tưởng\nThấy khát vọng bay bổng trong tim\nBản làng cũ hoá thành khu khởi nghiệp\nGiấc mơ lớn không chỉ của riêng ai.\n\nTrên những miền núi gió bay ngang\nEm bước qua mây, chạm tới tri thức.\nĐôi chân trần chẳng ngại đường xa\nCặp sách cũ, vẫn chứa cả nghàn ước mơ.\n\nCó ai nghe thấy tiếng gọi mùa xuân?\nEm bước sang trang mới của cuộc đời\nKhông còn những ngày chân trần giá buốt\nMà là tia nắng xuyên qua lớp sương.\n\nNơi biên cương rực nắng!\nTrong những thung lũng nhỏ\nCó những ước mơ được viết lên\nNhững ước mơ sắt đá, rèn từ gian khó\n\nNhững đứa trẻ nơi biên cương\nCó trái tim đỏ rực như mặt trời\nGiản dị mà đẹp xinh hơn muôn ánh sao\nĐang viết tiếp giấc mơ vươn tới tương lai."
+      }
+    ]
+  },
+  {
+    "id": "bk-lao-cai-oi",
+    "slug": "lao-cai-oi",
+    "title": "Lào Cai ơi",
+    "genre": "Thơ",
+    "synopsis": "Lào Cai ơi… Ai gọi tên người từ thuở đất trời còn hoang mờ sương núi? Sông Hồng đỏ một đường gươm chia Việt – Trung hai ngả, Đỏ như máu những người đã ngã xuống giữ biên…",
+    "coverTemplate": "hong-dao",
+    "coverImage": "",
+    "effect": "petals",
+    "hearts": 0,
+    "votes": 0,
+    "status": "published",
+    "reviewNote": "Tác phẩm dự thi cuộc thi “Lào Cai - Vươn tới tương lai” — Trường PT Dân tộc Nội trú THPT Lào Cai.",
+    "authorId": "u-hangthimai",
+    "createdAt": "2026-12-29",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Lào Cai ơi"
+      },
+      {
+        "type": "poem",
+        "text": "Lào Cai ơi…\nAi gọi tên người từ thuở đất trời còn hoang mờ sương núi?\nSông Hồng đỏ một đường gươm chia Việt – Trung hai ngả,\nĐỏ như máu những người đã ngã xuống giữ biên cương,\nMảnh đất từng run lên dưới vó ngựa quân thù,\nGiờ đứng thẳng, kiêu hùng như đá Hoàng Liên không cúi đầu trước bão.\n\nHỡi Lào Cai – trái tim tôi đã khắc tên người lên từng nhịp đập!\nTiếng khóc đầu tiên hòa hơi thở rừng xanh,\nĐền Thượng một vầng linh khí soi vào tuổi thơ tôi sáng lửa\nFansipan vươn lưng lên trời cao, đội ngàn mây trắng.\n\nLào Cai ơi…\nRuộng bậc thang của người hôm nay như trăm ngàn sóng lúa\nMù Cang Chải vòng cung vàng rực, ôm tròn cả một bầu trời no ấm,\nNhững người lao động kìa – vai nặng nương ngô mà mắt vẫn sáng\nBởi họ biết: đất này chỉ đẹp khi có bàn tay người giữ.\n\nVà hôm nay…\nTôi yêu Lào Cai trong dáng đứng mới của ngày mai:\nThành phố sáng lên từ đêm sương, như một ngôi sao giữa núi rừng.\nMỗi con đường mở ra như mạch máu mới của quê hương,\nDẫn bước chúng ta tới tương lai rộng lớn.\n\nLào Cai ơi…\nDẫu mai này sánh vai cùng bè bạn năm châu,\nNgười vẫn giữ nguyên hồn mình – trong trẻo, mạnh mẽ, bền như đá núi.\nSông Hồng vẫn đỏ, như mang cả giấc mơ đi về cùng mùa,\nVà con người nơi đây vẫn một lòng hướng về nguồn cội,\nMang theo khát vọng vươn lên\nNhư dải mây trắng bay mãi trên đỉnh Fansipan sáng ngời…"
+      }
+    ]
+  },
+  {
+    "id": "bk-mua-xuan-me-cho",
+    "slug": "mua-xuan-me-cho",
+    "title": "Mùa xuân mẹ chờ",
+    "genre": "Truyện ngắn",
+    "synopsis": "\"Đẹp quá à! Trông cứ như mây dưới đất ý\". Bé Ly nói với mẹ mình trong khi mắt vẫn còn dán chặt vào cánh rừng phía trước. Cánh rừng với những chùm hoa lê nở bung trắng xóa…",
+    "coverTemplate": "xanh-ngoc",
+    "coverImage": "",
+    "effect": "birds",
+    "hearts": 0,
+    "votes": 0,
+    "status": "published",
+    "reviewNote": "Tác phẩm dự thi cuộc thi “Lào Cai - Vươn tới tương lai” — Trường PT Dân tộc Nội trú THPT Lào Cai.",
+    "authorId": "u-halinhngoc",
+    "createdAt": "2026-12-29",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Mùa xuân mẹ chờ"
+      },
+      {
+        "type": "dropcap",
+        "text": "\"Đẹp quá à! Trông cứ như mây dưới đất ý\". Bé Ly nói với mẹ mình trong khi mắt vẫn còn dán chặt vào cánh rừng phía trước. Cánh rừng với những chùm hoa lê nở bung trắng xóa cả một vùng trời, những bông hoa mỏng manh lay trong gió xuân, mang trong mình một mùi hương dìu dịu"
+      },
+      {
+        "type": "para",
+        "text": "- Đúng thật là rất đẹp từ những cành cây gai góc lại nở ra những bông hoa lê trắng ngần, trong trẻo, không tì vết. - Mẹ đáp lời nó"
+      },
+      {
+        "type": "para",
+        "text": "- Hay thật, thảo nào Mun cũng thích. Con thấy nó nhìn nãy giờ."
+      },
+      {
+        "type": "para",
+        "text": "- Vườn nhà bác Tâm trước cũng trồng một vườn lê nên ráng nó nhớ nhà cũ rồi. - Mẹ vừa nói vừa xoa đầu con Mun"
+      },
+      {
+        "type": "para",
+        "text": "Ngồi trước mái hiên, bé Ly cùng mẹ và cả Mun hòa mình vào tiết trời se lạnh buổi sớm xuân, ngắm nhìn khung cảnh hùng vĩ của núi rừng với những tán hoa lê trắng ngợp trời"
+      },
+      {
+        "type": "para",
+        "text": "Dương Ly-một cô bé 7 tuổi với đôi mắt to và mái tóc tém, sống trong một làng nhỏ cách không xa núi Hàm Rồng, nằm giữa một thung lũng rộng lớn cách biệt hẳn với bên ngoài. Muốn xuống chợ tỉnh, người dân trong làng thường phải đi một quãng đường rất xa và qua nhiều dốc đầy sỏi đá. Rất hiếm khi Ly được mẹ cho xuống chợ, cũng bởi thế mà mong ước được ra tỉnh lớn dần trong nó"
+      },
+      {
+        "type": "para",
+        "text": "Như mọi ngày, đến chập tối bé Ly lại cùng mẹ ngồi ăn tối dưới mái nhà gỗ ọp ẹp đã bị dột từ lâu. Họ cùng ăn cùng trò chuyện. Bữa ăn cơm chỉ vỏn vẹn một đĩa rau, mấy miếng thịt treo và ngô xay nhuyễn độn với vài củ sắn. Nó yêu mẹ, yêu những bữa cơm mẹ nấu và cả nhữ gì tối nhất mẹ luôn dành cho nó."
+      },
+      {
+        "type": "para",
+        "text": "- Mẹ! Nào lớn con đưa mẹ xuống tỉnh xây cho mẹ căn nhà thiệt là to nha. - Ly nói với mẹ"
+      },
+      {
+        "type": "para",
+        "text": "- Con chỉ cần học giỏi là mẹ yên tâm rồi."
+      },
+      {
+        "type": "para",
+        "text": "- Xùy, con vừa học giỏi vừa xây nhà cho mẹ."
+      },
+      {
+        "type": "para",
+        "text": "- Ha ha, Ly của mẹ được thế thì tốt quá. Được rồi, ăn cơm đi không lại nguội mất! mẹ nhìn nó âu yếm."
+      },
+      {
+        "type": "para",
+        "text": "Những tháng này yên bình cứ như vậy trôi qua, Dương Ly lớn lên từng ngày, mới đó con bé đã ra dánh thiếu nữ và đậu vào trường cấp 3 nó hằng mong ước. Lần đầu tiên nó đi xa, rời khỏi vòng tay ấm áp của mẹ để theo đuổi ước mơ. Dương Ly đã khóc rất nhiều, khóc vì mừng và cũng khóc vì không thể ở bên cạnh mẹ nữa."
+      },
+      {
+        "type": "para",
+        "text": "- Con nhớ mẹ lắm. -Nó nói, mắt nhìn lên trần nhà."
+      },
+      {
+        "type": "para",
+        "text": "- Ngoan, học tập thật giỏi, mẹ luôn lắng nghe con nên cứ gọi cho mẹ nếu con muốn. Giờ thì ngủ sớm để mai lên đường nào! - Mẹ nhẹ nhàng đáp lại."
+      },
+      {
+        "type": "para",
+        "text": "Và rồi, không lâu sau đó tiếng thở đều đặn vang lên, con bé đã chìm vào giấc ngủ.   Giữa màn đêm tĩnh mịch điểm vài tiếng tí tách của nước đọng trên mái hiên rơi xuống chum hứng, người phụ nữ với dáng người mảnh khảnh lọ mọ xuống bếp chuẩn bị thêm đồ đúc đi cho con, khói hương từ trên bàn thờ toả khắp căn nhà cũ kĩ."
+      },
+      {
+        "type": "para",
+        "text": "- Ông à, phù hộ cho con gái bình an nhé!"
+      },
+      {
+        "type": "para",
+        "text": "Từ khi lên cấp 3, cuộc sống của Dương Ly thay đổi rất nhiều, nó làm quen với những người bạn mới và nó được tiếp xúc với những thứ chưa từng được thấy ở làng. Cứ đến tối chúng học sinh lại cùng nhau quây quần xem bản tin thời sự. Trước thời tiết se lạnh với những cơn gió đông thổi về, nó lại nhớ về mẹ, về căn nhà gỗ và cả con Mun. Nó ước mẹ nó có thể ở đây với nó, trong một căn phòng ấm cúng không bị dột mái và cùng trò chuyện về những bản tin mới trong ngày."
+      },
+      {
+        "type": "para",
+        "text": "- Trong những ngày tới mưa bão vẫn sẽ không ngừng tiếp diễn, đề nghị người dân gia cố nhà cửa, di dời đến khu vực an toàn."
+      },
+      {
+        "type": "para",
+        "text": "- Chắc cuối tuần này không được về rồi. Dương Ly quay sang nói với Thu – bạn cùng phòng nó với vẻ mặt thoáng buồn."
+      },
+      {
+        "type": "para",
+        "text": "- Thôi, ở trường đến Tết rồi mình về.- Thu đáp."
+      },
+      {
+        "type": "para",
+        "text": "- Mà Ly nhớ mẹ Ly quá, dạo này trời còn mưa nhiều nữa."
+      },
+      {
+        "type": "para",
+        "text": "- Thu cũng nhớ ba Thu mà, nhưng biết làm gì được đâu. Thôi, chuẩn bị vô tiết rồi kìa."
+      },
+      {
+        "type": "para",
+        "text": "- Ừm – Nó đáp khẽ  rồi chuẩn bị sách vở cho tiết tự học buổi tối."
+      },
+      {
+        "type": "para",
+        "text": "Hôm sau, tại làng nhỏ khi mưa vừa tạnh được,một buổi sáng, trời lại tối sầm, mây đen phủ kín cả một vùng trời. Từng giọt mưa lách tách rơi xuống nền đất ẩm rồi dần dần mưa to hơn và mưa như trút nước. Những cơn gió  rít như gào thét muốn cuốn đi mái nhà ọp ẹp, cuốn đi cả tán cây ngọn cỏ đang vươn mình đầy sức sống. Sấm chớp liên hồi vang vọng khắp nói rừng. Nhìn vô căn nhà gỗ, người phụ nữ gầy gò vẫn đang vội vã hứng từng chúm nước nơi mái nhà bị dột. Ánh đèn le lói chiếu lên bóng lưng bà làm nổi bật nỗi khắc khoải của người mẹ đã ốm yếu vì bệnh tật. Mưa ngày một lớn tạo nên một màn mưa dày đặc, ngôi nhà chưa kịp gia cố đã bị tốc mái, nước mưa dội vàp nhà, dội vào bà và dội vào mèo Mun. Với mái tóc ướt đãm, quần áo bị gió thổi tung, người phụ nữ vội vàng chạy qua nhà bác Tư. Nhưng chưa đi được vài bước, đôi chân bà chững lại, bà nhìn thấy chồng mình, ông đang cười và vươn tay về phía bà. Nước mắt dâng trào, bà hồi tưởng về quá khứ, lần cuối cùng bà nghĩ đến Dương Ly."
+      },
+      {
+        "type": "para",
+        "text": "Căn nhà đơn sơ, giản dị chẳng còn, thay vào đó là từng lớp đất đá với những mảnh vụn còn sót lại như đang đè nặng lên tâm hồn non bé. Nó đã chẳng thể gặp mẹ vào thời khắc cuối cùng. Ai biết được mẹ đã rời xa nó khi nó đang ngồi học, đang trò chuyện với bạn bè hay làm những công việc rất đỗi bình thường. Dương Ly như rơi vào tuyệt vọng. Mẹ chẳng chờ nó kịp lớn để đưa mẹ xuống tỉnh dù chỉ một lần, được ăn những món ngon mà mẹ chưa từng dám ăn, được ở tong một ngôi nhà kín gió, được tận hưởng khoảnh khắc ấm cúng bên bàn ăn và cùng xem thời sự. Con bé lặng nhìn thi hài của mẹ với đôi mắt vô hồn và lòng quặn thắt. Suốt một tuần liền Dương Ly chịu tang mẹ, gương mặt nó trở nên hốc hác khi phải tất bận lo hậu sự và chẳng ăn uống được gì, sức khoẻ thì ngày một giảm sút. Nhớ mẹ nhiều thương mẹ nhiều nhưng với Ly vẫn phải trở lại với cuộc sống hằng ngày. Một cuộc sống vốn dĩ đã vắng bóng cha nay lại thiếu đi cả tình thương của mẹ."
+      },
+      {
+        "type": "para",
+        "text": "Nhiều năm sau đó, Ly tốt nghiệp một trường đại học danh giá và trờ thành một cô kỹ sư trẻ tuổi. Trong một lần được giao phụ trách dự án ở Lào Cai và trùng hợp thay nơi cô đến khảo sát thực địa lại chính là ngôi làng khi xưa cô từng sinh sống, căn nhà gỗ đã bị sụp đổ nay được thay thế bởi khu nghỉ dưỡng rộng lớn mang phong cách Á-Âu."
+      },
+      {
+        "type": "para",
+        "text": "- Đã phát triển như này rồi sao? - Cô thầm nghĩ. Bước chân dừng lại, một cây lê với từng chùm hoa trắng xoá nằm ngay trong góc vườn thu hút ánh nhìn của cô."
+      },
+      {
+        "type": "para",
+        "text": "Bông hoa ấy lại làm cô nhớ mẹ rồi. Nhớ những ngày được cùng mẹ ngắm hoa lê trong cái thời tiết se lạnh của đầu xuân này. Mọi thứ đều đã thay đổi, chỉ có kỉ niệm là vẫn còn mãi."
+      },
+      {
+        "type": "para",
+        "text": "- Đẹp lắm đúng không? Khi vừa đến ta đã thấy nó mọc ở đây nên quyết định làm một khu vườn luôn đó. – Một người phụ nữ trung niên cất tiếng."
+      },
+      {
+        "type": "para",
+        "text": "Ly giật mình dần thoát ra khỏi vùng ký ức, cô ngước nhìn người bên cạnh, và đứng chết lặng. Dưới gốc cây lê, nắng sớm mai tràn lên mái tóc, cánh hoa theo gió khẽ chạm lên vai cô và hai con người chưa từng gặp mặt, cô cất tiếng gọi:\n    - Mẹ!"
+      }
+    ]
+  },
+  {
+    "id": "bk-mua-dong",
+    "slug": "mua-dong",
+    "title": "Mùa đông",
+    "genre": "Thơ",
+    "synopsis": "Giữa mùa đông đơn lẻ mịt mù, Chỉ còn bóng dáng em mỏng mảnh như cánh hoa Làn gió mơn man mái tóc thướt tha, Em đứng lặng, mắt nhìn xa vời vợi. Nỗi nhớ nương theo mùa đông…",
+    "coverTemplate": "troi-som",
+    "coverImage": "",
+    "effect": "butterflies",
+    "hearts": 0,
+    "votes": 0,
+    "status": "published",
+    "reviewNote": "Tác phẩm dự thi cuộc thi “Lào Cai - Vươn tới tương lai” — Trường PT Dân tộc Nội trú THPT Lào Cai.",
+    "authorId": "u-nguyenthiphuclinh",
+    "createdAt": "2026-12-29",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Mùa đông"
+      },
+      {
+        "type": "poem",
+        "text": "Giữa mùa đông đơn lẻ mịt mù,\nChỉ còn bóng dáng em mỏng mảnh như cánh hoa\nLàn gió mơn man mái tóc thướt tha,\nEm đứng lặng, mắt nhìn xa vời vợi.\nNỗi nhớ nương theo mùa đông thao thức,\nGăm vào tim từng nhịp buốt tê.\nMưa bụi giăng trên lối vắng lê thê,\nLòng se lạnh, biết cùng ai san sẻ?\nCô gái nhỏ  đơn côi, chiếc dù cũ nghiêng che,\nKhóe mắt đượm buồn, hàng mi rớm lệ.\nNgười từng hứa… giờ xa xăm, chẳng thấy,\nChuyến tàu cuối rồi, đợi nữa mà chi?\nĐêm đen buông xuống bờ ruộng thầm thì,\nCô gái ngắm những vì sao nhấp nháy.\nGió mơn nhẹ qua vai mềm hiền dịu,\nLòng bỗng nhẹ nhàng, quên hết phiền lo\nTiếng ai hát mơ màng bên vạt cỏ,\nGiọng ngọt ngào… sao đến giờ mới hay?\nCô gái mỉm cười trong trẻo hôm nay,\nThấy an yên tràn về theo từng nhịp thở.\nĐêm làng vắng đẹp như miền cổ tích,\nXóa muộn phiền chỉ còn lại bình yên."
+      }
+    ]
+  },
+  {
+    "id": "bk-mam-cay-cua-nui-rung",
+    "slug": "mam-cay-cua-nui-rung",
+    "title": "Mầm cây của núi rừng",
+    "genre": "Truyện ngắn",
+    "synopsis": "Sương sớm phủ lên thung lũng như một lớp khăn mỏng trời quàng qua những mái nhà gỗ thấp bé. . Ở vùng quê sâu của Lào Cai, nơi có những con người dân tộc sinh sống hoà đồng…",
+    "coverTemplate": "giay-kraft",
+    "coverImage": "",
+    "effect": "rainbow",
+    "hearts": 0,
+    "votes": 0,
+    "status": "published",
+    "reviewNote": "Tác phẩm dự thi cuộc thi “Lào Cai - Vươn tới tương lai” — Trường PT Dân tộc Nội trú THPT Lào Cai.",
+    "authorId": "u-sungthiminhthu",
+    "createdAt": "2026-12-29",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Mầm cây của núi rừng"
+      },
+      {
+        "type": "dropcap",
+        "text": "Sương sớm phủ lên thung lũng như một lớp khăn mỏng trời quàng qua những mái nhà gỗ thấp bé. . Ở vùng quê sâu của Lào Cai, nơi có những con người dân tộc sinh sống hoà đồng và an cư, đồi núi xanh ngắt ôm lấy bản làng, cuộc sống trôi chậm rãi như hơi thở của rừng. Không tiếng xe cộ, không khói bụi, chỉ có tiếng gà gáy vọng qua mây mỏng và mùi khói bếp len vào từng vạt lá ngô. Con đường đất nhỏ chạy qua thôn uốn cong theo triền núi. Hai bên đường, những luống chè non rì rào gió núi, nương ngô nối tầng tầng lớp lớp, dưới xa là những đồi quế chạy dài như những đường vân của đất trời. Thiên nhiên ở đây khắc nghiệt thật, nhưng cũng là nguồn sống của bao thế hệ."
+      },
+      {
+        "type": "para",
+        "text": "Nhà tôi nằm giữa thôn, một căn nhà cấp bốn dựng bằng gỗ đã cũ, tường vách có chỗ mục đến mức gió thổi là nghe tiếng lật phật như ai gõ nhẹ, có chỗ mất hẳn tấm gỗ được che chắn bởi những tấm khác vân. Mỗi trận mưa to đổ xuống, nước từ mái chảy dọc theo những tấm gỗ loang lổ khắp nền bê tông; có hôm cả căn nhà ướt sũng, mẹ chỉ biết gom lại mấy tấm chăn còn khô để kê tạm chỗ ngủ. Nhưng tôi chưa bao giờ thấy xấu hổ về căn nhà ấy. Nó nghèo thật, còm cõi thật, nhưng đó là nơi chứa tất cả tình thương của gia đình tôi."
+      },
+      {
+        "type": "para",
+        "text": "Ngày ấy, bố đi xuất khẩu lao động bên Nhật. Vì khoản nợ của gia đình, vì tương lai của ba chị em, bố đành xa nhà. Chỉ có mẹ - mà tôi vẫn gọi là “dì” - gồng gánh mọi thứ. Dì vốn là vợ hai của bố, mang theo một người con trai riêng. Nhưng trong căn nhà gỗ ẩm thấp đó, chưa bao giờ có bất kỳ ranh giới nào giữa “con ruột” và “con riêng”. Chúng tôi cứ thế lớn lên, chia nhau từng củ khoai, từng manh áo, từng con chữ và từng tiếng cười. Tôi là con cả. Từ nhỏ, tôi rất thích đi học, không muốn nghỉ một ngày nào, bởi tôi yêu những con chữ, những phép toán đầy logic và tư duy. Nhưng đến năm lớp 8, cuộc đời đột ngột đổi hướng. Tôi phát hiện mình mắc một căn bệnh khó chữa hẳn, phải theo dõi lâu dài. Ngày bác sĩ nói câu ấy, tai tôi ù đi. Tôi sợ chết, sợ phải mang bệnh suốt quãng đời còn lại, sợ không thể báo đáp cho cha mẹ, sợ bị bỏ lại với những ước mơ chưa kịp lớn. Lúc đó tôi hoang mang tại sao mình bị bệnh, trong lớp tôi là đứa con gái cá tính, mạnh mẽ nhất cơ mà ? Nhưng ngoài suy nghĩ những chuyện đó tôi còn sợ… không được học tiếp, sợ bị học chậm với các bạn. Nên lúc còn trong bệnh viện, tôi hay nói với mẹ là tôi muốn về trường. Biết tin, bố hỏi han, giọng đặc khàn, nhưng tôi vẫn cười, tôi chỉ bảo “Con không sao, bình thường mà’’. Chỉ nghe giọng bố qua điện thoại cũng biết ông cố kìm lắm để không bật khóc. Xa nhà hàng nghìn cây số, bố không thể đội gió về ngay, không thể ôm con, chỉ biết ôm nỗi lo vào lòng mình."
+      },
+      {
+        "type": "para",
+        "text": "Nhưng rồi cuộc sống cũng dần ổn định lại chỉ khác rằng cứ cách hai tháng, mẹ lại cùng tôi xuống Hà Nội để khám lại. Nhưng lần đi lại về số tiền tiêu tốn không hề nhỏ, vì thế càng khó khăn cho gia đình. Tôi thấy có lỗi lắm. Có những hôm nằm trên giường, đang học, tôi tự nghĩ rằng: Phải cố học, nếu bỏ cuộc bây giờ, thì mình khác gì để bệnh tật thắng? Ngoài kia, bao nhiêu người cũng nghèo như tôi, cũng sống trong những ngôi nhà dột nát như tôi, nhưng họ vẫn đi tiếp. Tôi không thể là người dừng lại."
+      },
+      {
+        "type": "para",
+        "text": "Những sáng mùa đông, khi sương còn chưa tan, nhưng đâu đó đã nghe thấy tiếng những đứa trẻ trong làng đeo cặp sách xuống trường còn xa xa tít những mảnh nương màu mỡ thấp thoáng những bóng người làm việc. Gió mang theo mùi lá rừng ẩm, lạnh đến tê tay. Đất trời nơi này vốn khắc nghiệt, nhưng cũng là nơi đã dạy tôi biết rằng: chỉ cần kiên trì, thì cái chồi bé cũng có thể xuyên qua đất đá mà lớn."
+      },
+      {
+        "type": "para",
+        "text": "Không phải tôi không sợ căn bệnh nhẹ mà nặng này mà tôi cũng từng sợ, từng yếu, từng khóc trong đêm khi không ai nhìn thấy. Nhưng mỗi lần nhớ đến bố ở đất nước xa xôi, nhớ đến mẹ cặm cụi dưới mưa, nhớ đến căn nhà dột nát nhưng đầy ắp tiếng cười, tôi lại tự nhủ: Mình không được phép ngừng cố gắng. Không thể phụ lòng những người thương mình."
+      },
+      {
+        "type": "para",
+        "text": "Và vì một điều nữa - điều quan trọng nhất:"
+      },
+      {
+        "type": "para",
+        "text": "Vì tôi tin rằng tương lai của Lào Cai cũng bắt đầu từ những đứa trẻ như tôi."
+      },
+      {
+        "type": "para",
+        "text": "Những đứa trẻ sinh ra giữa đồi chè, đồi quế."
+      },
+      {
+        "type": "para",
+        "text": "Lớn lên trong nhà gỗ dột."
+      },
+      {
+        "type": "para",
+        "text": "Nhưng biết mơ."
+      },
+      {
+        "type": "para",
+        "text": "Biết học."
+      },
+      {
+        "type": "para",
+        "text": "Biết kiên trì."
+      },
+      {
+        "type": "para",
+        "text": "Chúng tôi chính là những mầm cây nhỏ xuyên qua đất đá của núi rừng này mà lớn lên, dù chậm nhưng bền."
+      },
+      {
+        "type": "para",
+        "text": "Cuộc sống dần tốt lên. Bệnh của tôi không khỏi hẳn, nhưng cũng không nặng thêm. Gia đình vẫn nghèo, vẫn thiếu trước hụt sau, vẫn sống nhờ những nương chè, mảnh ngô và đồng lương mỗi tháng của bố. Nhưng tôi vẫn học, vẫn mơ, vẫn bước trên con đường của mình. Dù đi chậm, tôi vẫn đi."
+      },
+      {
+        "type": "para",
+        "text": "Đôi khi, tôi nhìn bản làng còn mờ trong mây và bỗng hiểu thật rõ: Giữa núi rừng này, chỉ cần giữ một ánh sáng nhỏ, con đường đi về phía mai sau nhất định sẽ hiện ra. “Tương lai không phải ở nơi xa. Tương lai bắt đầu ngay từ căn nhà gỗ dột ấy ’’. Và tôi — đứa trẻ của bản nghèo — đang bước từng bước như thế, hướng về ánh sáng của riêng mình."
+      },
+      {
+        "type": "para",
+        "text": "Đất trời Lào Cai chưa bao giờ dễ sống. Nhưng người ở đây chưa bao giờ bỏ cuộc."
+      }
+    ]
+  },
+  {
+    "id": "bk-nguoi-mang-nui-xuong-pho",
+    "slug": "nguoi-mang-nui-xuong-pho",
+    "title": "Người mang núi xuống phố",
+    "genre": "Truyện ngắn",
+    "synopsis": "Sáng sớm, mây còn nằm ngủ vắt ngang sườn núi Fansipan, phủ lên bản nhỏ một màu trắng mềm như tấm chăn lớn của trời. Gió từ những triền đồi cao xô vào mái nhà gỗ cũ, làm…",
+    "coverTemplate": "phuong-do",
+    "coverImage": "",
+    "effect": "fireflies",
+    "hearts": 0,
+    "votes": 0,
+    "status": "published",
+    "reviewNote": "Tác phẩm dự thi cuộc thi “Lào Cai - Vươn tới tương lai” — Trường PT Dân tộc Nội trú THPT Lào Cai.",
+    "authorId": "u-nguyenhoangtu",
+    "createdAt": "2026-12-29",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Người mang núi xuống phố"
+      },
+      {
+        "type": "dropcap",
+        "text": "Sáng sớm, mây còn nằm ngủ vắt ngang sườn núi Fansipan, phủ lên bản nhỏ một màu trắng mềm như tấm chăn lớn của trời. Gió từ những triền đồi cao xô vào mái nhà gỗ cũ, làm cửa kêu cọt kẹt. Lử - một chàng học sinh ở Sapa, ngồi trước hiên, đôi bàn tay chai sần ôm chén nước nóng, hơi nước bốc lên quyện cùng hơi sương tạo thành những vệt mờ ảo như khói nhẹ."
+      },
+      {
+        "type": "para",
+        "text": "Từ bé, cuộc sống của Lử đã gắn liền với đất và nương. Cha mẹ quanh năm gùi củi, làm rẫy, mỗi mùa mưa bão lại đứng trước nguy cơ mất trắng. Cái nghèo ở vùng cao thật dai dẳng, bám vào từng tảng đá, từng bậc ruộng, từng mái nhà cũ. Nhưng trong đôi mắt cha mẹ, Lử luôn thấy có thứ gì đó sáng lên - một niềm hy vọng nhỏ bé nhưng bền bỉ. Ngày Lử nhận giấy báo trúng tuyển đại học, bản nhỏ như rộn lên. Trẻ con chạy quanh, người lớn chúc tụng. Cha Lử uống vài chén rượu ngô rồi lặng lẽ nhìn con trai như nhìn một con đường mới mở ra giữa núi. Còn mẹ ôm lấy Lử, tay run, giọng nghèn nghẹn:"
+      },
+      {
+        "type": "para",
+        "text": "- Con cố lên nhé… Đừng để làm cha mẹ buồn. Con là hy vọng của cả làng mình đó!"
+      },
+      {
+        "type": "para",
+        "text": "Hôm ấy, gió thổi mạnh. Lá rơi nhiều. Lử cảm giác như cả núi rừng đang tiễn mình bước vào con đường mới. Thành phố Lào Cai rộng lớn đến mức Lử thấy mình như hạt cát bị gió cuốn. Không còn tiếng suối, không còn mùi củi đốt, không còn bầy gà chạy ngoài sân. Thay vào đó là xe cộ, là bụi, là những tòa nhà cao ngất."
+      },
+      {
+        "type": "para",
+        "text": "Phòng trọ của Lử chỉ rộng bằng cái bếp ở nhà. Mùa nồm, tường ướt như sương đọng. Mùa nóng, gió chẳng chịu vào. Lử vừa học vừa làm thêm - phục vụ quán ăn, giao hàng, rửa bát. Ngày dài lê thê, đêm thì lạnh và cô độc. Nhiều hôm, ăn mì tôm xong Lử nằm xuống giường mà cứ thấy mắt cay. Có lần, Lử đứng trước cửa sổ nhìn những ánh đèn chạy thành dòng dưới phố, rồi bấm điện thoại nhắn định gửi cho mẹ: “Con mệt quá, con muốn về.” Nhưng cuối cùng cậu không gửi mà xóa đi. Bởi ở đâu đó trong tim, Lử nghe tiếng của cha: “Đi đi con. Cái nghèo không giữ được chân người quyết tâm.”"
+      },
+      {
+        "type": "para",
+        "text": "Một buổi chiều đầu hạ, Lử đến câu lạc bộ sinh viên. Anh đến muộn vì vừa giao hàng dưới mưa. Chiếc áo khoác ướt dính, mặt mũi lấm lem. Lử ngại ngùng ngồi cuối, không nói gì. Rồi có người đặt trước mặt anh một tờ khăn giấy. Tiếng nói nhẹ như lá rừng chạm vào nhau:"
+      },
+      {
+        "type": "para",
+        "text": "Lau đi kẻo lạnh."
+      },
+      {
+        "type": "para",
+        "text": "Lử ngẩng lên. Là Mẩy. Cô gái vùng cao giống cậu nhưng khác khoa, đôi mắt đen trong, mái tóc dài, nụ cười hiền như nắng cuối thu. Cô nhận ra Lử vì cũng… từng vất vả như thế."
+      },
+      {
+        "type": "para",
+        "text": "Họ nói chuyện. Chỉ vậy thôi, mà tưởng như biết nhau từ lâu. Mẩy kể: Nhà cô nghèo hơn cả nhà Lử. Mẹ mất sớm. Cô từng bỏ học ba lần vì không đủ tiền trọ. Nhưng rồi mỗi lần định về, bà ngoại lại nắm tay mà bảo: “Cháu học đi, để đời cháu không khổ như đời mẹ.”"
+      },
+      {
+        "type": "para",
+        "text": "Câu chuyện của Mẩy làm ngực Lử như thắt lại. Lần đầu tiên kể từ khi rời bản, Lử thấy có người hiểu nỗi mệt của mình đến thế. Từ đó, Mẩy trở thành bạn đồng hành của Lử. Họ cùng nhau đi làm thêm, cùng ôn bài trong thư viện đến khuya, cùng chia đôi những hộp cơm rẻ nhất. Có hôm trời mưa lớn, hai người đứng dưới mái hiên xiêu vẹo, cười với nhau như thể đang thách thức cả bầu trời."
+      },
+      {
+        "type": "para",
+        "text": "- Mệt… cũng phải cố chứ! - Mẩy nói."
+      },
+      {
+        "type": "para",
+        "text": "- Ừ! Không từ bỏ! - Lử đáp."
+      },
+      {
+        "type": "para",
+        "text": "Chính những câu nói tưởng chừng đơn giản ấy đã gieo trong tim Lử một điều gì đó. Một chút ấm. Một chút hy vọng. Một chiều cuối tuần, Lử nhận được gùi nông sản mẹ gửi xuống: mận đỏ, khoai tím, vài bẹ cải mèo, ít mộc nhĩ khô. Mẩy nhìn rồi thốt lên:"
+      },
+      {
+        "type": "para",
+        "text": "- Ôi, đặc sản núi của tụi mình mà!"
+      },
+      {
+        "type": "para",
+        "text": "Cô ngẫm một lúc:"
+      },
+      {
+        "type": "para",
+        "text": "- Anh Lử này… sao mình không bán những thứ này nhỉ?"
+      },
+      {
+        "type": "para",
+        "text": "Lử tròn mắt."
+      },
+      {
+        "type": "para",
+        "text": "- Ai mua đâu?"
+      },
+      {
+        "type": "para",
+        "text": "- Người thành phố thiếu gì thiếu gì người thích đồ sạch. Quan trọng là mình kể được câu chuyện của núi rừng!"
+      },
+      {
+        "type": "para",
+        "text": "Câu nói đó đã tạo cho Lử một động lực vô hình. Anh tạo một trang bán nông sản. Những ngày đầu, chẳng ai để ý. Đơn lèo tèo vài người, có khi còn bị khách mắng vì ship lâu. Có hôm mệt quá, Lử ngủ quên, làm hỏng đơn hàng. Anh ngồi nhìn những củ khoai bị dập mà tưởng như nhìn thấy cả tương lai sụp xuống. Lử định bỏ cuộc. Nhưng Mẩy lại đến, cầm tay anh, giọng nhỏ mà kiên quyết:"
+      },
+      {
+        "type": "para",
+        "text": "- Hạt giống phải nằm trong bóng tối trước khi lên khỏi mặt đất. Anh cũng vậy! Đừng dừng lại khi chưa nở hoa!"
+      },
+      {
+        "type": "para",
+        "text": "Lử ngẩng lên, thấy mắt Mẩy ươn ướt dưới ánh đèn. Và anh hiểu mình không thể bỏ giữa đường."
+      },
+      {
+        "type": "para",
+        "text": "Lử chuyển hướng: thay vì chỉ đăng bán sản phẩm, anh kể câu chuyện của từng thửa nương, từng người nông dân, cuộc sống từng loại thực phẩm. Clip những buổi sớm mờ sương, những đứa trẻ chân đất chạy trên ruộng bậc thang, những bàn tay mẹ xếp rau trong gian bếp gỗ… dần lan ra. Những người thành phố cảm nhận được sự chân thật trong từng hình ảnh. Họ bắt đầu mua ủng hộ nhiều hơn, rồi giới thiệu cho bạn bè. Đơn hàng tăng dần. Bà con trong bản bắt đầu gửi nông sản cho Lử nhiều hơn. Anh còn được họ gọi là “thằng Lử bán núi xuống phố”. Lử chỉ cười. Trong lòng anh, một niềm vui lặng lẽ cứ lớn dần - như thể cuối cùng anh đã tìm thấy con đường của mình."
+      },
+      {
+        "type": "para",
+        "text": "Giữa những ngày tỏa sáng nhất của mình, Lử cảm nhận có điều gì đó lạ mà bản thân không biết đó là gì? Mẹ cậu ít gọi hơn, thường chỉ nhắn vội:"
+      },
+      {
+        "type": "para",
+        "text": "- Mẹ bận tí… lát gọi con."
+      },
+      {
+        "type": "para",
+        "text": "Có lần, nghe giọng cha qua điện thoại ngày càng khô và đứt quãng, có lần ho dài đến mức Lử phải dừng tay lại để lắng nghe. Anh thoáng lo, nhưng mẹ bảo chỉ là cảm lạnh. Lử tin vậy. Một buổi chiều, đang gói hàng, điện thoại rung liên tục. Lử giật mình. Là mẹ. Giọng bà run như lá trước gió:"
+      },
+      {
+        "type": "para",
+        "text": "- Con ơi… bố con nặng rồi… thở không ra hơi… mẹ đang đưa xuống viện… mà… tiền thuốc thì… mẹ lo lắm…"
+      },
+      {
+        "type": "para",
+        "text": "Chỉ nghe đến đó, Lử thấy chân mình như khụy xuống. Anh ngồi bệt xuống nền phòng trọ lạnh ngắt, tay ôm trán. Đơn hàng vẫn nằm ngổn ngang trên bàn. Mùi cải mèo thơm mát bỗng trở nên đắng nghẹn. Anh đứng trước ngã ba khắc nghiệt nhất đời mình: Về quê phụ cha? Hay ở lại học, mặc cho gia đình tự xoay xở?"
+      },
+      {
+        "type": "para",
+        "text": "Đêm đó là đêm dài nhất đời Lử. Mưa đập vào mái tôn như tiếng nấc. Mẩy đứng ở ngoài cầm hộp cơm nghe thấy toàn bộ cuộc gọi của Lử. Cô im lặng bước vào căn phòng trọ nhỏ, nhìn thấy Lử ngồi ôm đầu. Cô không nói gì, chỉ ngồi cạnh rất lâu. Rồi thì thầm:"
+      },
+      {
+        "type": "para",
+        "text": "- Nếu anh về bây giờ… niềm tin của cha mẹ anh sẽ gãy mất."
+      },
+      {
+        "type": "para",
+        "text": "Lử nấc:"
+      },
+      {
+        "type": "para",
+        "text": "- Nhưng anh sợ…"
+      },
+      {
+        "type": "para",
+        "text": "- Anh sợ vì anh thương họ. Nhưng chính vì thương, anh càng phải đứng vững."
+      },
+      {
+        "type": "para",
+        "text": "Ánh mắt Mẩy lúc ấy giống như ánh sáng nhỏ trong đêm bão. Nó không lớn, nhưng đủ để Lử nhìn thấy đường. Lử làm thêm nhiều hơn, cải thiện chất lượng nông sản, mở rộng cộng tác với bản mình. Cũng nhờ vậy, dự án nhỏ trở nên vững vàng. Một doanh nghiệp sạch ở thành phố đề nghị hợp tác lâu dài. Bản của Lử cũng lần đầu có nguồn thu ổn định ngoài mùa vụ. Cha anh khỏi dần. Mẹ anh cười nhiều hơn. Lử thì chẳng biết đã bao nhiêu lần rơi nước mắt - vì mừng, vì biết mình đã đi đúng đường."
+      },
+      {
+        "type": "para",
+        "text": "Ngày tốt nghiệp, Lử đứng trên sân khấu, mặc chiếc áo cử nhân hơi rộng, bên dưới là đôi giày đã theo anh qua biết bao đêm sóng gió. Mẩy ngồi dưới, tay ôm bó mận đỏ - thứ quả mà lần đầu họ chia nhau trong căn phòng trọ bé nhỏ. Gió nhẹ thổi qua ô cửa hội trường. Lử cất tiếng, giọng run mà ấm:"
+      },
+      {
+        "type": "para",
+        "text": "- Tôi sinh ra ở nơi có mây quấn chân người đi, có đất ôm lấy những bàn tay lam lũ. Tôi từng nghĩ mình không thể đi xa. Nhưng mỗi lần tưởng gục ngã… luôn có người kéo tôi dậy.\n Lử nhìn xuống hàng ghế, nơi Mẩy đang lặng lẽ lau nước mắt."
+      },
+      {
+        "type": "para",
+        "text": "- Nhờ họ, tôi học được rằng: không từ bỏ không phải là mạnh mẽ. Không từ bỏ là vì có người tin mình."
+      },
+      {
+        "type": "para",
+        "text": "Cả khán phòng vỗ tay. Cha mẹ Lử đứng ở cuối dãy ghế, bàn tay nắm chặt nhau. Mẹ khóc. Cha cũng cúi đầu, mắt đỏ hoe. Sau tốt nghiệp, nông sản của bản được đưa vào chuỗi bán hàng sạch. Người ta không còn gọi anh là “thằng Lử bán núi xuống phố” nữa. Mà là “người đem núi đi xa”. Nhưng Lử chỉ cười, bảo:"
+      },
+      {
+        "type": "para",
+        "text": "- Con chỉ gom lại tình thương của làng mình, mang xuống nơi thành thị cho người ta thấy thôi."
+      },
+      {
+        "type": "para",
+        "text": "Lử mở quỹ học bổng giúp học sinh nghèo vùng cao. Những đứa trẻ từng giống anh giờ được cầm trên tay cuốn vở mới, đôi chân chạy tung tăng giữa sân trường mà không sợ thiếu thốn. Một buổi chiều, Lử trở lại làng trong sương trắng. Nơi con suối cũ, Mẩy đứng chờ, gió thổi tung mái tóc dài. Lử bước đến, im lặng nhìn cô rất lâu như để bù cho những năm tháng chỉ biết chạy theo cuộc sống."
+      },
+      {
+        "type": "para",
+        "text": "- Cảm ơn em. - Lử nói nhẹ."
+      },
+      {
+        "type": "para",
+        "text": "- Vì điều gì?"
+      },
+      {
+        "type": "para",
+        "text": "- Vì đã không bỏ anh lúc anh rơi xuống vực sâu, vì đã cứu lấy anh ra khỏi bóng tối của cuộc sống!"
+      },
+      {
+        "type": "para",
+        "text": "Mẩy mỉm cười, nụ cười hiền như ánh nắng cuối ngày:"
+      },
+      {
+        "type": "para",
+        "text": "-  Lử này… ai đi qua bóng tối mà không cần một bàn tay đâu."
+      },
+      {
+        "type": "para",
+        "text": "Lử nắm tay Mẩy. Tay cô ấm. Tay anh cũng ấm. Như hai mảnh của một hành trình cuối cùng đã tìm thấy nhau. Gió chiều thổi qua những bậc ruộng, khiến cả làng như hóa thành biển lúa óng vàng trong gió. Mây từ đỉnh Hoàng Liên trườn xuống ôm lấy hai người. Lử ngước nhìn bầu trời, khe khẽ nói - như nói với chính mình, với núi rừng, với cả những năm tháng đã qua:"
+      },
+      {
+        "type": "para",
+        "text": "- Cảm ơn vì ngày đó… mình đã không từ bỏ."
+      }
+    ]
+  },
+  {
+    "id": "bk-nu-cuoi-trong-suong",
+    "slug": "nu-cuoi-trong-suong",
+    "title": "Nụ cười trong sương",
+    "genre": "Truyện ngắn",
+    "synopsis": "Tôi gặp em vào một buổi sáng mùa xuân, trong làn sương bảng lảng của Sa Pa. Hôm ấy, trời vừa dứt mưa đêm, con dốc trước chợ vẫn còn trơn, và những áng mây trắng như tấm…",
+    "coverTemplate": "kem-nang",
+    "coverImage": "",
+    "effect": "sunbeams",
+    "hearts": 0,
+    "votes": 0,
+    "status": "published",
+    "reviewNote": "Tác phẩm dự thi cuộc thi “Lào Cai - Vươn tới tương lai” — Trường PT Dân tộc Nội trú THPT Lào Cai.",
+    "authorId": "u-lythiphiyen",
+    "createdAt": "2026-12-29",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Nụ cười trong sương"
+      },
+      {
+        "type": "dropcap",
+        "text": "Tôi gặp em vào một buổi sáng mùa xuân, trong làn sương bảng lảng của Sa Pa. Hôm ấy, trời vừa dứt mưa đêm, con dốc trước chợ vẫn còn trơn, và những áng mây trắng như tấm khăn bông lững lờ quấn quanh những ngôi nhà gỗ lợp mái pơmu. Tôi ngồi trong quán nhỏ, tay ôm cốc cacao nóng, thì thấy một cô bé người Mông đi qua. Em nhỏ lắm, chừng mười hai, mười ba tuổi, tóc tết hai bên, khoác chiếc áo chàm đã sờn vai. Trên vai em là giỏ hàng đầy những chiếc vòng thổ cẩm, túi nhỏ, móc khóa xinh xắn."
+      },
+      {
+        "type": "para",
+        "text": "Em dừng lại bên cửa sổ, mỉm cười và nói bằng giọng Kinh còn vụng:\n– Anh mua vòng đi, em làm đấy. Mỗi cái mười lăm nghìn thôi."
+      },
+      {
+        "type": "para",
+        "text": "Tôi bật cười, mua một chiếc vòng và hỏi:\n– Em đi học chưa?"
+      },
+      {
+        "type": "para",
+        "text": "Em gật đầu, mắt sáng lên:\n– Em học buổi chiều. Buổi sáng em đi bán để giúp mẹ. Sau này, em muốn làm hướng dẫn viên du lịch. Em muốn nói với khách nước ngoài rằng Sa Pa đẹp lắm, người Mông hiền lắm."
+      },
+      {
+        "type": "para",
+        "text": "Câu nói hồn nhiên của em khiến tôi lặng người. Giữa sương núi lạnh buốt, nụ cười em như ngọn lửa nhỏ sưởi ấm cả không gian. Một cô bé nơi vùng cao, trong khi bao đứa trẻ thành phố còn được cha mẹ che chở, lại đang tự mình mưu sinh, nhưng vẫn giữ trong tim một ước mơ trong trẻo và lớn lao – trở thành cầu nối đưa hình ảnh quê hương đến với thế giới."
+      },
+      {
+        "type": "para",
+        "text": "Tôi hỏi tên em, em bảo:\n– Em tên là Súa. Ở bản Cát Cát. Nhà em có mẹ, có hai đứa em nhỏ. Mẹ em nói chỉ có học mới đỡ khổ thôi."
+      },
+      {
+        "type": "para",
+        "text": "Giọng nói em vừa nhẹ, vừa kiên định. Khi ấy, tôi không chỉ thấy một cô bé bán hàng, mà như thấy cả một thế hệ mới của Lào Cai – những đứa trẻ mang trong mình khát vọng học tập, vươn lên để đổi đời và đổi thay quê hương."
+      },
+      {
+        "type": "para",
+        "text": "Nhiều năm sau, tôi trở lại Sa Pa. Con dốc trước chợ giờ đã lát đá sạch sẽ, phố xá rực sáng ánh đèn. Những tòa nhà mới mọc lên, những khách sạn hiện đại, những khu du lịch sinh thái thu hút hàng triệu du khách mỗi năm. Đường cao tốc nối từ Hà Nội lên, đưa khách đến Lào Cai chỉ trong vài giờ. Tôi vừa ngỡ ngàng, vừa xúc động – vùng đất từng chìm trong mây sương ấy giờ đã thật sự vươn mình mạnh mẽ."
+      },
+      {
+        "type": "para",
+        "text": "Tình cờ, tôi gặp lại Súa. Em không còn là cô bé gùi giỏ hàng nữa. Giờ em mặc áo dài dân tộc, đeo bảng tên, đứng ở cổng khu du lịch Fansipan, giọng nói trong trẻo hướng dẫn du khách bằng cả tiếng Việt lẫn tiếng Anh. Khi tôi cất tiếng gọi, em nhận ra tôi ngay, nở nụ cười rạng rỡ:\n– Anh còn nhớ em à? Em làm hướng dẫn viên rồi! Em vẫn kể cho khách nghe về Sa Pa, về Lào Cai mình đấy."
+      },
+      {
+        "type": "para",
+        "text": "Tôi không kìm được niềm vui. Trong giây phút ấy, tôi thấy rõ hình ảnh một Lào Cai đang vươn tới tương lai – không chỉ bằng những công trình hiện đại, mà bằng chính con người, bằng trí tuệ và ước mơ. Lào Cai hôm nay không còn chỉ là vùng núi cao nghèo khó. Đó là miền đất của khát vọng: khát vọng học tập, khát vọng phát triển, khát vọng được vươn ra thế giới mà vẫn giữ lấy hồn quê. Những cánh đồng ruộng bậc thang vẫn óng vàng mỗi mùa gặt, những phiên chợ vùng cao vẫn rộn ràng tiếng nói cười, nhưng bên cạnh đó là trường học khang trang, là khu công nghiệp, là du lịch xanh và nông nghiệp công nghệ cao. Từ cô bé Súa năm nào đến bao người con Lào Cai hôm nay, tất cả đang âm thầm góp sức để viết tiếp hành trình đi lên của quê hương. Họ là minh chứng rằng tương lai không phải là điều xa xôi, mà được xây từ những ước mơ nhỏ bé, từ những bàn tay cần cù và trái tim luôn hướng về phía trước."
+      },
+      {
+        "type": "para",
+        "text": "Khi chia tay Súa, em nói với tôi:\n– Anh ơi, Lào Cai mình bây giờ khác lắm rồi, nhưng em vẫn thích nhất là những buổi sáng có sương. Vì trong sương, mọi thứ đều như mới bắt đầu."
+      },
+      {
+        "type": "para",
+        "text": "Câu nói ấy khiến tôi nghĩ mãi. Phải chăng, Lào Cai đang trong chính buổi sớm của tương lai – khi ánh mặt trời đang dần xé tan màn sương, chiếu rọi lên đỉnh núi, lên ruộng bậc thang, lên gương mặt rạng rỡ của những con người đang không ngừng vươn lên."
+      },
+      {
+        "type": "para",
+        "text": "Và tôi tin, dù thời gian có trôi, dù sương có mờ, thì trên đỉnh núi nơi biên cương, vẫn luôn rực sáng nụ cười của cô gái nhỏ năm nào – nụ cười của một Lào Cai kiên cường, nhân hậu và đầy khát vọng, đang từng ngày vươn tới tương lai."
+      }
+    ]
+  },
+  {
+    "id": "bk-sau-con-mua",
+    "slug": "sau-con-mua",
+    "title": "Sau cơn mưa",
+    "genre": "Truyện ngắn",
+    "synopsis": "Gió lành lạnh thổi những chiếc lá cuối cùng của mùa thu bay mất. Ánh nắng nhẹ nhàng chiếu sáng bản làng sau thung lũng hoa Bắc Hà, Thải Giàng Phố. Những hạt nắng len  lỏi…",
+    "coverTemplate": "hong-dao",
+    "coverImage": "",
+    "effect": "petals",
+    "hearts": 0,
+    "votes": 0,
+    "status": "published",
+    "reviewNote": "Tác phẩm dự thi cuộc thi “Lào Cai - Vươn tới tương lai” — Trường PT Dân tộc Nội trú THPT Lào Cai.",
+    "authorId": "u-hoangthikimsieu",
+    "createdAt": "2026-12-29",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Sau cơn mưa"
+      },
+      {
+        "type": "dropcap",
+        "text": "Gió lành lạnh thổi những chiếc lá cuối cùng của mùa thu bay mất. Ánh nắng nhẹ nhàng chiếu sáng bản làng sau thung lũng hoa Bắc Hà, Thải Giàng Phố. Những hạt nắng len  lỏi  theo khe cửa hắt vào ngôi nhà đơn sơ của Hà Thy – một cô bé mồ côi. Trận lũ quét năm ấy đặc biệt mạnh, gần như nhấn chìm cả bản làng thung lũng ấy. Lũ đã cướp đi toàn bộ tài sản của người dân cũng như gia đình của Thy. Ngay sáng hôm sau, Hà Thy điên cuồng lục lại trong đống đổ nát ấy,cô khóc cạn nước mắt sau khi thấy các chú cán bộ tìm kiếm gia đình cô lên nhưng không còn ai sống sót."
+      },
+      {
+        "type": "para",
+        "text": "Cô bé Hà Thy năm ấy chỉ mới 11 tuổi khóc đến sưng cả mắt. Căn nhà luôn tràn ngập hơi ấm giờ chỉ còn mình cô bơ vơ không biết về đâu. Nhưng xung quanh cô vẫn còn có dân bản, những con người dù không cùng chung huyết thống máu thịt mà  thương yêu cô như con cháu trong nhà. Nhà có gì cũng sẽ chia sẻ với cô, Hà Thy lớn lên trong tình yêu thương, đùm bọc giản dị nhưng đầy tình cảm của bản làng ."
+      },
+      {
+        "type": "para",
+        "text": "Thy rất chăm chỉ, mỗi ngày cô đều giúp mọi người những việc mình có thể làm. Xong xuôi cô lại lao đầu vào sách vở . Cô thương người dân nơi đây phải làm việc vất vả. Thy luôn cố gắng hơn những người khác vì cô biết chỉ có học mới có thể giúp làng thoát nghèo. Tối nào cũng thế, khi mọi người đã chìm trong giấy ngủ thì vẫn luôn thấy ánh sáng len lói qua khe cửa đơn sơ của căn nhà ấy . Mặc dù ít nói nhưng cô luôn được lòng vì tính chăm chỉ tốt bụng của mình. Hà Thy lặng lẽ sống qua những năm cấp 2 bình yên."
+      },
+      {
+        "type": "para",
+        "text": "Thoáng chốc cũng đến ngày cô bước vào cấp 3. Cô xa bản làng lên thị trấn học. Những ngày đầu chưa quen môi trường,cô thường xuyên khóc vì nhớ bố mẹ, nhớ bản làng của mình. Nhưng trong trái tim cô luôn bừng cháy lên ước mơ của mình. Cô cố gắng theo kịp bước chân của các bạn, dần dần cô cũng cởi mở và cười nhiều hơn trước. Những tháng ngày cấp 3 vô cùng cực khổ với cô. Đi làm với đi học xen kẽ. Cô vùi đầu vào sách vở cố gắng thật nhiều. Mỗi lần cô muốn từ bỏ, cô luôn nghĩ đến bảng làng vẫn luôn chờ mình cô lại không kìm được mà tiếp tục. Chẳng mấy chốc sự cố gắng của cô đã được đền đáp. Cô thi đỗ đại học."
+      },
+      {
+        "type": "para",
+        "text": "Ngày nhập học, cả làng góp tiền cho cô lên thành phố học. Cô xúc động rưng rưng, thầm quyết tâm giúp làng thoát nghèo. Cô chọn ngành công nghệ trồng trọt , ước mơ cô ấp ủ cuối cùng đã đi đến nửa chặng đường. Cô vẫn tiếp tục lao đầu vào sách vở. Những bài học cô cố gắng giải quyết đến nửa đêm nhưng cô vẫn kiên trì giải quyết. Cô cũng chăm chỉ làm thêm để có tiền học. Cuộc sống đại học không phải dễ nhưng mỗi ngày của cô luôn bình yên.Cô tập trung nghiên cứu mẫu đất làng mình xem sẽ hợp với loại cây nào. Có lúc thất bại nhưng cô vẫn luôn kiên trì nghiêm cứu."
+      },
+      {
+        "type": "para",
+        "text": "Vào một ngày ngày nắng nhẹ, trời trong xanh Hà Thy kết thúc bốn năm đại học. Cô trở về bản với tâm thế vô cùng háo hức. Xa xa, thung lũng hoa với những bông phong lan rực rỡ nhuộm màu cả một khoảng trời. Thy từ bỏ cuộc sống trên thành phố để về với bản làng thân yêu của mình. Bản làng vẫn thế nhưng giờ đây cô bé năm ấy đã trưởng thành."
+      },
+      {
+        "type": "para",
+        "text": "Cô đầu tư cho dân làng trồng rau cải, cô mua giống cùng người dân chăm sóc rau. Cô vận động mọi người lao động trồng rau nuôi cá. Cô mua một mảnh đất rồi trồng cây mận. Ngày  nào cô cũng cùng dân làng chăm sóc. Sau hai tháng, cây rau cải đến lúc thu hoạch. Nhìn những rổ rau to đầy ắp cùng nụ cười trên môi những người dân, cô biết mình đã hoàn thành ước mơ của mình. Từng xe rau chạy ra ngoài, dù mệt nhưng với công sức mình bỏ ra mọi người đều cảm thấy rất vui. Nhận được thành quả đầu tiên, dân làng cùng nhau canh tác trồng đậu hà lan. Với mỗi loại khí hậu dân làng đều trồng rau phù hợp với đất và chăm sóc đúng cách. Chẳng mấy chốc dân làng có của ăn của để. Lúc đấy cô đã hoàn thành được ước mơ dang dở của mình. Làng nghèo nhưng sau mấy năm đã thoát nghèo nhờ sự chăm chỉ, cố gắng của người dân và sự hỗ trợ của Thy. Cuối cùng sau bao năm cô cố gắng cô đã vực dậy sau cơm mưa năm ấy, tìm lại được ánh sáng mà bản thân đã đánh mất."
+      }
+    ]
+  },
+  {
+    "id": "bk-suong-tren-nui",
+    "slug": "suong-tren-nui",
+    "title": "Sương trên núi",
+    "genre": "Truyện ngắn",
+    "synopsis": "Sáng sớm ở Bắc Hà, sương giăng trắng như sữa phủ lên những mái nhà trình tường vàng cam. Tiếng gà gáy vọng từ chân núi, hòa vào tiếng vó ngựa lốc cốc trên con đường đá. An…",
+    "coverTemplate": "xanh-ngoc",
+    "coverImage": "",
+    "effect": "birds",
+    "hearts": 0,
+    "votes": 0,
+    "status": "published",
+    "reviewNote": "Tác phẩm dự thi cuộc thi “Lào Cai - Vươn tới tương lai” — Trường PT Dân tộc Nội trú THPT Lào Cai.",
+    "authorId": "u-trangthipa",
+    "createdAt": "2026-12-29",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Sương trên núi"
+      },
+      {
+        "type": "dropcap",
+        "text": "Sáng sớm ở Bắc Hà, sương giăng trắng như sữa phủ lên những mái nhà trình tường vàng cam. Tiếng gà gáy vọng từ chân núi, hòa vào tiếng vó ngựa lốc cốc trên con đường đá. An – cậu học sinh lơp chín, khoác chiếc áo ấm, đeo vội chiếc balo nhỏ rồi bước nhanh đến chợ phiên. Hôm nay An được thầy giao nhiệm vụ thu thập tư liệu cho bài dự án: “Lào Cai – Vươn tới tương lai”. An rất thích nhiệm vụ này. Cậu sinh ra ở Bắc Hà, nơi có những đồi mận Tam Hoa nở trắng trời mỗi độ tháng ba. Với An, cậu nhận rõ được quê hươg mình đẹp là vậy, nhưng đang phải đối diện với nhiều đổi thay: Nhiều người trẻ rời bản xuống phố, người lớn đi làm ăn xa, ruộng nương bỏ hoang… Và An mang một nỗi lo lắng về tương lai quê hương đất nước, nhiều lần tự hỏi mình rằng: rồi Lào Cai sẽ đi đâu vè đâu trong thời đã xã hội bùng nổ phát triển?"
+      },
+      {
+        "type": "para",
+        "text": "Chợ phiên hôm đó nhộn nhịp hơn thường ngày. Mùi thắng cố, mùi quế khô, mùi thảo quả,… tất cả hòa quyện vào nhau tạo nên một hương vị rất đặc trưng của người miền núi cao. Người đồng bào Tày mang những bó rau rừng tươi xanh đến bán. Còn người Nùng dắt theo vài chú ngựa nhỏ để trao đổi với khách. Mọi thứ cứ thế diện ra một cách nhộn nhịp, vui vẻ. An đang ghi chép thì gặp ông Páo – người đã gắn bó với nghề trồng mận hơn ba mươi năm. Ông quàng chiếc khăn chàm cũ, đôi mắt hiền và sâu như biết nhiều hơn những gì ông kể."
+      },
+      {
+        "type": "para",
+        "text": "- Ông ơi, theo ông thì Lào Cai mình sẽ làm gì để phát triển hơn ạ? – An hỏi"
+      },
+      {
+        "type": "para",
+        "text": "- Phát triển á? Dễ mà cũng khó. Đất mình giàu, người mình cũng giỏi. Nhưng muốn vươn xa, phải biết gữ những gì là của mình."
+      },
+      {
+        "type": "para",
+        "text": "- Giữ… tức là giữ bản sắc ạ?"
+      },
+      {
+        "type": "para",
+        "text": "- Ừ. Giữ rừng, giữ suối, giữ nghề truyền thống. Người trẻ như cháu phải học cái mới nhưng đừng quên cái cũ. Hai thứ đó mà kết hợp được, Lào Cai chắc chắn sẽ không thua ai!"
+      },
+      {
+        "type": "para",
+        "text": "Những lời ấy khiến An suy nghĩ mãi. Buổi chiều An theo mẹ lên đồi mận cũ. Mẹ An đang thử mô hình trồng mận theo hướng hưu cơ để bán cho khách du lịch."
+      },
+      {
+        "type": "para",
+        "text": "- Cuộc sống bây giờ khác rồi! – Mẹ An nói khi đang tưới nước cho gốc cây mận non."
+      },
+      {
+        "type": "para",
+        "text": "- Nông sản muốn bán được phải sạch, phải đẹp, phải có thương hiệu. Lào Cai muốn phát triển thì Lào Cai phải biết cách làm nông mới, biết ứng dụng công nghệ cao vào trồng trọt."
+      },
+      {
+        "type": "para",
+        "text": "An nhìn những giọt nước long lanh đọng trên lá mận, lòng bỗng thấy rõ ràng hơn. Ông Páo nói đúng và mẹ cũng nói đúng. Lào Cai phải giữ những gì của núi rừng nhưng cũng phải thao đuổi kịp thời đại."
+      },
+      {
+        "type": "para",
+        "text": "Chiều muộn, bóng hoàng hôn đỏ rực bao trùm cả một vùng trời, An đứng trên đỉnh đồi ngắm nhìn thị trến Bắc Hà bỗng lòng nổi lên những cảm xúc khó tả. Những mái nhà mới, những con đường bê tông nối dài vào bản, tiếng trẻ con vang rộn chơi đùa dưới sân trường. Tất cả như đang hòa vào nhau tạo thành một bức tranh vừa hiện đại, vừa thân thuộc."
+      },
+      {
+        "type": "para",
+        "text": "Ngày thuyết trình dự án, lớp học đầy tiếng xì xào hồi hộp. Khi đến lượt mình, An mang lên bục giảng một mô hình nhỏ: một “bản làng tương lai”, có những ngôi nhà truyền thống, có khu trồng mận hữu cơ, có tuyến đường du lịch đi bộ dẫn khách khám phá văn hóa địa phương, có cả góc công nghệ giúp bà con bán sản phẩm online."
+      },
+      {
+        "type": "para",
+        "text": "An nói chậm rãi nhưng chắn chắn:"
+      },
+      {
+        "type": "para",
+        "text": "- Tớ tin rằng Lào Cai có thể vương tới tương lai nết biết kết hợp giữa truyền thống và hiện đại. Không đánh mất bản sắc, nhưng cũng không ngại cái mới. Và từ những điều nhỏ như bảo vệ rừng, giũ sạch suối, dến những điều lớn như du lịch thông minh, nông nghiệp công nghệ cao… Tất cả đều là những bước chân cho con người đi tới ngày mai."
+      },
+      {
+        "type": "para",
+        "text": "Khi kết thúc cả lớp vỗ tay rào rào. Thầy chủ nhiệm mỉm cười đầy tự hào. Chiều hôm đó, An về lại đồi mận, sương đang tan dần, từng vệt nắng xuyên qua lớp mây dày chiếu lân những gốc mận non. Cậu hít một hơi thật sâu, lòng nhẹ như mây trôi."
+      },
+      {
+        "type": "para",
+        "text": "An khẽ nói, như muốn gửi lời cho chính mình của tương lai."
+      },
+      {
+        "type": "para",
+        "text": "- Mình sẽ sống và lớn lên cùng mảnh đất Lào Cai này. Sẽ có gắng để nơi này đẹp hơn, tốt hơn và vươn xa hơn nữa."
+      },
+      {
+        "type": "para",
+        "text": "Cũng trong khoảnh khắc ấy An thấy rõ con đường trước mắt – con đường của những người trẻ dám mơ ước dám làm, dám sống và dám gìn giữ quê hương. Lào Cai – mảnh đất của sương mờ và nắng mới, đang bước đi từng ngày để vươn tới một tương lai rực sáng."
+      }
+    ]
+  },
+  {
+    "id": "bk-tia-nang-tren-den-thang",
+    "slug": "tia-nang-tren-den-thang",
+    "title": "Tia nắng trên Dền Thàng",
+    "genre": "Truyện ngắn",
+    "synopsis": "Sáng sớm ở Dền Thàng, mây trắng lững lờ vắt ngang những triền núi. Hơi sương còn đọng trên mái nhà gỗ, phản chiếu thứ ánh sáng nhàn nhạt của bình minh. Tiếng gà gáy vọng…",
+    "coverTemplate": "troi-som",
+    "coverImage": "",
+    "effect": "butterflies",
+    "hearts": 0,
+    "votes": 0,
+    "status": "published",
+    "reviewNote": "Tác phẩm dự thi cuộc thi “Lào Cai - Vươn tới tương lai” — Trường PT Dân tộc Nội trú THPT Lào Cai.",
+    "authorId": "u-lauthisinh",
+    "createdAt": "2026-12-29",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Tia nắng trên Dền Thàng"
+      },
+      {
+        "type": "dropcap",
+        "text": "Sáng sớm ở Dền Thàng, mây trắng lững lờ vắt ngang những triền núi. Hơi sương còn đọng trên mái nhà gỗ, phản chiếu thứ ánh sáng nhàn nhạt của bình minh. Tiếng gà gáy vọng qua thung lũng, hòa trong tiếng suối róc rách - âm thanh quen thuộc mà ấm áp của một vùng quê vùng cao Lào Cai. Trong căn nhà nhỏ, nơi khói bếp còn quấn quanh mái lá, cô gái trẻ đang khẽ xếp lại những quyển sách y học. Trên bàn, một tấm thẻ sinh viên mới của trường Đại học Y Dược Thái Nguyên nằm gọn gàng bên chiếc khăn Piêu đã cũ. Cô mỉm cười - nụ cười trong vắt như nắng đầu ngày."
+      },
+      {
+        "type": "para",
+        "text": "Sấy - cô gái người Mông năm nào ở thôn Dền Thàng 1, giờ đã thực hiện được một phần ước mơ của mình: bước vào cánh cửa đại học, nơi em nuôi dưỡng khát vọng trở thành bác sĩ để quay về chữa bệnh cho dân bản. Thuở nhỏ, Dền Thàng quanh năm mây phủ, con đường đến trường dốc trơn và dài đến mức nhiều hôm Sấy phải đi từ khi trời còn mờ sáng. Ba mẹ em quanh năm làm ruộng, mùa gặt xong lại trông vào vài gùi ngô phơi. Thế nhưng, trong ánh mắt khắc khổ của họ, chưa bao giờ thiếu niềm tin vào cái chữ. “Con học đi, Sấy à. Cái chữ sẽ đưa con ra khỏi sương mù.” Lời nói của cha ngày ấy như ngọn lửa sưởi ấm em giữa giá lạnh vùng cao."
+      },
+      {
+        "type": "para",
+        "text": "Ở trường, Sấy là cô học trò nhỏ nhắn nhưng đầy nghị lực. Mỗi mùa đông, tay em nứt nẻ vì rét, nhưng vẫn cặm cụi ghi từng công thức sinh học. Những đêm mất điện, em nhóm đèn dầu học bài, ánh sáng vàng vọt phản chiếu lên đôi mắt sáng long lanh niềm tin. Từ năm lớp 9, Sấy đã đạt giải Nhì môn Sinh học cấp tỉnh. Rồi giải Ba, giải Nhì, và đến năm lớp 12, em vươn lên giành giải Nhất cấp tỉnh, thành tích đầu tiên trong lịch sử của trường. Nhưng đối với Sấy, những tấm giấy khen không phải để khoe, mà là những bước nhỏ trong hành trình đến gần hơn với ước mơ."
+      },
+      {
+        "type": "para",
+        "text": "Có lần cô hỏi: \"Sấy, học xong em muốn đi làm gì?\" Sấy mỉm cười rạng rỡ trả lời: \"Dạ thưa cô, em muốn học Y ạ, để về khám bệnh cho bà con mình. Ở bản em còn nhiều người không có điều kiện đi bệnh viện xa cô ạ!” Câu nói giản dị ấy khiến cô giáo chủ nhiệm xúc động đến rơi nước mắt. Năm đó, khi biết tin mình đỗ vào Đại học Y Dược Thái Nguyên, Sấy òa khóc giữa sân trường. Nước mắt không chỉ vì hạnh phúc, mà vì em biết đằng sau tấm giấy báo ấy là bao năm gian khó của gia đình, là bàn tay chai sạn của cha, là những đêm mẹ ngồi vá áo bên bếp lửa chờ con học bài."
+      },
+      {
+        "type": "para",
+        "text": "Ngày rời Dền Thàng xuống xuôi nhập học, mẹ dúi vào tay em một túi ngô rang và mảnh vải thêu hình bông hoa lan rừng: “Con mang đi, để nhớ mùi núi. Khi nào mệt, nhìn nó mà vững lòng con nhé.” Em gật đầu, ôm mẹ thật lâu, nghe trong tiếng gió rì rào là lời hứa của chính mình: “Con sẽ trở về.”"
+      },
+      {
+        "type": "para",
+        "text": "Ở Thái Nguyên, giữa thành phố đông đúc và nhịp sống hối hả, cô sinh viên người Mông vẫn giữ trong tim hình ảnh núi rừng quê hương. Ban ngày lên giảng đường, tối đến Sấy làm thêm tại phòng thí nghiệm, vừa học vừa tích góp tiền trang trải học phí. Dẫu vất vả, nhưng chưa khi nào em để nụ cười tắt trên môi. Bạn cùng lớp thường hỏi: “Sấy ơi, học Y cực thế, có bao giờ cậu thấy nản không?” Sấy chỉ lắc đầu, mỉm cười: “Tớ quen với con dốc dài ở bản rồi. Dốc cao thì leo chậm, nhưng chắc chắn sẽ tới đỉnh.” Năm hai đại học, Sấy đăng ký tham gia đội tình nguyện “Áo trắng vùng cao” – chương trình đưa sinh viên Y đến khám bệnh cho người dân tại các xã biên giới. Khi đoàn đặt chân tới Mường Khương, em xúc động khi nghe tiếng khèn, thấy những khuôn mặt rám nắng quen thuộc như ở Dền Thàng."
+      },
+      {
+        "type": "para",
+        "text": "Bàn tay em run run khi đo huyết áp cho một cụ già."
+      },
+      {
+        "type": "para",
+        "text": "- “Cháu là người Mông à?” – cụ hỏi."
+      },
+      {
+        "type": "para",
+        "text": "- “Dạ, cháu là người Dền Thàng, Bát Xát.”"
+      },
+      {
+        "type": "para",
+        "text": "Cụ mỉm cười, mắt nhòa đi: “Vậy là bản mình có bác sĩ rồi!” Câu nói ấy khiến lòng Sấy như bừng sáng. Em hiểu rằng con đường mình đi, dù dài và nhiều gian khổ, vẫn đáng giá vô cùng — vì nó không chỉ dành cho em, mà cho cả quê hương."
+      },
+      {
+        "type": "para",
+        "text": "Mỗi lần nghỉ hè, Sấy lại trở về bản. Dọc con đường đất cũ, em thấy Dền Thàng đã khác: có lớp học mới, có điện sáng đến từng nhà, có những đứa trẻ tung tăng hát giữa sân trường. Sấy ghé thăm trường cũ, tặng mấy em khóa dưới vài cuốn sách Sinh học cũ.  “Cố gắng nhé, đừng để giấc mơ chỉ nằm trên giấy,” em nói, nụ cười hiền như nắng. Buổi chiều, đứng trên đỉnh đồi nhìn xuống thung lũng, em khẽ nhắm mắt. Trong gió thoảng, tiếng khèn Mông vang lên dìu dặt. Ánh mặt trời nhuộm vàng những nếp nhà, như tô thêm sắc ấm cho quê hương. Tia nắng ấy - cũng như em - lớn lên từ sương gió, nhưng mang trong mình sức sống bền bỉ của núi rừng."
+      },
+      {
+        "type": "para",
+        "text": "Sấy với ngọn lửa tri thức và tình yêu quê hương mãnh liệt, từ bản làng nghèo giữa mây núi Bát Xát, em đã vượt qua bao dốc đèo để chạm đến cánh cửa đại học, mang theo khát vọng trở thành bác sĩ, chữa lành cho những người dân nơi bản làng."
+      },
+      {
+        "type": "para",
+        "text": "Hành trình của em không chỉ là hành trình của một cô gái, mà là biểu tượng cho cả thế hệ trẻ vùng cao Lào Cai - những người đang thắp sáng tương lai bằng niềm tin, bằng nghị lực, bằng ánh sáng của tri thức. Và ở nơi miền núi ấy, mỗi khi tia nắng sớm rọi qua lớp sương mù Dền Thàng, người ta lại thấy bóng dáng cô gái nhỏ với ánh mắt sáng rực — như chính ước mơ đang vươn lên cùng đất trời Lào Cai."
+      }
+    ]
+  },
+  {
+    "id": "bk-tieng-goi-cua-rung",
+    "slug": "tieng-goi-cua-rung",
+    "title": "Tiếng gọi của rừng",
+    "genre": "Truyện ngắn",
+    "synopsis": "Nếu rừng bị chặt, linh hồn tổ tiên sẽ tan vào hư không, Mị ngã quỵ. Rừng đang van xin. Sáng hôm sau, cô cố thuyết phục bản không ký hợp đồng. Nhưng một số người mệt mỏi…",
+    "coverTemplate": "giay-kraft",
+    "coverImage": "",
+    "effect": "rainbow",
+    "hearts": 0,
+    "votes": 0,
+    "status": "published",
+    "reviewNote": "Tác phẩm dự thi cuộc thi “Lào Cai - Vươn tới tương lai” — Trường PT Dân tộc Nội trú THPT Lào Cai.",
+    "authorId": "u-vangphuongthao",
+    "createdAt": "2026-12-29",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Tiếng gọi của rừng"
+      },
+      {
+        "type": "dropcap",
+        "text": "Nếu rừng bị chặt, linh hồn tổ tiên sẽ tan vào hư không, Mị ngã quỵ. Rừng đang van xin. Sáng hôm sau, cô cố thuyết phục bản không ký hợp đồng. Nhưng một số người mệt mỏi với cái nghèo phản đối: “Nhà mình sập tường, con đói, ai lo? Rừng có cho cái ăn không?” “Mị bịa chuyện thôi! Cây nói thì sao không nói với ta?” Mị cắn môi, không biết nói thế nào để họ tin. Đêm ấy, rừng Già nổi giận. Không mưa mà sương dày nghẹt thở. Suối đột nhiên gầm như thú dữ. Một nhóm trai bản tò mò đi vào rừng “coi thử”, liền gặp đất lở dưới chân, suýt bị cuốn trôi. Già Chứ run giọng:"
+      },
+      {
+        "type": "para",
+        "text": "- Rừng báo rồi…"
+      },
+      {
+        "type": "para",
+        "text": "Sáng hôm sau, đoàn công ty trở lại, thúc ép ký giấy nhưng Già Chứ do dự nhìn Mị, nhìn dân bản rồi nhìn lại vào chiếc lá đang khẽ lay thì Mị bước lên, giọng run nhưng kiên quyết:"
+      },
+      {
+        "type": "para",
+        "text": "- Nếu các anh muốn biết rừng sống thế nào, hãy theo tôi."
+      },
+      {
+        "type": "para",
+        "text": "Cô dẫn cả đoàn lên gốc Thông. Rừng chìm trong tĩnh lặng lạ lùng, như đang nín thở. Mị đặt tay lên thân cây. Ánh sáng từ vỏ Thông lan ra thành những hoa văn cổ — họa tiết người Mông xưa: vòng xoáy, sừng ram, đường thẳng như mũi tên. Những người xung quanh choáng váng khi nghe thấp thoáng tiếng khèn vọng từ sâu trong đất, tiếng bước chân chạy, tiếng gọi nhau của những linh hồn đã nằm lại nơi đây. Một kỹ sư trẻ run rẩy:"
+      },
+      {
+        "type": "para",
+        "text": "- Rừng… sống thật sao?"
+      },
+      {
+        "type": "para",
+        "text": "Mị quay lại, nước mắt long lanh:"
+      },
+      {
+        "type": "para",
+        "text": "- Đại ngàn này là xương máu tổ tiên chúng tôi. Nếu các anh chặt rừng tức là chặt bỏ đi sự sống của chúng tôi."
+      },
+      {
+        "type": "para",
+        "text": "Không ai nói thêm lời nào. Trong sự im lặng ấy, rừng Già như đang đứng cạnh họ, chờ phán quyết. Già Chứ hít sâu, giọng vang dội:"
+      },
+      {
+        "type": "para",
+        "text": "- Bản H’mong không bán rừng. Không đổi linh hồn tổ tiên lấy tiền bạc."
+      },
+      {
+        "type": "para",
+        "text": "Đoàn công ty lặng lẽ rút đi, để lại phía sau sự bối rối mà họ không sao lý giải."
+      },
+      {
+        "type": "para",
+        "text": "Từ ngày ấy, Mị được chọn làm người giữ rừng của bản. Cô dạy lũ trẻ nghe tiếng nước, phân biệt gió tốt gió xấu, đi trong rừng như đi trong nhà. Rừng không còn khóc nữa. Mỗi tối, khi Mị ngồi dưới gốc Thông, đại ngàn lại thì thầm:"
+      },
+      {
+        "type": "para",
+        "text": "- Cảm ơn con… con đã giữ chúng ta lại."
+      },
+      {
+        "type": "para",
+        "text": "Một chiều, bé Súa hỏi:"
+      },
+      {
+        "type": "para",
+        "text": "- Chị Mị ơi, rừng nói gì thế?"
+      },
+      {
+        "type": "para",
+        "text": "Mị cười, nhìn vào tán cây đang đung đưa như người khẽ gật đầu:"
+      },
+      {
+        "type": "para",
+        "text": "- Rừng bảo… nếu ta giữ rừng, rừng sẽ giữ ta. Tương lai của bản mình nằm ở đây, trong từng chiếc lá này."
+      },
+      {
+        "type": "para",
+        "text": "Gió rừng Già thổi qua, mang theo tiếng cười của tổ tiên."
+      }
+    ]
+  },
+  {
+    "id": "bk-viet-tiep-ve-lao-cai",
+    "slug": "viet-tiep-ve-lao-cai",
+    "title": "Viết tiếp về Lào Cai",
+    "genre": "Thơ",
+    "synopsis": "Quê hương tôi nơi đồng xanh bát ngát Nơi cánh rừng nải mãi tít xa xăm Nơi mây mù quanh đỉnh núi vờn Nơi tiếng vọng đại ngàn còn mãi vang. Quê hương tôi – mảnh đất biên…",
+    "coverTemplate": "phuong-do",
+    "coverImage": "",
+    "effect": "fireflies",
+    "hearts": 0,
+    "votes": 0,
+    "status": "published",
+    "reviewNote": "Tác phẩm dự thi cuộc thi “Lào Cai - Vươn tới tương lai” — Trường PT Dân tộc Nội trú THPT Lào Cai.",
+    "authorId": "u-nguyenthuhuyen",
+    "createdAt": "2026-12-29",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Viết tiếp về Lào Cai"
+      },
+      {
+        "type": "poem",
+        "text": "Quê hương tôi nơi đồng xanh bát ngát\nNơi cánh rừng nải mãi tít xa xăm\nNơi mây mù quanh đỉnh núi vờn\nNơi tiếng vọng đại ngàn còn mãi vang.\n\nQuê hương tôi – mảnh đất biên cương\nCó những con người\nCoi rừng là nhà, gọi sông là mẹ\nTheo gà lên nương cùng dế xuống đồi\nDùng đôi chân giẫm lên sỏi và đá\nDùng đôi tay vun đắp bao vụ mùa\nDùng phù san cuộn vào hương sữa mẹ\nDùng chính trái tim với máu đỏ rộn ràng\nVươn lên!\n\nLào Cai hôm nay\nTrải qua mùi bom súng\nĐi qua ngày gian khó\nĐứng dậy giữa mây ngàn\nSáng trong,bền bỉ và kiêu hùng."
+      }
+    ]
+  },
+  {
+    "id": "bk-ve-hon-sa-pa",
+    "slug": "ve-hon-sa-pa",
+    "title": "Vẽ hồn Sa Pa",
+    "genre": "Truyện ngắn",
+    "synopsis": "Ánh nắng thu len lỏi qua lớp sương bạc, dần xua tan màn mờ ảo và đánh thức thị trấn Sa Pa yên tĩnh trên triền núi. Trong căn phòng đơn sơ, Vân Uyên - cô học trò nhỏ, lặng…",
+    "coverTemplate": "kem-nang",
+    "coverImage": "",
+    "effect": "sunbeams",
+    "hearts": 0,
+    "votes": 0,
+    "status": "published",
+    "reviewNote": "Tác phẩm dự thi cuộc thi “Lào Cai - Vươn tới tương lai” — Trường PT Dân tộc Nội trú THPT Lào Cai.",
+    "authorId": "u-nguyenhoangtu",
+    "createdAt": "2026-12-29",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Vẽ hồn Sa Pa"
+      },
+      {
+        "type": "dropcap",
+        "text": "Ánh nắng thu len lỏi qua lớp sương bạc, dần xua tan màn mờ ảo và đánh thức thị trấn Sa Pa yên tĩnh trên triền núi. Trong căn phòng đơn sơ, Vân Uyên - cô học trò nhỏ, lặng lẽ ngồi bên cửa sổ, ánh mắt hướng về đỉnh Fansipan đang ẩn mình sau biển sương. Ánh nhìn ấy không chỉ xuất phát từ đôi mắt, mà còn từ một trái tim đang mơ hoạ giấc mơ của chính mình."
+      },
+      {
+        "type": "para",
+        "text": "Từ thuở nhỏ, cô đã say mê những váy áo rực rỡ của người H’Mông, Dao, Tày. Sắc chàm sâu hút, sắc đỏ rực như lửa, sắc vàng tươi sáng… mỗi họa tiết thổ cẩm như kể một câu chuyện riêng của núi rừng; từng đường thêu giống như những nét vẽ của quê hương. Những thửa ruộng bậc thang uốn lượn ôm lấy lưng núi, những áng mây nằm yên bên sườn đồi, hay ánh chiều buông xuống bản làng như một khúc hát ru. Cô bé năm ấy chỉ mong được vẽ lại tất cả. Khi lớn lên, cô bắt đầu tự tay thực hiện giấc mơ ấy. Sau mỗi buổi học hay những ngày nghỉ cuối tuần, Vân Uyên mang theo hộp màu nhỏ, cuốn sổ tay đã dày lên theo năm tháng, chiếc bút lông mềm, và một trái tim ngập tràn tình yêu dành cho quê hương để bắt đầu hành trình dài của mình,"
+      },
+      {
+        "type": "para",
+        "text": "Bức họa đầu tiên, Vân Uyên vẽ lại đỉnh Fansipan dưới ánh nhìn của một sinh linh nhỏ bé muốn chạm tới những điều to lớn, những ước mơ xa vời. Bước chân đầu tiên là Thác Bạc. Nước từ trên cao đổ xuống, tung bọt trắng xóa, tạo màn sương mát lạnh phủ quanh. Cô ngồi trên mỏm đá ẩm, nhìn từng tia nước rơi rồi phác lại dáng chảy mạnh mẽ bằng những nét màu xanh xám. Mỗi giọt như ánh bạc nhảy múa trên giấy. Rời đi, cô đến Ngũ Chỉ Sơn, năm đỉnh núi dựng đứng tựa bàn tay khổng lồ vươn lên trời cao. Cô ngồi dưới chân núi, từng đường gân đá già nua, gió trườn qua các đỉnh, kéo mây về, che rồi lại mở ra những mảng trời xanh biếc. Bản Cát Cát đắm mình trong tiếng khung cửi đều đều. Cô dừng lại rất lâu bên một người phụ nữ H’mông đang dệt. Những sợi vải chàm nhuộm như ánh đêm, từng đường nét tỉ mỉ, mềm mại trở thành họa tiết trên trang giấy. Ở đâu, cô cũng hỏi chuyện. Người già kể về mùa săn mây; thiếu nữ nói về đêm hội Gầu Tào; trẻ nhỏ ríu rít khoe chiếc vòng bạc nhỏ bên cổ tay. Uyên ghi lại những câu chuyện đó trong sổ tay, rồi biến chúng thành hình ảnh."
+      },
+      {
+        "type": "para",
+        "text": "Một ngày tháng Mười Một, Vân Uyên ngồi vẽ dưới mái hiên ở Tả Giàng Phìn. Mùa lúa qua rồi, ruộng chỉ còn màu nâu của đất và mạ non xanh biếc. Gió đem theo mùi đất mới khiến cô cảm thấy như đang nghe hơi thở của đất. Một bà cụ đi ngang, dừng lại hỏi khẽ:"
+      },
+      {
+        "type": "para",
+        "text": "- Cháu vẽ gì đấy?"
+      },
+      {
+        "type": "para",
+        "text": "- Dạ, cháu đang vẽ quê hương mình ạ."
+      },
+      {
+        "type": "para",
+        "text": "Bà cụ mỉm cười hiền hậu. Cụ nhìn bức tranh rồi gật đầu. Cô thấy trong mắt cụ như có niềm tự hào lặng lẽ."
+      },
+      {
+        "type": "para",
+        "text": "Ở bản Nậm Cang, lũ trẻ hiếu kỳ vây lấy cô. Chúng cười giòn tan trong nắng chiều, hỏi liên tục:"
+      },
+      {
+        "type": "para",
+        "text": "- Chị ơi, vẽ gì đó?"
+      },
+      {
+        "type": "para",
+        "text": "- Chị ơi, đẹp quá!"
+      },
+      {
+        "type": "para",
+        "text": "Vân Uyên mỉm cười:"
+      },
+      {
+        "type": "para",
+        "text": "- Các em có yêu quê hương mình không?"
+      },
+      {
+        "type": "para",
+        "text": "Lũ trẻ đồng thanh trả lời:"
+      },
+      {
+        "type": "para",
+        "text": "- Dạ có ạ!"
+      },
+      {
+        "type": "para",
+        "text": "Vân Uyên rạng rỡ:"
+      },
+      {
+        "type": "para",
+        "text": "- Các em cùng chị vẽ tranh nha! Mỗi đứa chấm tay vào màu và đặt lên bức tranh nét tay của chính mình đi nào"
+      },
+      {
+        "type": "para",
+        "text": "Lũ trẻ phá lên cười, để lại màu màu sắc trên những mảng tranh."
+      },
+      {
+        "type": "para",
+        "text": "Ở Sín Chải, khi cô đang hoàn thành bức tranh, trời bỗng tối sầm, gió thổi mạnh rồi mưa trút xuống. Giá vẽ bị quật ngã, màu loang ra thành dòng; giấy bị xé rách. Vân Uyên hoảng hốt dựng tranh lên, gió tiếp tục thổi bay những tác phẩm khác, cô vật vã nhặt lại những gì có thể, có bức tranh bay rất xa, có bức bay xuống suối, có bức bị cành cây đâm vào mà xé rách. Cô ôm tranh mà nước mắt hòa với mưa. Một người dân chạy tới, dìu cô vào mái hiên ấm. Vân Uyên sốt li bì hai ngày, mơ hồ trong hơi sương lạnh. Chàng trai dáng người mảnh khảnh, ánh mắt hiền, chăm cô lặng lẽ. Người dân nô nức gọi nhau đi tìm tranh, có bức bị nhoè hết màu, có bức bị rách, có bức ướt đẫm nước, có bức thì mất. Nhìn từng tờ giấy hư hỏng, cô thất thần, băn khoăn trước lựa chọn từ bỏ hay tiếp tục:"
+      },
+      {
+        "type": "para",
+        "text": "- Mình… mình đã mất hết rồi sao? Mình… mình có nên từ bỏ không?"
+      },
+      {
+        "type": "para",
+        "text": "Chàng trai đó tiến tới gần an ủi:"
+      },
+      {
+        "type": "para",
+        "text": "- Tranh hỏng thì có thể vẽ lại, màu mất rồi vẫn có thể mua thêm. Nhưng ước mơ… một khi buông bỏ, sẽ khó tìm lại lắm. Em hãy tin vào chính mình, và đừng đánh mất điều đẹp nhất trong trái tim."
+      },
+      {
+        "type": "para",
+        "text": "Nghe lời đó, Vân Uyên chợt bừng tỉnh:"
+      },
+      {
+        "type": "para",
+        "text": "- Đúng rồi! Mình có thể tiếp tục, mình không thể từ bỏ!"
+      },
+      {
+        "type": "para",
+        "text": "Cô ngẩng cao đầu:"
+      },
+      {
+        "type": "para",
+        "text": "- Cháu cảm ơn các bác đã giúp đỡ. Cảm ơn anh đã chăm sóc. Em sẽ tiếp tục bước đi trên cuộc hành trình của mình."
+      },
+      {
+        "type": "para",
+        "text": "Khi rời đi, cô chưa kịp hỏi tên người đã giúp mình."
+      },
+      {
+        "type": "para",
+        "text": "Đến Tả Van, cô ngồi hàng giờ trước cảnh núi mờ trong nắng. Sau nhiều nét, bức tranh gần hoàn thiện, là một trong những tác phẩm cô tâm đắc nhất. Người lớn trẻ nhỏ vây quanh, trầm trồ khen. Một cậu bé rụt rè đưa cô bức vẽ nguệch ngoạc - hình một cô gái đang vẽ dưới núi. Uyên vui đến bật cười. Nhưng vô ý, cô khẽ quệt tay, làm loang màu trên bức tranh của mình. Cô chết lặng, đó là tờ giấy cuối cùng. Những đứa trẻ nhìn nhau, rồi chạy biến vào con ngõ nhỏ. Chẳng lâu sau, chúng trở lại cùng một chàng trai trẻ."
+      },
+      {
+        "type": "para",
+        "text": "- Đây là “tờ giấy” bọn trẻ làm từ lá. Em thử xem nhé."
+      },
+      {
+        "type": "para",
+        "text": "Anh tên Tú Thanh. Nét mặt bình thản, giọng nói nhẹ như gió. Uyên tò mò. Anh hướng dẫn cách khắc lên lá: cách cầm dao, lực mạnh nhẹ, cách tạo sáng tối. Một tuần, Vân Uyên nắm vững cách khắc lá. Ba ngày, Uyên hoàn thành bức tranh kì lạ và tự nhiên. Lá khô chuyển sắc nâu, đường khắc mảnh tạo thành hình núi và bản làng. Cô giữ bức tranh mà như ôm cả mùi rừng."
+      },
+      {
+        "type": "para",
+        "text": "Từ đó, cái tên Tú Thanh như một đường nét mềm trong hành trình của cô."
+      },
+      {
+        "type": "para",
+        "text": "Cuối cùng, chuyến đi khép lại nơi bắt đầu: đỉnh Fansipan. Mây phủ dưới chân; Sa Pa mở ra mênh mông. Trên đỉnh, Uyên ngồi thật lâu. Gió thổi bay vài lọn tóc mang hương thơm trời đất."
+      },
+      {
+        "type": "para",
+        "text": "Đang vẽ, cô nghe giọng nói quen thuộc:"
+      },
+      {
+        "type": "para",
+        "text": "-Vân Uyên!"
+      },
+      {
+        "type": "para",
+        "text": "Cô quay lại. Tú Thanh đứng đó, mỉm cười. Anh kể: anh là nhiếp ảnh gia, đã dõi theo cô từ Cát Cát, lặng lẽ chụp từng khoảnh khắc cô vẽ, từng giọt mưa trên tóc, từng nụ cười thả vào gió. Và anh chính là người chăm cô ở Sín Chải ngày mưa lớn ấy. Cả hai bật cười giữa không gian mênh mông. Cô tiếp tục vẽ; còn anh, chụp lại dáng cô ngồi giữa trời và mây. Hai con người, một người họa lại sapa từ nơi gọi là “nóc nhà”. Một người chụp lại từng khắc của con người có trái tim nghệ thuật nồng cháy."
+      },
+      {
+        "type": "para",
+        "text": "Chín tháng trôi qua. Trong căn phòng nhỏ của Vân Uyên, những bức tranh được treo đầy: bức còn vệt bùn nơi Sín Chải; bức rách nát vì gió; bức khắc lá mộc mạc. Cuốn sổ tay đã dày đặc chữ và hình, như một cuốn nhật ký của núi rừng - đất trời."
+      },
+      {
+        "type": "para",
+        "text": "Vân Uyên bắt tay vào bức vẽ lớn nhất đời mình. Cô chắt lọc từng nét từ chuyến đi: ruộng bậc thang chuyển mùa; lá rừng khẽ rung trong tranh; áng mây che phủ đỉnh núi chót vót;…"
+      },
+      {
+        "type": "para",
+        "text": "Sau ba tháng miệt mài, nỗ lực. Vân Uyên - cô gái với khát khao vẽ lại từng nét đẹp của quê hương mình, bức tranh chứa đựng cả trời đất, con người Sapa đã hoàn thiện. Vân Uyên đứng ngắm nhìn thành quả từ lúc bắt đầu đến khi hoàn thành đã tròn một năm. Bức tranh không chỉ là màu sắc, bố cục, hay tài năng, mà là kết tinh của từng bước chân, từng giọt mồ hôi, từng ánh nhìn, từng khó khăn Vân Uyên đã gặp trên hành trình. Cho tới khi tốt nghiệp, bức tranh ấy được đặt lên kệ trưng bày tại triển lãm tranh Lào Cai. Trong khán phòng rực rỡ, xung quanh đặt nhưng bức ảnh chụp về một cô gái cặm cụi vẽ tranh, mỗi địa điểm là một bức họa mang hồn thiên nhiên và văn hóa nơi đó. Dưới ánh đèn vàng rực rỡ, giữa những tiếng xì xào, Tú Thanh bước lên phát biểu:"
+      },
+      {
+        "type": "para",
+        "text": "- Kính thưa quý vị!"
+      },
+      {
+        "type": "para",
+        "text": "- Có một cô gái trẻ tuổi đã tự mình đi qua từng bản làng; qua từng gió bão, nỗi cô đơn; chịu đựng bao nhiêu khó khăn."
+      },
+      {
+        "type": "para",
+        "text": "- Để vẽ được một bức tranh mang trong mình linh hồn của quê hương cô!"
+      },
+      {
+        "type": "para",
+        "text": "- Giờ đây bức tranh ấy đã được đặt tại đây để mọi người chiêm ngưỡng!"
+      },
+      {
+        "type": "para",
+        "text": "Tú Thanh kéo tấm vải đỏ ra. Bóng dáng Sapa dần hiện lên trước sự chứng kiến của bao con mắt. Khi nhìn vào, bản thân như đang ở trong chính bức tranh đó - thật “sống động”. Cảm nhận sâu hơn như đang hòa mình vào thiên nhiên nơi gặp gỡ đất trời và chìm đắm trong bản sắc dân tộc Sapa. Vân Uyên đứng im lặng nhìn quanh khán phòng, ánh mặt đặt chân tại bức tranh tâm huyết. Cô khóc, khóc vì xúc động; khóc vì mình đã không bỏ cuộc; khóc vì biết ơn mọi người đã giúp mình trong thời gian qua; khóc vì Tú Thanh, anh cũng không ngại khó khăn luôn theo sau chăm sóc và giúp đỡ cô. Sau một hồi im lặng, Tú Thanh phát biểu:"
+      },
+      {
+        "type": "para",
+        "text": "- Các bạn đã thấy đó, bức tranh này mang đậm bản sắc dân tộc và thiên nhiên Sapa."
+      },
+      {
+        "type": "para",
+        "text": "- Cô gái nhỏ đã vẽ lên bức tranh này lúc ấy mới chỉ mười bảy tuổi. Giờ đây, xin mời em bước lên bục phát biểu."
+      },
+      {
+        "type": "para",
+        "text": "Vân Uyên cố giữ không để rơi lệ. Từng bước chân nhẹ bước lên bục:"
+      },
+      {
+        "type": "para",
+        "text": "- Tôi không nghĩ rằng… ước mơ đời mình lại được mọi người đón nhận đến vậy."
+      },
+      {
+        "type": "para",
+        "text": "- Tôi không cần những lời khen hay chê. Tôi chỉ biết, tôi đã cống hiến hết mình để thực hiện được ước mơ thuở bé."
+      },
+      {
+        "type": "para",
+        "text": "- Giờ đây, đứng trước mọi người, tôi đặt tên cho bức tranh này là “Hồn Sapa”…"
+      }
+    ]
+  },
+  {
+    "id": "bk-anh-sang-cua-nui",
+    "slug": "anh-sang-cua-nui",
+    "title": "Ánh sáng của núi",
+    "genre": "Truyện ngắn",
+    "synopsis": "Trời chưa kịp sáng, căn nhà nhỏ bên sườn đồi đã bừng lên ánh lửa. Khói quyện cùng sương sớm, mờ ảo như giấc mơ ban mai. Đôi bàn tay bé xíu đang lục đục bên bếp lửa.Cô bé…",
+    "coverTemplate": "hong-dao",
+    "coverImage": "",
+    "effect": "petals",
+    "hearts": 0,
+    "votes": 0,
+    "status": "published",
+    "reviewNote": "Tác phẩm dự thi cuộc thi “Lào Cai - Vươn tới tương lai” — Trường PT Dân tộc Nội trú THPT Lào Cai.",
+    "authorId": "u-sungthikieutrang",
+    "createdAt": "2026-12-29",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Ánh sáng của núi"
+      },
+      {
+        "type": "dropcap",
+        "text": "Trời chưa kịp sáng, căn nhà nhỏ bên sườn đồi đã bừng lên ánh lửa. Khói quyện cùng sương sớm, mờ ảo như giấc mơ ban mai. Đôi bàn tay bé xíu đang lục đục bên bếp lửa.Cô bé ấy tên là Mải một cô bé dân tộc Mông , sinh ra và lớn lên nơi vùng núi, trong một thôn nhỏ hiền hòa. Mải sống cùng ông và cô chú, lớn lên giữa tình thương và tiếng khèn ngân nga của ông mỗi chiều. Cô yêu quê hương mình lắm , yêu nếp sống giản dị, yêu khói lam chiều, yêu cả nét văn hóa của dân tộc.Tình yêu ấy được nuôi dưỡng qua bao ngày vất vả bên nương đồi nhưng đầy tình yêu, qua dòng suối mát lành, qua ngọn gió mang hương núi rừng thân thương."
+      },
+      {
+        "type": "para",
+        "text": "Mặt trời đã lên cao qua những ngọn núi, một ngày mới bắt đầu rồi. Hôm nay Mải không phải đi học, nhưng ở vùng núi này, những ngày nghỉ học lại là những ngày công việc trên nương đang chờ đợi. Trên này, mọi người làm việc quanh năm suốt tháng, có ngày nghỉ nhưng ít lắm. “Ông với cô chú ơi, ăn sáng thôi ạ!”. Tiếng Mải gọi vang lên bên bếp lửa hồng. Mọi người quây quần bên nhau, cùng ăn bữa sáng ấm áp. Ăn xong, ai nấy lại chuẩn bị đồ đạc để lên nương, bắt đầu một ngày làm việc mới. Con đường lên nương rậm rạp cỏ cây. Mỗi bước chân như dẫm lên hương rừng ẩm ướt, nghe đâu đây tiếng chim hót trong vắt giữa không gian xanh biếc. Gió từ đỉnh núi thổi xuống, mang theo mùi ngai ngái của lá, mùi đất mới sau cơn mưa đêm qua. Từ trên cao nhìn xuống, ngôi làng nhỏ nằm nép mình bên sườn núi Mải dừng chân, đôi mắt cô sáng lên vừa thân quen, vừa tự hào. “Ông ơi, Mải khẽ nói, giọng chan chứa -làng mình đẹp quá phải không? Cả bản sắc văn hoá cũng đẹp tuyệt vời... Cháu ước gì một ngày có thể đi qua ngọn núi này, đem văn hoá dân tộc mình đi muôn nơi.” Ông chỉ mỉm cười, ánh nhìn hiền từ lấp lánh:\n“Người trẻ ai cũng nghĩ được như cháu thì tốt biết bao.”"
+      },
+      {
+        "type": "para",
+        "text": "Chiều ấy, gió nhẹ lùa qua hiên nhà. Mải ngồi bên khung thêu, đôi tay khéo léo luồn từng sợi chỉ qua tấm vải. Ánh mắt Mải lấp lánh soi chiếu từng sợi chỉ xanh, đỏ, vàng,…  đôi bàn tay Mải thanh thoát nhẹ nhàng và đầy vẻ dịu dàng. Từ xa, tiếng cười nói rộn ràng vang lên. Một nhóm bạn cùng thôn chạy lại, khuôn mặt ai nấy đều rạng rỡ. “Mải ơi! Đi chơi không? Hiếm lắm mới có ngày nghỉ đấy, hôm nay bọn này không phải đi chăn trâu nữa đâu!” - Một bạn gọi lớn. Mải ngẩng đầu lên, mỉm cười hiền. Cô nhìn nhóm bạn, lòng chợt thấy ấm áp. Nhưng rồi, sau thoáng lưỡng lự, cô lắc đầu: “Các bạn đi đi, mình còn phải thêu cho xong tấm này.” Tết sắp đến rồi, cô muốn có một bộ trang phục thật đẹp, thật rực rỡ một bộ váy mang trọn nét đẹp của dân tộc mình, được dệt nên bằng chính đôi tay và tình yêu của cô với quê hương. Nhóm bạn nhìn nhau, có người khẽ thở dài: “Lúc nào Mải cũng chỉ biết thêu thùa. Toàn mấy thứ cũ kỹ thôi, có ai còn mặc nữa đâu…”. Họ nói xong rồi bước đi giữa tiếng gió và tiếng lá khô xào xạc. Tiếng cười nói tan dần nơi cuối con đường. Mải vẫn ngồi đó, cúi xuống tấm vải. Cô nghe rõ từng lời bạn nói, nhưng chỉ khẽ mỉm cười. Với Mải, những đường chỉ kia không chỉ là màu sắc đó là ký ức, là hơi thở của dân tộc, là điều khiến cô thấy mình thuộc về nơi này. Tấm thổ cẩm trên tay cô dần hoàn thiện, rực rỡ trong ánh chiều muộn. Và giữa những đổi thay của bản làng, Mải vẫn ngồi đó lặng lẽ, bền bỉ, giữ lấy những điều tưởng chừng đã cũ mà với cô, lại quý giá hơn tất cả, là điều khiến cô cảm thấy vui vẻ, hạnh phúc những giá trị của quê hương dân tộc đã thấm nhuần vào trong cô trở thành một phần trái tim linh hồn không thể đánh mất trong cô."
+      },
+      {
+        "type": "para",
+        "text": "Hoa đào, hoa mận đã nở rộ trên những triền núi, sắc hồng và trắng hòa vào nắng xuân khiến không khí trở nên ấm áp hơn, chẳng còn cái lạnh cắt da của mùa đông. Bộ trang phục của Mải cũng vừa hoàn thành những đường thêu tỉ mỉ, hoa văn truyền thống lấp lánh như kể lại bao câu chuyện của người Mông. Đó không chỉ là một bộ váy, mà còn là niềm tự hào, là linh hồn văn hoá mà Mải nâng niu từ thuở bé. Hôm ấy, Mải xúng xính trong bộ váy Mông để đi dự lễ hội Gầu Tào đầu năm lễ hội không chỉ để cầu phúc, cầu may, mà còn là dịp để người dân tộc khoe vẻ đẹp văn hoá bao đời gìn giữ. Khi đến nơi, cô nhìn thấy núi đồi xanh biếc bao quanh khu vực tổ chức lễ hội, tiếng khèn réo rắt vang lên hòa với tiếng cười nói rộn ràng. Bộ váy Mông trên người cô rực rỡ, như một gam màu làm sáng cả khoảng trời đầu xuân. Thế nhưng giữa không gian lễ hội vốn là nơi hội tụ bản sắc ấy, Mải bất chợt nhận ra một điều khiến lòng cô chùng xuống đa số mọi người đều mặc trang phục hiện đại. Những chiếc áo khoác, quần jean, giày thể thao len lỏi giữa tiếng khèn, giữa cờ hoa, giữa linh hồn của một lễ hội truyền thống. Cô nhìn quanh, chỉ thấy lác đác vài người còn khoác lên mình bộ trang phục dân tộc. Cảm giác lạc lõng bỗng bao trùm. Trong khoảnh khắc ấy, câu nói của bạn bè lại vang lên trong đầu: “Giờ còn ai mặc nữa đâu…”. Câu nói tưởng chừng vô tư ấy, giờ trở thành một vết cứa nhẹ trong tim. Có lẽ xã hội hiện đại đã khiến nhiều người không còn mặn mà với những giá trị văn hoá mà cha ông gửi gắm trong từng hoa văn, từng đường chỉ. Bộ váy Mông mà cô mặc thứ từng là niềm kiêu hãnh của cả núi rừng dường như đang dần trở nên lạc lõng giữa cuộc sống đổi thay.Mải buồn bã trở về tới nhà, ông nhìn thấy liền nhẹ giọng hỏi thăm, giọng ông vẫn hiền từ như mọi ngày:"
+      },
+      {
+        "type": "para",
+        "text": "- Hôm nay đi chơi có vui không nào? Tiếng khèn trên hội chắc hay hơn ông thổi nhỉ?"
+      },
+      {
+        "type": "para",
+        "text": "Nghe ông hỏi vậy, nỗi buồn bị dồn nén trong tim Mải như vỡ òa. Cô không kiềm được mà lao vào lòng ông, khóc nấc từng hồi. Ông chưa kịp hiểu chuyện gì đang xảy ra, chỉ biết vừa xoa đầu vừa dỗ dành đứa cháu gái mà ông yêu thương. Giọng ông xen lẫn yêu thương và lo lắng: “Con bé này… có chuyện gì thì kể ông nghe xem nào.”. Mải cố nén những tiếng nấc, giọng đứt quãng, buồn bã kể lại chuyện hôm nay và những lời nói mà cô nghe được từ bạn bè:"
+      },
+      {
+        "type": "para",
+        "text": "- Con cũng chẳng hi vọng nhiều… nhưng khi nhìn thấy chỉ vài cô bác mặc trang phục dân tộc, con lại nhớ đến lời nói của bạn bè. Con thấy mình lạc lõng lắm… như thể mọi người đang thật sự quay lưng với con…"
+      },
+      {
+        "type": "para",
+        "text": "Ông nghe xong chỉ cười hiền, một nụ cười ấm. Ông nhẹ nhàng nói"
+      },
+      {
+        "type": "para",
+        "text": "- Chính vì vậy nên nơi này mới cần những người như cháu. Cháu giống như ánh dương của bản làng này… Ông tin cháu sẽ thắp sáng những giá trị đang dần tắt."
+      },
+      {
+        "type": "para",
+        "text": "Nói xong, ông khẽ ho, tiếng ho kéo dài nghe yếu đến lạ. Mải vội lau nước mắt, dìu ông vào nhà. Những lời ông nói khiến trái tim cô ấm lại, tiếp thêm cho cô niềm tin về những điều mình đang cố gắng. Nhưng cô không để ý rằng sức khỏe của ông đang ngày một cạn dần"
+      },
+      {
+        "type": "para",
+        "text": "Mùa xuân đi qua. Mải vẫn chăm chỉ học tập, tham gia nhiều hoạt động ở trường, không ngừng tìm hiểu thêm về văn hóa dân tộc mình. Nhưng sức khỏe ông thì mỗi ngày một kém yếu dần. Lúc này, Mải mới thật sự nhận ra điều đó và sự nhận ra ấy khiến tim cô thắt lại. Dù vậy, cô vẫn cố gắng hoàn thành mọi việc, rồi lại vội vã trở về nhà để chăm sóc ông, phụ cô chú việc nhà."
+      },
+      {
+        "type": "para",
+        "text": "Hôm ấy trời mưa nặng trĩu. Trên con đường về, linh cảm bất an khiến Mải bước nhanh hơn, như thể có sợi dây vô hình kéo cô chạy về nhà. Căn nhà vốn dĩ đã yên tĩnh, nay càng im lặng đến đáng sợ. Sự im lặng ấy như đóng băng cả không khí. Tim Mải đập mạnh, một nỗi lạnh buốt trườn lên sống lưng. Cô lao vào trong nhà. Cô chú đang ngồi đó, trên gương mặt là nỗi buồn sâu thẳm mà Mải chưa từng thấy. Không ai lên tiếng. Chỉ có tiếng mưa ngoài hiên đập mạnh xuống mái ngói. Mải đứng chết lặng… rồi như linh cảm được điều tàn nhẫn nhất, cô chạy về phía ông. Ông nằm đó yên lặng quá, yên lặng đến mức cô biết rằng sự tĩnh lặng ấy không còn thuộc về người sống. Trên khuôn mặt ông, nét hiền hậu vẫn còn, nhưng hơi ấm mà cô quen thuộc đã biến mất. Tiếng gọi của Mải đứt lại giữa những tiếng nấc nghẹn. Cô quỳ xuống, ôm lấy thân thể đã lạnh dần của ông, nước mắt rơi ướt cả ngực áo ông."
+      },
+      {
+        "type": "para",
+        "text": "- Ông ơi… đừng bỏ con mà… con còn chưa kịp kể với ông bao điều… ông ơi…"
+      },
+      {
+        "type": "para",
+        "text": "Tiếng khóc của cô hòa vào tiếng mưa như một vết rách sâu trong buổi chiều xám xịt mưa rơi. Cô chú chạy đến ôm lấy cô, cố kéo cô ra khỏi người ông, nhưng Mải úp mặt vào ngực ông, khóc đến tuyệt vọng, khóc đến khi cơ thể kiệt sức và ngã gục. Từ ngày ông mất, với Mải, cả thế giới như sụp đổ. Ông là người hiểu cô nhất, là bầu trời, là điểm tựa, là niềm tin của cô. Giờ đây khoảng trống ông để lại rộng đến mức cô không biết đặt bước chân đầu tiên vào đâu nữa. Cô phải xin nghỉ học nhiều ngày để ổn định tinh thần. Niềm tin vừa được ông khơi lại chưa bao lâu thì ông đã rời xa cô mãi mãi. Mải trống rỗng, mất phương hướng. Bạn bè biết chuyện, dù chẳng hiểu hết những điều cô làm, vẫn đến nhà để thăm cô. Nhưng vì quá đau lòng, cô từ chối gặp họ. Chỉ có những lời nhắn nhẹ nhàng vang lên qua cánh cửa: “Khi nào Mải cần… cứ tìm bọn này nhé”. Cô nghe mà nước mắt lại rơi, không nói được lời nào"
+      },
+      {
+        "type": "para",
+        "text": "Tối hôm đó, Mải ngồi một mình bên hiên nhà. Gió đưa hương núi rừng thoảng qua mái tóc. Chiếc khèn của ông, được treo trên tường, đong đưa theo gió rồi khẽ va vào vách gỗ, phát ra một tiếng nhỏ nhưng đủ để khoét sâu vào nỗi nhớ. Tiếng khèn ấy… tiếng ông thổi… bóng dáng ông trong những buổi chiều trên nương… tất cả tràn về, khiến cô nghẹn lại. Nhưng giữa nỗi đau ấy, Mải chợt nhận ra. Nếu cô buông xuôi, những giá trị mà ông dành cả đời để gìn giữ sẽ biến mất thật sự. Ông đã đi rồi, nhưng điều ông gửi gắm vẫn còn ở lại. Mải siết chặt tay. Cô biết mình phải đứng dậy. Phải tiếp tục đi trên con đường mình chọn. Phải trở thành ánh sáng mà ông từng tin tưởng"
+      },
+      {
+        "type": "para",
+        "text": "Hôm sau, ánh nắng bừng lên sau cơn mưa, trải vàng cả núi rừng. Và Mải cũng như được ánh sáng ấy chạm tới cô mạnh mẽ hơn cô biết mình sẽ không bao giờ bỏ cuộc nữa. Đám bạn cô gọi vọng vào “Này! Đi học thôi!” cô mỉm cười, vẫy tay đáp lại. Cả bọn cùng bước đi trong tiếng cười giòn vang. Nhìn núi rừng bao la trước mặt cô kiên định tiến về phía trước, tự nhủ rằng: “Mình sẽ trở thành ánh sáng của nơi này…”"
       }
     ]
   }
