@@ -28,11 +28,17 @@
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=300" }
       ]
+    },
+    {
+      "source": "/word-parser.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
     }
   ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index.js" },
     { "source": "/uploads/(.*)", "destination": "/api/index.js" },
-    { "source": "/((?!covers/|firebase-config\\.js$|logo-l\\.svg$).*)", "destination": "/index.html" }
+    { "source": "/((?!covers/|firebase-config\\.js$|word-parser\\.js$|logo-l\\.svg$).*)", "destination": "/index.html" }
   ]
 }

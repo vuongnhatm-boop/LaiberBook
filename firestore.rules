@@ -28,12 +28,31 @@ rules_version = '2';
 //   - votes: int (required, 0..1000000, update delta |new - old| <= 1) - total votes
 //   - updatedAt: timestamp (required, must equal request.time) - server timestamp
 //
+// Collection: /users/{uid}/myBooks/{bookId}
+// Document ID: Valid book slug (^[a-z0-9-]+$, 1..100 chars)
+// Purpose: Strictly private per-user personal books synced across devices
+//          (created from pasted Word documents by signed-in Google users).
+// Fields:
+//   - id: string (required, 1..100 chars, equals bookId, immutable) - document ID / slug
+//   - slug: string (required, 1..100 chars, matches ^[a-z0-9-]+$) - book URL slug
+//   - title: string (required, 1..140 chars, non-whitespace) - book title
+//   - authorName: string (required, 0..80 chars) - author display name
+//   - genre: string (required, enum: Thơ | Truyện ngắn | Tiểu thuyết | Tản văn | Tùy bút | Nghị luận | Kịch ngắn)
+//   - synopsis: string (required, 0..400 chars) - short synopsis
+//   - coverTemplate: string (required, enum: kem-nang | hong-dao | xanh-ngoc | troi-som | giay-kraft | phuong-do)
+//   - effect: string (required, enum: blossoms | sunbeams | fireflies | birds | rain | stars)
+//   - blocksJson: string (required, 2..200000 chars) - JSON-serialized structured reader blocks
+//   - wordCount: int (required, 1..100000) - total word count
+//   - createdAt: string (required, 10 chars, matches ^\d{4}-\d{2}-\d{2}$, immutable; format-only check) - creation date
+//   - updatedAt: timestamp (required, must equal request.time) - server timestamp
+//
 // Notes:
-//   - Parent /books/{slug} documents are not required to exist in Firestore
-//     (catalog data lives outside Firestore).
+//   - Parent /books/{slug} and /users/{uid} documents are not required to exist in Firestore
+//     (catalog data lives outside Firestore; user auth ownership is verified via request.auth.uid).
 //   - Guestbook notes are immutable after creation (update denied).
 //   - Only the signed-in author whose non-empty uid matches resource.data.uid may delete their note.
 //   - Book stats documents cannot be deleted.
+//   - Personal books under /users/{uid}/myBooks/{bookId} are private to uid only.
 //   - All other paths are denied by default.
 //
 // ===============================================================
@@ -48,6 +67,11 @@ service cloud.firestore {
     // Check if the request is from an authenticated Firebase Auth user
     function isAuthenticated() {
       return request.auth != null;
+    }
+
+    // Check if the authenticated user owns the path-scoped resource
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
     }
 
     // Check if the authenticated user owns the document via its non-empty uid field
@@ -74,6 +98,11 @@ service cloud.firestore {
     // Check that the incoming document contains only allowed fields
     function hasOnlyAllowedFields(fields) {
       return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Check that immutable fields have not changed on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
     }
 
     // Validate string type and inclusive length bounds
@@ -156,6 +185,49 @@ service cloud.firestore {
         newData.updatedAt == request.time;
     }
 
+    function isValidMyBook(data, bookId) {
+      let allowedFields = [
+        'id', 'slug', 'title', 'authorName', 'genre', 'synopsis',
+        'coverTemplate', 'effect', 'blocksJson', 'wordCount',
+        'createdAt', 'updatedAt'
+      ];
+      let validGenres = [
+        'Thơ', 'Truyện ngắn', 'Tiểu thuyết', 'Tản văn',
+        'Tùy bút', 'Nghị luận', 'Kịch ngắn'
+      ];
+      let validCovers = [
+        'kem-nang', 'hong-dao', 'xanh-ngoc',
+        'troi-som', 'giay-kraft', 'phuong-do'
+      ];
+      let validEffects = [
+        'blossoms', 'sunbeams', 'fireflies',
+        'birds', 'rain', 'stars'
+      ];
+      return hasRequiredFields(allowedFields) &&
+        hasOnlyAllowedFields(allowedFields) &&
+        validStringLength('id', 1, 100) &&
+        data.id == bookId &&
+        isValidSlug(data.slug) &&
+        validStringLength('title', 1, 140) &&
+        data.title.matches('(?s).*\\S.*') &&
+        validStringLength('authorName', 0, 80) &&
+        data.genre is string &&
+        data.genre in validGenres &&
+        validStringLength('synopsis', 0, 400) &&
+        data.coverTemplate is string &&
+        data.coverTemplate in validCovers &&
+        data.effect is string &&
+        data.effect in validEffects &&
+        validStringLength('blocksJson', 2, 200000) &&
+        data.wordCount is int &&
+        data.wordCount >= 1 &&
+        data.wordCount <= 100000 &&
+        validStringLength('createdAt', 10, 10) &&
+        data.createdAt.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
@@ -188,6 +260,30 @@ service cloud.firestore {
 
       // Global counter documents cannot be deleted
       allow delete: if false;
+    }
+
+    // Strictly private per-user personal books synced across devices
+    match /users/{uid}/myBooks/{bookId} {
+      // Owner may list their own personal books collection
+      // (Split from get so collection queries aren't rejected on unbound {bookId} regex)
+      allow list: if isOwner(uid);
+
+      // Owner may read a single personal book with a valid slug ID
+      allow get: if isOwner(uid) && isValidSlug(bookId);
+
+      // Owner may create strictly validated personal books
+      allow create: if isOwner(uid) &&
+        isValidSlug(bookId) &&
+        isValidMyBook(request.resource.data, bookId);
+
+      // Owner may update strictly validated personal books; id & createdAt are immutable
+      allow update: if isOwner(uid) &&
+        isValidSlug(bookId) &&
+        isValidMyBook(request.resource.data, bookId) &&
+        areImmutableFieldsUnchanged(['id', 'createdAt']);
+
+      // Owner may delete their own personal book with a valid slug ID
+      allow delete: if isOwner(uid) && isValidSlug(bookId);
     }
 
     // Default deny all other collections and documents
