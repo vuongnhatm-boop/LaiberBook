@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light only" />
     <link rel="icon" type="image/svg+xml" href="/logo-l.svg" />
     <link rel="apple-touch-icon" href="/logo-l.svg" />
     <title>Gác Sách Nhỏ — Không gian văn học học đường</title>
@@ -15,6 +15,7 @@
     </style>
     <style>
       :root{
+        color-scheme: light only;
         --ivory:#FCF9F2; --paper:#FFFDF9; --border:#E5DDCE; --border-soft:#EFE9DC;
         --emerald:#20633E; --emerald-deep:#16472C; --gold:#E6A92E; --gold-deep:#8C5E08;
         --coral:#B6422C; --coral-ink:#A33824; --ink:#222820; --ink-soft:#424D42; --ink-faint:#5C6358;
@@ -564,10 +565,23 @@
       .mini .cover::before{width:4px}
       .mini .cover::after{display:none}
 
-      @media (max-width:900px){
+      @media (max-width:1120px){
+        .reader-bar{gap:6px; padding:8px 12px}
+        .reader-bar .r-lbl{display:none}
+        .reader-bar .rbtn{padding:6px 10px}
+      }
+      @media (max-width:1080px){
         .hero-grid{grid-template-columns:1fr}
         .steps{grid-template-columns:repeat(2,1fr)}
-        .featured-card{grid-template-columns:140px 1fr}
+        .featured-card{grid-template-columns:156px 1fr; padding:44px 20px 20px}
+        .featured-card .fc-tag{top:14px; right:18px}
+      }
+      @media (max-height:660px){
+        .page .pg-in{padding:28px 24px 30px}
+        .intro-page{gap:8px}
+        .intro-quote{padding:9px 12px; font-size:.93em; line-height:1.5}
+        .author-card{padding:9px 11px; margin-top:4px}
+        .author-card .ac-bio{font-size:.86em; line-height:1.45}
       }
       @media (max-width:640px){
         .wrap{padding:0 14px}
