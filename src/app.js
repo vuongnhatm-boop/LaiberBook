@@ -79,6 +79,7 @@ function createRequestHandler({ db, config }) {
   const authLimiter = createRateLimiter({ windowMs: 60_000, max: 25 });
   const noteLimiter = createRateLimiter({ windowMs: 60_000, max: 20 });
   const voteLimiter = createRateLimiter({ windowMs: 60_000, max: 45 });
+  const heartLimiter = createRateLimiter({ windowMs: 60_000, max: 45 });
 
   function getClientIp(req) {
     if (config.TRUST_PROXY && req.headers['x-forwarded-for']) {
@@ -157,6 +158,7 @@ function createRequestHandler({ db, config }) {
   }
 
   function getCurrentUser(req) {
+    if (!config.ENABLE_LEGACY_AUTH) return null;
     const cookies = parseCookies(req.headers.cookie);
     const session = verifySession(cookies[COOKIE_NAME], config.SESSION_SECRET);
     if (!session) return null;
@@ -169,7 +171,7 @@ function createRequestHandler({ db, config }) {
         db.prepare(`
           INSERT OR IGNORE INTO users (id, name, pen, email, pass_hash, role, bio, created_at)
           VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-        `).run(u.id, u.name, u.pen || u.name, u.email, hashPassword(crypto.randomBytes(16).toString('hex')), u.role || 'author', u.bio || '', nowIso);
+        `).run(u.id, u.name, u.pen || u.name, u.email, hashPassword(crypto.randomBytes(16).toString('hex')), 'author', u.bio || '', nowIso);
         row = db.prepare('SELECT id, name, pen, email, role, bio, created_at FROM users WHERE id = ?').get(u.id);
       }
     }
@@ -208,16 +210,31 @@ function createRequestHandler({ db, config }) {
     return out;
   }
 
-  function mapBookRow(row) {
+  function computeBlockStats(blocks) {
+    let words = 0;
+    for (const bl of (blocks || [])) {
+      if (!bl || bl.type === 'pagebreak') continue;
+      const t = String(bl.text || '').trim();
+      if (t) words += t.split(/\s+/).filter(Boolean).length;
+    }
+    return { wordCount: words, mins: Math.max(1, Math.round(words / 190)), blockCount: (blocks || []).length };
+  }
+
+  function mapBookRow(row, { lite = false } = {}) {
     let blocks = [];
     try { blocks = JSON.parse(row.blocks_json || '[]'); } catch {}
+    const stats = computeBlockStats(blocks);
     return {
       id: row.id,
       slug: row.slug,
       title: row.title,
       genre: row.genre,
       synopsis: row.synopsis,
-      blocks,
+      blocks: lite ? [] : blocks,
+      blocksLoaded: !lite,
+      wordCount: stats.wordCount,
+      mins: stats.mins,
+      blockCount: stats.blockCount,
       coverTemplate: row.cover_template,
       coverImage: row.cover_image,
       effect: row.effect,
@@ -231,7 +248,7 @@ function createRequestHandler({ db, config }) {
     };
   }
 
-  function getBootstrapPayload(user, voterKey = null) {
+  function getBootstrapPayload(user, voterKey = null, { lite = false } = {}) {
     const isStaff = user && (user.role === 'admin' || user.role === 'editor');
     const userRows = isStaff
       ? db.prepare('SELECT id, name, pen, email, role, bio FROM users ORDER BY created_at ASC').all()
@@ -246,7 +263,7 @@ function createRequestHandler({ db, config }) {
       bookRows = db.prepare("SELECT * FROM books WHERE status = 'published' ORDER BY created_at DESC, updated_at DESC").all();
     }
 
-    const books = bookRows.map(mapBookRow);
+    const books = bookRows.map(r => mapBookRow(r, { lite }));
     const idToSlug = {};
     for (const b of books) idToSlug[b.id] = b.slug;
 
@@ -336,7 +353,13 @@ function createRequestHandler({ db, config }) {
     const start = Date.now();
     try {
       const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
-      const pathname = decodeURIComponent(urlObj.pathname);
+      let pathname;
+      try {
+        pathname = decodeURIComponent(urlObj.pathname);
+      } catch {
+        sendJson(res, 400, { error: 'Đường dẫn không hợp lệ.' });
+        return;
+      }
       const method = (req.method || 'GET').toUpperCase();
 
       /* ---------- Static routes ---------- */
@@ -365,11 +388,11 @@ function createRequestHandler({ db, config }) {
         const full = path.join(publicCoversDir, name);
         const ext = path.extname(name).toLowerCase();
         const mime = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml' }[ext];
-        if (!mime || !full.startsWith(publicCoversDir)) {
+        if (!mime || !full.startsWith(publicCoversDir + path.sep)) {
           sendJson(res, 404, { error: 'Không tìm thấy ảnh.' });
           return;
         }
-        await serveStatic(res, full, mime, 'public, max-age=86400');
+        await serveStatic(res, full, mime, 'public, max-age=31536000, immutable');
         return;
       }
 
@@ -382,7 +405,7 @@ function createRequestHandler({ db, config }) {
         const full = path.join(coversDir, name);
         const ext = path.extname(name).toLowerCase();
         const mime = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif' }[ext];
-        if (!mime || !full.startsWith(coversDir)) {
+        if (!mime || !full.startsWith(coversDir + path.sep)) {
           sendJson(res, 404, { error: 'Không tìm thấy ảnh.' });
           return;
         }
@@ -405,7 +428,30 @@ function createRequestHandler({ db, config }) {
       /* ---------- Bootstrap ---------- */
       if (method === 'GET' && pathname === '/api/bootstrap') {
         const user = getCurrentUser(req);
-        sendJson(res, 200, getBootstrapPayload(user, peekVoterKey(req, user)));
+        const lite = urlObj.searchParams.get('lite') === '1';
+        sendJson(res, 200, getBootstrapPayload(user, peekVoterKey(req, user), { lite }));
+        return;
+      }
+
+      /* ---------- Single book detail (on-demand blocks for fast homepage) ---------- */
+      const bookGetMatch = /^\/api\/books\/([^/]+)$/.exec(pathname);
+      if (bookGetMatch && method === 'GET') {
+        const slug = bookGetMatch[1];
+        const row = db.prepare("SELECT * FROM books WHERE slug = ? AND status = 'published'").get(slug);
+        if (!row) { sendJson(res, 404, { error: 'Không tìm thấy tác phẩm.' }); return; }
+        sendJson(res, 200, { book: mapBookRow(row, { lite: false }) });
+        return;
+      }
+
+      /* ---------- Guard disabled legacy auth/write/admin routes ---------- */
+      if (!config.ENABLE_LEGACY_AUTH && (
+        pathname.startsWith('/api/auth/') ||
+        pathname === '/api/profile' ||
+        pathname.startsWith('/api/admin/') ||
+        (pathname === '/api/books' && method === 'POST') ||
+        (/^\/api\/books\/[^/]+$/.test(pathname) && (method === 'PUT' || method === 'DELETE'))
+      )) {
+        sendJson(res, 403, { error: 'Tính năng đăng nhập mật khẩu, viết bài và quản trị hiện đang tạm khóa. Bạn vui lòng đọc sách, thả tim, bình chọn và viết lưu bút nhé.' });
         return;
       }
 
@@ -595,6 +641,10 @@ function createRequestHandler({ db, config }) {
       /* ---------- Public Reader Actions: Heart & Guestbook ---------- */
       const heartMatch = /^\/api\/books\/([^/]+)\/heart$/.exec(pathname);
       if (heartMatch && method === 'POST') {
+        if (!heartLimiter(getClientIp(req))) {
+          sendJson(res, 429, { error: 'Bạn thả tim hơi nhanh, vui lòng thử lại sau một lát.' });
+          return;
+        }
         const slug = heartMatch[1];
         const body = await readJsonBody(req, 16 * 1024);
         const delta = body.delta === -1 ? -1 : 1;

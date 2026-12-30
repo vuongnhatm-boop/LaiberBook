@@ -35,6 +35,10 @@ const HOST = process.env.HOST || '0.0.0.0';
 const TRUST_PROXY = process.env.TRUST_PROXY !== undefined ? process.env.TRUST_PROXY === 'true' : IS_VERCEL;
 const COOKIE_SECURE = process.env.COOKIE_SECURE === 'true';
 const SEED_ON_EMPTY = process.env.SEED_ON_EMPTY !== 'false';
+/* Legacy password/CRUD/admin routes are disabled by default outside test unless explicitly enabled */
+const ENABLE_LEGACY_AUTH = process.env.ENABLE_LEGACY_AUTH !== undefined
+  ? process.env.ENABLE_LEGACY_AUTH === 'true'
+  : NODE_ENV === 'test';
 
 const DEFAULT_DB_PATH = IS_VERCEL ? path.join(os.tmpdir(), 'gacsachnho.db') : './data/gacsachnho.db';
 const DEFAULT_UPLOAD_DIR = IS_VERCEL ? path.join(os.tmpdir(), 'gacsachnho-uploads') : './data/uploads';
@@ -45,23 +49,10 @@ const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 
 function resolveSessionSecret() {
   const envSecret = process.env.SESSION_SECRET || '';
-  if (envSecret && envSecret !== 'doi-chuoi-bi-mat-nay-khi-deploy-production') {
+  if (envSecret && envSecret !== 'doi-chuoi-bi-mat-nay-khi-deploy-production' && envSecret.length >= 32) {
     return envSecret;
   }
-  if (IS_VERCEL) {
-    if (NODE_ENV === 'production') {
-      console.warn('[WARN] SESSION_SECRET chưa được đặt trong Vercel Environment Variables; đang dùng khóa ổn định theo deployment.');
-    }
-    const seedMaterial = [
-      process.env.VERCEL_PROJECT_ID || '',
-      process.env.VERCEL_DEPLOYMENT_ID || '',
-      process.env.VERCEL_GIT_REPO_ID || '',
-      process.env.VERCEL_URL || '',
-      ROOT_DIR
-    ].join('|');
-    return crypto.createHmac('sha256', 'gac-sach-nho-vercel-session').update(seedMaterial).digest('hex');
-  }
-  if (NODE_ENV !== 'test') {
+  if (NODE_ENV !== 'test' && !IS_VERCEL) {
     try {
       const secretFile = path.join(path.dirname(DB_PATH), '.session-secret');
       if (fs.existsSync(secretFile)) {
@@ -74,6 +65,7 @@ function resolveSessionSecret() {
       return generated;
     } catch {}
   }
+  /* Random ephemeral key (never a hardcoded deterministic secret) */
   return crypto.randomBytes(32).toString('hex');
 }
 
@@ -89,6 +81,7 @@ module.exports = {
   TRUST_PROXY,
   COOKIE_SECURE,
   SEED_ON_EMPTY,
+  ENABLE_LEGACY_AUTH,
   SESSION_SECRET,
   DB_PATH,
   UPLOAD_DIR

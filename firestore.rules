@@ -5,25 +5,35 @@ rules_version = '2';
 // ===============================================================
 //
 // Application: Gác Sách Nhỏ (https://laiberbook.vercel.app)
+// Project: love-7f608
 //
 // Collection: /books/{slug}/notes/{noteId}
-// Document ID: Auto-generated noteId (under book slug)
+// Document ID: Auto-generated noteId (under valid book slug: ^[a-z0-9-]+$, 1..100 chars)
 // Purpose: Reader guestbook comments per book (publicly readable).
 //          Contains no private PII (no email, phone, or address).
 // Fields:
-//   - name: string (required, 1..60 chars, immutable) - reader display name
-//   - text: string (required, 1..500 chars, immutable) - guestbook message
-//   - date: string (required, 1..30 chars, immutable) - formatted display date
-//   - uid: string | null (required, immutable) - Firebase Auth UID for signed-in users,
-//          or '' / null for guest commenters
-//   - photoURL: string (required, 0..400 chars, '' or http(s) URL, immutable) - avatar URL
+//   - name: string (required, 1..60 chars, non-whitespace, immutable) - reader display name
+//   - text: string (required, 1..500 chars, non-whitespace, immutable) - guestbook message
+//   - date: string (required, 1..30 chars, matches ^\d{2}/\d{2}/\d{4}$, immutable) - formatted VN date
+//   - uid: string (required, immutable) - request.auth.uid for signed-in users, '' for guests
+//   - photoURL: string (required, 0..400 chars, immutable) - '' for guests; '' or ^https://.* for signed-in users
 //   - createdAt: timestamp (required, must equal request.time, immutable) - server timestamp
+//
+// Collection: /bookStats/{slug}
+// Document ID: Valid book slug (^[a-z0-9-]+$, 1..100 chars)
+// Purpose: Persistent global heart and vote counters per book (publicly readable).
+//          Prevents counter loss across serverless cold starts.
+// Fields:
+//   - hearts: int (required, 0..1000000, update delta |new - old| <= 1) - total hearts
+//   - votes: int (required, 0..1000000, update delta |new - old| <= 1) - total votes
+//   - updatedAt: timestamp (required, must equal request.time) - server timestamp
 //
 // Notes:
 //   - Parent /books/{slug} documents are not required to exist in Firestore
 //     (catalog data lives outside Firestore).
-//   - Notes are immutable after creation (update denied).
-//   - Only the signed-in author whose uid matches resource.data.uid may delete their note.
+//   - Guestbook notes are immutable after creation (update denied).
+//   - Only the signed-in author whose non-empty uid matches resource.data.uid may delete their note.
+//   - Book stats documents cannot be deleted.
 //   - All other paths are denied by default.
 //
 // ===============================================================
@@ -40,12 +50,20 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // Check if the authenticated user owns the document via its uid field
+    // Check if the authenticated user owns the document via its non-empty uid field
     function isDocOwner() {
       return isAuthenticated() &&
         resource.data.uid is string &&
-        resource.data.uid.size() > 0 &&
+        resource.data.uid != '' &&
         resource.data.uid == request.auth.uid;
+    }
+
+    // Check if the path slug is valid (lowercase alphanumeric and hyphens, 1..100 chars)
+    function isValidSlug(slug) {
+      return slug is string &&
+        slug.size() >= 1 &&
+        slug.size() <= 100 &&
+        slug.matches('^[a-z0-9-]+$');
     }
 
     // Check if all required fields exist on the incoming document
@@ -65,16 +83,25 @@ service cloud.firestore {
         request.resource.data[field].size() <= maxLen;
     }
 
-    // Validate HTTP/HTTPS URL format
-    function isValidUrl(url) {
+    // Validate HTTPS URL format (blocks http://, javascript:, data:, etc.)
+    function isValidHttpsUrl(url) {
       return url is string &&
-        (url.matches("^https://.*") || url.matches("^http://.*"));
+        url.matches('^https://.*');
     }
 
-    // Ensure uid matches authenticated user, or is empty/null for guests
-    function isValidNoteUid(data) {
-      return (isAuthenticated() && data.uid is string && data.uid == request.auth.uid) ||
-        (!isAuthenticated() && (data.uid == '' || data.uid == null));
+    // Validate identity fields on note creation:
+    // - Authenticated users must bind uid to request.auth.uid; photoURL must be '' or https:// (<= 400 chars)
+    // - Guests must send empty uid '' and empty photoURL '' (cannot spoof avatars/external URLs)
+    function isValidNoteIdentity(data) {
+      return (isAuthenticated() &&
+          data.uid is string &&
+          data.uid == request.auth.uid &&
+          data.photoURL is string &&
+          data.photoURL.size() <= 400 &&
+          (data.photoURL == '' || isValidHttpsUrl(data.photoURL))) ||
+        (!isAuthenticated() &&
+          data.uid == '' &&
+          data.photoURL == '');
     }
 
     // ===============================================================
@@ -86,14 +113,47 @@ service cloud.firestore {
       return hasRequiredFields(allowedFields) &&
         hasOnlyAllowedFields(allowedFields) &&
         validStringLength('name', 1, 60) &&
+        data.name.matches('.*\\S.*') &&
         validStringLength('text', 1, 500) &&
+        data.text.matches('(?s).*\\S.*') &&
         validStringLength('date', 1, 30) &&
-        isValidNoteUid(data) &&
-        data.photoURL is string &&
-        data.photoURL.size() <= 400 &&
-        (data.photoURL == '' || isValidUrl(data.photoURL)) &&
+        data.date.matches('^\\d{2}/\\d{2}/\\d{4}$') &&
+        isValidNoteIdentity(data) &&
         data.createdAt is timestamp &&
         data.createdAt == request.time;
+    }
+
+    function isValidStatsCreate(data) {
+      let allowedFields = ['hearts', 'votes', 'updatedAt'];
+      return hasRequiredFields(allowedFields) &&
+        hasOnlyAllowedFields(allowedFields) &&
+        data.hearts is int &&
+        data.hearts >= 0 &&
+        data.hearts <= 1000000 &&
+        data.votes is int &&
+        data.votes >= 0 &&
+        data.votes <= 1000000 &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidStatsUpdate(newData, oldData) {
+      let allowedFields = ['hearts', 'votes', 'updatedAt'];
+      return hasRequiredFields(allowedFields) &&
+        hasOnlyAllowedFields(allowedFields) &&
+        newData.diff(oldData).affectedKeys().hasOnly(allowedFields) &&
+        newData.hearts is int &&
+        newData.hearts >= 0 &&
+        newData.hearts <= 1000000 &&
+        oldData.hearts is int &&
+        math.abs(newData.hearts - oldData.hearts) <= 1 &&
+        newData.votes is int &&
+        newData.votes >= 0 &&
+        newData.votes <= 1000000 &&
+        oldData.votes is int &&
+        math.abs(newData.votes - oldData.votes) <= 1 &&
+        newData.updatedAt is timestamp &&
+        newData.updatedAt == request.time;
     }
 
     // ===============================================================
@@ -103,16 +163,31 @@ service cloud.firestore {
     // Public reader guestbook notes per book
     match /books/{slug}/notes/{noteId} {
       // Explicitly requested: anyone visiting the library can read book comments
-      allow read: if true;
+      allow read: if isValidSlug(slug);
 
       // Guests and signed-in users may create strictly validated notes
-      allow create: if isValidNote(request.resource.data);
+      allow create: if isValidSlug(slug) && isValidNote(request.resource.data);
 
       // Guestbook notes are immutable; updates are denied
       allow update: if false;
 
-      // Only the signed-in owner may delete their own note
-      allow delete: if isDocOwner();
+      // Only the signed-in owner (non-empty matching uid) may delete their own note
+      allow delete: if isValidSlug(slug) && isDocOwner();
+    }
+
+    // Persistent global heart and vote counters per book
+    match /bookStats/{slug} {
+      // Explicitly requested: anyone visiting the library can read global counters
+      allow read: if isValidSlug(slug);
+
+      // Strictly validated counter initialization
+      allow create: if isValidSlug(slug) && isValidStatsCreate(request.resource.data);
+
+      // Strictly validated counter updates (max delta of 1 per field per request)
+      allow update: if isValidSlug(slug) && isValidStatsUpdate(request.resource.data, resource.data);
+
+      // Global counter documents cannot be deleted
+      allow delete: if false;
     }
 
     // Default deny all other collections and documents

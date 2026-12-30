@@ -7,7 +7,7 @@ const { DatabaseSync } = require('node:sqlite');
 const { hashPassword } = require('./auth');
 const { SEED_USERS, SEED_BOOKS, SEED_NOTES } = require('./seed');
 
-function initDatabase(dbPath, { seedOnEmpty = true } = {}) {
+function initDatabase(dbPath, { seedOnEmpty = true, enableLegacyAuth = process.env.NODE_ENV === 'test' } = {}) {
   fs.mkdirSync(path.dirname(dbPath), { recursive: true });
   const db = new DatabaseSync(dbPath);
 
@@ -86,7 +86,7 @@ function initDatabase(dbPath, { seedOnEmpty = true } = {}) {
 
   const count = db.prepare('SELECT COUNT(*) AS n FROM users').get().n;
   if (seedOnEmpty && count === 0) {
-    seedDatabase(db);
+    seedDatabase(db, { enableLegacyAuth });
   }
   ensureDefaultSettings(db);
   return db;
@@ -98,7 +98,7 @@ function ensureDefaultSettings(db) {
   ins.run('featuredSlug', JSON.stringify('tap-tho-kiep-nguoi'));
 }
 
-function seedDatabase(db) {
+function seedDatabase(db, { enableLegacyAuth = process.env.NODE_ENV === 'test' } = {}) {
   const nowIso = new Date().toISOString();
   const insUser = db.prepare(`
     INSERT INTO users (id, name, pen, email, pass_hash, role, bio, created_at)
@@ -116,7 +116,9 @@ function seedDatabase(db) {
   db.exec('BEGIN');
   try {
     for (const u of SEED_USERS) {
-      insUser.run(u.id, u.name, u.pen, u.email.toLowerCase(), hashPassword(u.pass), u.role, u.bio || '', nowIso);
+      /* Skip slow scryptSync × 43 on cold start when legacy password auth is disabled */
+      const passHash = enableLegacyAuth ? hashPassword(u.pass) : '!locked!';
+      insUser.run(u.id, u.name, u.pen, u.email.toLowerCase(), passHash, u.role, u.bio || '', nowIso);
     }
     const slugToId = {};
     for (const b of SEED_BOOKS) {

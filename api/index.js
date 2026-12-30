@@ -6,7 +6,10 @@ const { createRequestHandler } = require('../src/app');
 
 function getHandler() {
   if (!globalThis.__gacSachHandler) {
-    const db = initDatabase(config.DB_PATH, { seedOnEmpty: config.SEED_ON_EMPTY });
+    const db = initDatabase(config.DB_PATH, {
+      seedOnEmpty: config.SEED_ON_EMPTY,
+      enableLegacyAuth: config.ENABLE_LEGACY_AUTH
+    });
     globalThis.__gacSachDb = db;
     globalThis.__gacSachHandler = createRequestHandler({ db, config });
   }

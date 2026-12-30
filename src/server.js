@@ -4,7 +4,10 @@ const config = require('./config');
 const { initDatabase } = require('./db');
 const { createApp } = require('./app');
 
-const db = initDatabase(config.DB_PATH, { seedOnEmpty: config.SEED_ON_EMPTY });
+const db = initDatabase(config.DB_PATH, {
+  seedOnEmpty: config.SEED_ON_EMPTY,
+  enableLegacyAuth: config.ENABLE_LEGACY_AUTH
+});
 const server = createApp({ db, config });
 
 server.listen(config.PORT, config.HOST, () => {

@@ -8,7 +8,7 @@ const path = require('node:path');
 const { initDatabase } = require('../src/db');
 const { createApp } = require('../src/app');
 
-function startTestServer() {
+function startTestServer({ enableLegacyAuth = true } = {}) {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gsn-test-'));
   const dbPath = path.join(tmpDir, 'test.db');
   const uploadDir = path.join(tmpDir, 'uploads');
@@ -20,11 +20,12 @@ function startTestServer() {
     TRUST_PROXY: false,
     COOKIE_SECURE: false,
     SEED_ON_EMPTY: true,
+    ENABLE_LEGACY_AUTH: enableLegacyAuth,
     SESSION_SECRET: 'test-secret-0123456789abcdef0123456789abcdef',
     DB_PATH: dbPath,
     UPLOAD_DIR: uploadDir
   };
-  const db = initDatabase(dbPath, { seedOnEmpty: true });
+  const db = initDatabase(dbPath, { seedOnEmpty: true, enableLegacyAuth });
   const server = createApp({ db, config });
   return new Promise(resolve => {
     server.listen(0, '127.0.0.1', () => {
@@ -277,5 +278,53 @@ test('Tiểu thuyết genre and cross-instance session rehydration work seamless
   } finally {
     await srvA.close();
     await srvB.close();
+  }
+});
+
+test('Production read-only mode disables legacy auth/admin/CRUD and serves lite bootstrap + on-demand book detail', async () => {
+  const srv = await startTestServer({ enableLegacyAuth: false });
+  try {
+    const bootLite = await req(srv.baseUrl, '/api/bootstrap?lite=1');
+    assert.equal(bootLite.status, 200);
+    assert.equal(bootLite.json.books.length, 63);
+    assert.equal(bootLite.json.user, null);
+    const first = bootLite.json.books[0];
+    assert.equal(first.blocksLoaded, false);
+    assert.deepEqual(first.blocks, []);
+    assert.ok(first.wordCount > 0 && first.mins >= 1);
+
+    const detail = await req(srv.baseUrl, `/api/books/${encodeURIComponent(first.slug)}`);
+    assert.equal(detail.status, 200);
+    assert.equal(detail.json.book.blocksLoaded, true);
+    assert.ok(Array.isArray(detail.json.book.blocks) && detail.json.book.blocks.length > 0);
+
+    const login = await req(srv.baseUrl, '/api/auth/login', {
+      method: 'POST',
+      body: { email: 'bientap@gacsachnho.vn', password: 'gacsach' }
+    });
+    assert.equal(login.status, 403);
+
+    const reg = await req(srv.baseUrl, '/api/auth/register', {
+      method: 'POST',
+      body: { name: 'Blocked User', email: 'blocked@example.com', password: 'password123' }
+    });
+    assert.equal(reg.status, 403);
+
+    const createBook = await req(srv.baseUrl, '/api/books', {
+      method: 'POST',
+      body: { title: 'Should Fail', genre: 'Thơ', blocks: [{ type: 'para', text: 'x' }] }
+    });
+    assert.equal(createBook.status, 403);
+
+    const adminSettings = await req(srv.baseUrl, '/api/admin/settings', {
+      method: 'PUT',
+      body: { requireApproval: true }
+    });
+    assert.equal(adminSettings.status, 403);
+
+    const badPath = await fetch(`${srv.baseUrl}/%E0%A4%A`);
+    assert.equal(badPath.status, 400);
+  } finally {
+    await srv.close();
   }
 });
