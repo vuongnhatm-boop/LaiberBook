@@ -40,7 +40,7 @@ rules_version = '2';
 //   - genre: string (required, enum: Thơ | Truyện ngắn | Tiểu thuyết | Tản văn | Tùy bút | Nghị luận | Kịch ngắn)
 //   - synopsis: string (required, 0..400 chars) - short synopsis
 //   - coverTemplate: string (required, enum: kem-nang | hong-dao | xanh-ngoc | troi-som | giay-kraft | phuong-do)
-//   - effect: string (required, enum: blossoms | sunbeams | fireflies | birds | rain | stars)
+//   - effect: string (required, enum: birds | butterflies | petals | sunbeams | rainbow | fireflies | none)
 //   - blocksJson: string (required, 2..200000 chars) - JSON-serialized structured reader blocks
 //   - wordCount: int (required, 1..100000) - total word count
 //   - createdAt: string (required, 10 chars, matches ^\d{4}-\d{2}-\d{2}$, immutable; format-only check) - creation date
@@ -200,8 +200,8 @@ service cloud.firestore {
         'troi-som', 'giay-kraft', 'phuong-do'
       ];
       let validEffects = [
-        'blossoms', 'sunbeams', 'fireflies',
-        'birds', 'rain', 'stars'
+        'birds', 'butterflies', 'petals', 'sunbeams',
+        'rainbow', 'fireflies', 'none'
       ];
       return hasRequiredFields(allowedFields) &&
         hasOnlyAllowedFields(allowedFields) &&
@@ -219,6 +219,7 @@ service cloud.firestore {
         data.effect is string &&
         data.effect in validEffects &&
         validStringLength('blocksJson', 2, 200000) &&
+        data.blocksJson.matches('(?s)^\\[.*\\]$') &&
         data.wordCount is int &&
         data.wordCount >= 1 &&
         data.wordCount <= 100000 &&

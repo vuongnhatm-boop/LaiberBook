@@ -14,7 +14,7 @@
 
   var GENRES = ['Thơ', 'Truyện ngắn', 'Tiểu thuyết', 'Tản văn', 'Tùy bút', 'Nghị luận', 'Kịch ngắn'];
   var COVERS = ['kem-nang', 'hong-dao', 'xanh-ngoc', 'troi-som', 'giay-kraft', 'phuong-do'];
-  var EFFECTS = ['blossoms', 'sunbeams', 'fireflies', 'birds', 'rain', 'stars'];
+  var EFFECTS = ['birds', 'butterflies', 'petals', 'sunbeams', 'rainbow', 'fireflies', 'none'];
 
   function vnNorm(s) {
     return String(s || '').normalize('NFC').replace(/\r\n?/g, '\n').replace(/\u00A0/g, ' ');
@@ -135,7 +135,7 @@
     var speech = m[2].trim();
     // Avoid matching normal headings like "NGOẠI TRUYỆN: ..." or URLs "HTTP: ..." or meta "TÁC GIẢ: ..."
     var fSpeaker = fold(speaker);
-    if (/^(http|https|tac gia|nguoi viet|the loai|chuong|phan|man|canh|ngoai truyen|lop|truong|ngay|nam hoc|cuoc thi|ten bai|tieu de|bai du thi|loi mo dau)$/.test(fSpeaker)) {
+    if (/^(http|https|tac gia|nguoi viet|the loai|chuong|phan|man|canh|ngoai truyen|lop|truong|ngay|nam hoc|cuoc thi|ten bai|tieu de|bai du thi|loi mo dau|thoi gian|dia diem|luu y|chu y|vi du|goi y)$/.test(fSpeaker)) {
       return null;
     }
     var letters = speaker.replace(/\(.*?\)/g, '').replace(/[^A-Za-zÀ-ỹ]/g, '');
@@ -201,15 +201,17 @@
    */
   function htmlToItems(html) {
     if (!html || typeof html !== 'string') return [];
-    var s = vnNorm(html);
+    // Guard against huge clipboard HTML causing slow parsing
+    var s = vnNorm(html.length > 600000 ? html.slice(0, 600000) : html);
     // Strip Word conditional comments, style/script/head blocks, xml declarations
     s = s
       .replace(/<!--\[if[\s\S]*?<!\[endif\]-->/gi, '')
       .replace(/<!--[\s\S]*?-->/g, '')
       .replace(/<(script|style|head|meta|link|xml|title|object|iframe|svg)\b[\s\S]*?<\/\1>/gi, '')
       .replace(/<\/?(?:o|w|m|v|st1):[^>]*>/gi, '')
-      .replace(/\sclass="[^"]*"/gi, '')
-      .replace(/\sstyle="([^"]*)"/gi, function (_, st) {
+      .replace(/\sclass=("[^"]*"|'[^']*')/gi, '')
+      .replace(/\sstyle=("([^"]*)"|'([^']*)')/gi, function (_, _full, st1, st2) {
+        var st = st1 || st2 || '';
         var extra = '';
         if (/page-break-before\s*:\s*always/i.test(st) || /break-before\s*:\s*page/i.test(st)) {
           extra += ' data-pb="1"';
@@ -447,16 +449,16 @@
     var effect = 'sunbeams';
     if (/\b(mua|song|bien|suong|dem|trang|troi|may|gio|lanh|dong|sao)\b/.test(f)) {
       cover = 'troi-som';
-      effect = /\b(dem|sao|trang)\b/.test(f) ? 'stars' : 'rain';
+      effect = /\b(dem|sao|trang)\b/.test(f) ? 'fireflies' : 'butterflies';
     } else if (/\b(dao|hoa|hong|me|yeu|thuong|xuan|nang am)\b/.test(f)) {
       cover = 'hong-dao';
-      effect = 'blossoms';
+      effect = 'petals';
     } else if (/\b(rung|nui|xanh|cay|la|doi|que|truong|lao cai|sa pa|bac ha)\b/.test(f)) {
       cover = 'xanh-ngoc';
       effect = genre === 'Thơ' ? 'birds' : 'fireflies';
     } else if (/\b(phuong|he|ha|lua|do|chay|thanh xuan|hao quang)\b/.test(f)) {
       cover = 'phuong-do';
-      effect = 'blossoms';
+      effect = 'petals';
     } else if (/\b(ky uc|ki uc|cu|ao cu|thu|com|den|ban|sach|coi|ngay xua)\b/.test(f)) {
       cover = 'giay-kraft';
       effect = 'fireflies';
@@ -840,8 +842,15 @@
         var lNameLen = view.getUint16(localOff + 26, true);
         var lExtraLen = view.getUint16(localOff + 28, true);
         var dataStart = localOff + 30 + lNameLen + lExtraLen;
+        if (dataStart + compSize > bytes.length) {
+          throw new Error('Tệp .docx bị cắt cụt hoặc hỏng cấu trúc dữ liệu nén.');
+        }
+        var MAX_XML_BYTES = 5 * 1024 * 1024;
         var compData = bytes.subarray(dataStart, dataStart + compSize);
         if (method === 0) {
+          if (compData.length > MAX_XML_BYTES) {
+            throw new Error('Tài liệu .docx quá lớn để mở trực tiếp (vượt 5 MB nội dung văn bản).');
+          }
           return decoder.decode(compData);
         }
         if (method === 8) {
@@ -849,9 +858,26 @@
             throw new Error('Trình duyệt của bạn chưa hỗ trợ đọc trực tiếp tệp .docx. Bạn có thể copy nội dung trong Word rồi dán thẳng vào ô bên dưới nhé!');
           }
           var ds = new DecompressionStream('deflate-raw');
-          var stream = new Blob([compData]).stream().pipeThrough(ds);
-          var outBuf = await new Response(stream).arrayBuffer();
-          return decoder.decode(outBuf);
+          var reader = new Blob([compData]).stream().pipeThrough(ds).getReader();
+          var chunks = [];
+          var totalOut = 0;
+          while (true) {
+            var step = await reader.read();
+            if (step.done) break;
+            totalOut += step.value.byteLength;
+            if (totalOut > MAX_XML_BYTES) {
+              try { await reader.cancel(); } catch (err) {}
+              throw new Error('Nội dung giải nén của tệp .docx vượt quá giới hạn an toàn (5 MB). Hãy copy riêng phần chữ dán trực tiếp nhé.');
+            }
+            chunks.push(step.value);
+          }
+          var merged = new Uint8Array(totalOut);
+          var pos = 0;
+          for (var ci = 0; ci < chunks.length; ci++) {
+            merged.set(chunks[ci], pos);
+            pos += chunks[ci].byteLength;
+          }
+          return decoder.decode(merged);
         }
         throw new Error('Kiểu nén trong tệp .docx chưa được hỗ trợ. Hãy copy nội dung từ Word và dán trực tiếp nhé.');
       }
@@ -870,8 +896,21 @@
     var escHtml = function (s) {
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     };
-    var paragraphs = doc.getElementsByTagName('w:p');
-    if (!paragraphs.length) paragraphs = doc.getElementsByTagNameNS('*', 'p');
+    var rawParagraphs = doc.getElementsByTagName('w:p');
+    if (!rawParagraphs.length) rawParagraphs = doc.getElementsByTagNameNS('*', 'p');
+    // Skip nested paragraphs inside textboxes to avoid duplicated text
+    var paragraphs = [];
+    for (var pi = 0; pi < rawParagraphs.length && paragraphs.length < 2500; pi++) {
+      var cand = rawParagraphs[pi];
+      var par = cand.parentNode;
+      var inTextbox = false;
+      while (par && par.nodeType === 1) {
+        var pln = (par.localName || par.nodeName || '').replace(/^w:/, '');
+        if (pln === 'txbxContent') { inTextbox = true; break; }
+        par = par.parentNode;
+      }
+      if (!inTextbox) paragraphs.push(cand);
+    }
     var htmlParts = [];
 
     for (var i = 0; i < paragraphs.length; i++) {
@@ -955,6 +994,9 @@
     if (!file) throw new Error('Chưa chọn tệp nào.');
     var name = (file.name || '').toLowerCase();
     if (name.endsWith('.txt') || name.endsWith('.md')) {
+      if (file.size > 2 * 1024 * 1024) {
+        throw new Error('Tệp văn bản quá lớn (trên 2 MB). Bạn hãy chia nhỏ hoặc copy phần cần tạo sách nhé.');
+      }
       var text = await file.text();
       return { text: text, html: '' };
     }

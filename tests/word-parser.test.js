@@ -286,6 +286,23 @@ test('Reads real compressed .docx ZIP buffers cleanly & rejects corrupt / .doc f
     /\.docx/
   );
 
+  // Reject oversized .txt (> 2 MB) before calling .text()
+  let textCalled = false;
+  await assert.rejects(
+    () => WP.readDocxFile({ name: 'lon.txt', size: 3 * 1024 * 1024, text: async () => { textCalled = true; return 'x'; } }),
+    /2 MB/
+  );
+  assert.equal(textCalled, false, 'Oversized .txt must be rejected before reading body');
+
+  // Verify EFFECTS enum matches public/index.html exactly
+  const fsMod = require('node:fs');
+  const pathMod = require('node:path');
+  const idxHtml = fsMod.readFileSync(pathMod.join(__dirname, '..', 'public', 'index.html'), 'utf8');
+  const fxMatch = idxHtml.match(/const EFFECTS\s*=\s*\{([\s\S]*?)\};/);
+  assert.ok(fxMatch, 'EFFECTS block must exist in index.html');
+  const htmlKeys = [...fxMatch[1].matchAll(/([a-z]+)\s*:/g)].map(m => m[1]);
+  assert.deepEqual(WP.EFFECTS, htmlKeys, 'word-parser EFFECTS must exactly match index.html EFFECTS');
+
   // Reject bogus non-ZIP .docx
   const badBuf = Buffer.from('not a real zip file at all 12345678901234567890');
   await assert.rejects(
