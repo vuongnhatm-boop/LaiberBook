@@ -1829,6 +1829,15 @@ function sanitizeBlockList(list, limit){
   }
   return out;
 }
+function saveMyBooksLocal(){
+  try{
+    localStorage.setItem(MB_KEY, JSON.stringify(MY_BOOKS));
+    return true;
+  }catch(e){
+    toast('Bộ nhớ trình duyệt gần đầy. Hãy tải bớt JSON hoặc xóa sách cũ nhé.');
+    return false;
+  }
+}
 function resetMbEditorState(){
   MB_EDITOR = {
     editingId: null, rawText: '', rawHtml: '', title: '', authorName: '', genre: 'Truyện ngắn',
